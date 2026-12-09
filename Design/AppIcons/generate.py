@@ -4,8 +4,10 @@
 Run from anywhere:  python3 Design/AppIcons/generate.py
 Then render PNGs:   swift Design/AppIcons/render.swift
 
-One glyph, eight colourways: the default icon plus seven Pro alternates. Every
-icon is a full-bleed 1024 x 1024 square; the system applies its own corner mask.
+One glyph, eight colourways: the default icon plus seven Pro alternates. Each
+colourway comes in the three appearances iOS offers: light (plain name), dark
+(`-Dark`) and tinted (`-Tinted`, greyscale; the system applies the user's tint).
+Every icon is a full-bleed 1024 x 1024 square; the system applies its own mask.
 """
 from pathlib import Path
 
@@ -20,6 +22,23 @@ ICONS = {
     "Paper":     ("#F3EFE6", "#23262F", "#F3EFE6", "#23262F", "#FFFFFF", "#E5484D", "#23262F"),
     "Gold":      ("#1A1A1E", "#F2C14E", "#1A1A1E", "#F2C14E", "#FFF4D6", "#1A1A1E", "#F2C14E"),
 }
+
+# The one colour that identifies each colourway on a dark background.
+ACCENTS = {
+    "AppIcon": "#5B8CFF", "Sunset": "#FF7F4D", "Mint": "#2FCB9F", "Grape": "#9B7CFF",
+    "Bubblegum": "#FF6FAB", "Midnight": "#FFE27A", "Paper": "#FF6166", "Gold": "#F2C14E",
+}
+DARK_GROUND = "#15171C"
+DARK_PAPER = "#2A2E38"
+
+
+def dark(name):
+    accent = ACCENTS[name]
+    return (DARK_GROUND, accent, DARK_GROUND, accent, DARK_PAPER, accent, "#F1F3F8")
+
+
+# Greyscale only: the same for every colourway, because the system supplies the colour.
+TINTED = ("#000000", "#FFFFFF", "#000000", "#FFFFFF", "#3C3C3C", "#FFFFFF", "#B8B8B8")
 
 TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <rect width="1024" height="1024" fill="{bg}"/>
@@ -46,9 +65,11 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" wi
 def main() -> None:
     out = Path(__file__).parent / "svg"
     out.mkdir(exist_ok=True)
-    for name, (bg, body, lens, beam, paper, ink, pencil) in ICONS.items():
-        svg = TEMPLATE.format(bg=bg, body=body, lens=lens, beam=beam, paper=paper, ink=ink, pencil=pencil)
-        (out / f"{name}.svg").write_text(svg)
+    for name, light in ICONS.items():
+        for suffix, colours in (("", light), ("-Dark", dark(name)), ("-Tinted", TINTED)):
+            bg, body, lens, beam, paper, ink, pencil = colours
+            svg = TEMPLATE.format(bg=bg, body=body, lens=lens, beam=beam, paper=paper, ink=ink, pencil=pencil)
+            (out / f"{name}{suffix}.svg").write_text(svg)
         print("wrote", name)
 
 
