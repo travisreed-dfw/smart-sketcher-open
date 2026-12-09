@@ -441,6 +441,17 @@ Honesty for users:
   2. **Alternate app icons** (6–8 at launch).
   3. **Pro badge/card** in Settings.
 - Restore Purchases button; `.storekit` configuration file in the repo for testing.
+- **Family Sharing** is part of the offer and is called out in three places:
+  1. **App Store Connect:** Family Sharing is switched on for the `pro.lifetime`
+     product. Apple does not allow it to be switched off again once enabled.
+  2. **In the app:** the Pro section says "Includes Family Sharing" next to the price,
+     and a family member who has it through sharing sees "Shared with you by a family
+     member" in place of the buy button.
+  3. **Store listing:** the in-app purchase description mentions it.
+  In code nothing extra is bought or checked: `Transaction.currentEntitlements` already
+  includes family-shared purchases. If sharing stops (the buyer leaves the family or
+  turns sharing off), the entitlement is revoked and the app returns to defaults like
+  any other revocation.
 - **Edge cases:** a refund or revocation (seen via `Transaction.updates`) returns the
   app to the light theme and default icon. Ask to Buy shows a "waiting for approval"
   state. Purchase failures and cancellations are quiet, never nagging.
