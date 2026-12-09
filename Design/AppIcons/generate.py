@@ -6,7 +6,8 @@ Then render PNGs:   swift Design/AppIcons/render.swift
 Then install:       python3 Design/AppIcons/install.py
 
 The design is one bold object in the manner of the system icons: a star caught in
-a projector's beam, on a soft gradient ground. Eight colourways (the default plus
+a projector's beam, being traced by a white pencil, on a soft gradient ground. The
+pencil is white in every colourway and appearance. Eight colourways (the default plus
 seven Pro alternates), each in the three appearances iOS offers: light (plain
 name), dark (`-Dark`) and tinted (`-Tinted`, greyscale; the system applies the
 user's tint). Every icon is a full-bleed 1024 x 1024 square; the system applies
@@ -54,6 +55,10 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" wi
     <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="{star_top}"/><stop offset="1" stop-color="{star_bottom}"/>
     </linearGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DADDE5"/>
+    </linearGradient>
   </defs>
   <rect width="1024" height="1024" fill="url(#ground)"/>
   <!-- the projector's beam, widening from the lens -->
@@ -63,6 +68,12 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" wi
   <!-- the star: a soft glass fill inside a bold outline -->
   <path d="{star}" fill="{star_top}" fill-opacity="{glass}" stroke="url(#star)" stroke-width="58"
         stroke-linejoin="round"/>
+  <!-- the pencil: always white, tip resting on the star's outline -->
+  <g transform="translate(684 838) rotate(36)" stroke="#000000" stroke-opacity="0.14" stroke-width="5"
+     stroke-linejoin="round">
+    <path d="M-36 -92 L-36 -372 A36 36 0 0 1 36 -372 L36 -92 Z" fill="url(#pencil)"/>
+    <path d="M-36 -92 L36 -92 L7 -6 A8 8 0 0 1 -7 -6 Z" fill="#F3F4F7"/>
+  </g>
 </svg>
 """
 

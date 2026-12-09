@@ -10,6 +10,10 @@
     <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#E0A526"/>
     </linearGradient>
+    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DADDE5"/>
+    </linearGradient>
   </defs>
   <rect width="1024" height="1024" fill="url(#ground)"/>
   <!-- the projector's beam, widening from the lens -->
@@ -19,4 +23,10 @@
   <!-- the star: a soft glass fill inside a bold outline -->
   <path d="M512.0 316.0 L589.6 495.2 L784.0 513.6 L637.5 642.8 L680.1 833.4 L512.0 734.0 L343.9 833.4 L386.5 642.8 L240.0 513.6 L434.4 495.2 Z" fill="#FFE7A3" fill-opacity="0.16" stroke="url(#star)" stroke-width="58"
         stroke-linejoin="round"/>
+  <!-- the pencil: always white, tip resting on the star's outline -->
+  <g transform="translate(684 838) rotate(36)" stroke="#000000" stroke-opacity="0.14" stroke-width="5"
+     stroke-linejoin="round">
+    <path d="M-36 -92 L-36 -372 A36 36 0 0 1 36 -372 L36 -92 Z" fill="url(#pencil)"/>
+    <path d="M-36 -92 L36 -92 L7 -6 A8 8 0 0 1 -7 -6 Z" fill="#F3F4F7"/>
+  </g>
 </svg>
