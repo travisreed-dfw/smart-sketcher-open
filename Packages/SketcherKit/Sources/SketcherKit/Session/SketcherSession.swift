@@ -1,0 +1,266 @@
+import Foundation
+
+/// Owns one connection to one projector: connect, send images, simple queries.
+/// The same session drives a real projector and the virtual one.
+public actor SketcherSession {
+    public enum State: Equatable, Sendable {
+        case disconnected
+        case connecting
+        case connected
+        /// 0...1
+        case sending(progress: Double)
+        case failed(SketcherError)
+
+        public var isConnected: Bool {
+            switch self {
+            case .connected, .sending: true
+            case .disconnected, .connecting, .failed: false
+            }
+        }
+    }
+
+    public private(set) var state: State = .disconnected
+    /// The most recent image that was sent completely (for "Resend").
+    public private(set) var lastSentFrame: Frame?
+    /// Row acknowledgements seen during the current/last send. Diagnostic only.
+    public private(set) var acknowledgedRows = 0
+    /// Whether the device said `Done` after the last send. Diagnostic only.
+    public private(set) var lastSendWasConfirmed = false
+
+    private let transport: any SketcherTransport
+    private var isBusy = false
+    private var pump: Task<Void, Never>?
+    private var dropPump: Task<Void, Never>?
+    private var stateContinuations: [UUID: AsyncStream<State>.Continuation] = [:]
+    private var waiters: [UUID: Waiter] = [:]
+
+    private struct Waiter {
+        let matches: @Sendable (Reply) -> Bool
+        let continuation: CheckedContinuation<Reply, Error>
+    }
+
+    public init(transport: any SketcherTransport) {
+        self.transport = transport
+    }
+
+    deinit {
+        pump?.cancel()
+        dropPump?.cancel()
+    }
+
+    /// The state now, then every change.
+    public func stateUpdates() -> AsyncStream<State> {
+        let (stream, continuation) = AsyncStream.makeStream(of: State.self)
+        let id = UUID()
+        stateContinuations[id] = continuation
+        continuation.yield(state)
+        continuation.onTermination = { [weak self] _ in
+            Task { await self?.removeStateContinuation(id) }
+        }
+        return stream
+    }
+
+    // MARK: Connection
+
+    public func connect() async throws {
+        guard !state.isConnected else { return }
+        setState(.connecting)
+        startPumpIfNeeded()
+        do {
+            try await transport.connect()
+            setState(.connected)
+        } catch {
+            setState(.failed(Self.sketcherError(from: error)))
+            throw error
+        }
+    }
+
+    public func disconnect() async {
+        await transport.disconnect()
+        failWaiters(with: SketcherError.disconnected)
+        setState(.disconnected)
+    }
+
+    // MARK: Sending
+
+    /// Sends one image. If the link stalls, reconnects and tries once more before
+    /// failing with `.stalled`. Cancelling the calling task stops the transfer and
+    /// drops the connection, so the projector is not left waiting for the rest.
+    public func send(_ frame: Frame, timing: TransferTiming = .normal) async throws {
+        guard state.isConnected else { throw SketcherError.notConnected }
+        guard !isBusy else { throw SketcherError.busy }
+        isBusy = true
+        defer { isBusy = false }
+
+        do {
+            do {
+                try await transmit(frame, timing: timing)
+            } catch SketcherError.stalled {
+                await transport.disconnect()
+                try await transport.connect()
+                try await transmit(frame, timing: timing)
+            }
+            lastSentFrame = frame
+            setState(.connected)
+        } catch is CancellationError {
+            await transport.disconnect()
+            setState(.disconnected)
+            throw CancellationError()
+        } catch {
+            let failure = Self.sketcherError(from: error)
+            await transport.disconnect()
+            setState(.failed(failure))
+            throw failure
+        }
+    }
+
+    private func transmit(_ frame: Frame, timing: TransferTiming) async throws {
+        acknowledgedRows = 0
+        lastSendWasConfirmed = false
+        setState(.sending(progress: 0))
+        try await transport.write(Command.sendImage.bytes)
+        try await Task.sleep(for: timing.commandSettle)
+        let maximumWriteLength = await transport.maximumWriteLength
+        for row in 0..<Frame.height {
+            try Task.checkCancellation()
+            for packet in Packetizer.packets(for: frame.row(row), maximumWriteLength: maximumWriteLength) {
+                try await transport.write(packet)
+            }
+            setState(.sending(progress: Double(row + 1) / Double(Frame.height)))
+            if row < Frame.height - 1 {
+                try await Task.sleep(for: timing.rowDelay)
+            }
+        }
+    }
+
+    // MARK: Commands
+
+    /// Sets brightness. The acknowledgement is not awaited: it is unreliable.
+    public func setBrightness(_ value: UInt16) async throws {
+        try await sendCommand(.setBrightness(value))
+    }
+
+    /// Sends a query and returns the first reply that is not a bare acknowledgement
+    /// of some other command, or throws `.timedOut`.
+    public func query(_ command: Command, timing: TransferTiming = .normal) async throws -> Reply {
+        let id = Int(command.id)
+        return try await sendCommand(command, awaiting: { reply in
+            switch reply {
+            case let .ok(command, _): command == id
+            case .text: true
+            case .done: false
+            }
+        }, timeout: timing.replyTimeout)
+    }
+
+    /// The text reply to a version query (the device first acknowledges, then answers).
+    public func queryText(_ command: Command, timing: TransferTiming = .normal) async throws -> String {
+        let reply = try await sendCommand(command, awaiting: { reply in
+            if case .text = reply { true } else { false }
+        }, timeout: timing.replyTimeout)
+        guard case let .text(text) = reply else { throw SketcherError.timedOut }
+        return text
+    }
+
+    private func sendCommand(_ command: Command) async throws {
+        guard state == .connected else {
+            throw state.isConnected ? SketcherError.busy : SketcherError.notConnected
+        }
+        try await transport.write(command.bytes)
+    }
+
+    private func sendCommand(
+        _ command: Command,
+        awaiting matches: @escaping @Sendable (Reply) -> Bool,
+        timeout: Duration
+    ) async throws -> Reply {
+        guard state == .connected else {
+            throw state.isConnected ? SketcherError.busy : SketcherError.notConnected
+        }
+        let id = UUID()
+        let timer = Task { [weak self] in
+            try? await Task.sleep(for: timeout)
+            guard !Task.isCancelled else { return }
+            await self?.expireWaiter(id)
+        }
+        defer { timer.cancel() }
+        return try await withCheckedThrowingContinuation { continuation in
+            waiters[id] = Waiter(matches: matches, continuation: continuation)
+            Task { await self.writeForWaiter(id, bytes: command.bytes) }
+        }
+    }
+
+    private func writeForWaiter(_ id: UUID, bytes: [UInt8]) async {
+        do {
+            try await transport.write(bytes)
+        } catch {
+            waiters.removeValue(forKey: id)?.continuation.resume(throwing: Self.sketcherError(from: error))
+        }
+    }
+
+    private func expireWaiter(_ id: UUID) {
+        waiters.removeValue(forKey: id)?.continuation.resume(throwing: SketcherError.timedOut)
+    }
+
+    private func failWaiters(with error: SketcherError) {
+        for waiter in waiters.values { waiter.continuation.resume(throwing: error) }
+        waiters.removeAll()
+    }
+
+    // MARK: Notifications
+
+    private func startPumpIfNeeded() {
+        guard pump == nil else { return }
+        let stream = transport.notifications
+        pump = Task { [weak self] in
+            for await bytes in stream {
+                await self?.ingest(bytes)
+            }
+        }
+        let drops = transport.unexpectedDisconnections
+        dropPump = Task { [weak self] in
+            for await _ in drops {
+                await self?.linkDropped()
+            }
+        }
+    }
+
+    /// The link went away on its own. An idle session just becomes disconnected; a
+    /// send in progress fails through its own write error.
+    private func linkDropped() {
+        failWaiters(with: SketcherError.disconnected)
+        if state == .connected { setState(.disconnected) }
+    }
+
+    private func ingest(_ bytes: [UInt8]) {
+        for reply in Reply.parse(bytes) {
+            if case .sending = state {
+                switch reply {
+                case .ok(command: nil, _): acknowledgedRows += 1
+                case .done: lastSendWasConfirmed = true
+                default: break
+                }
+            } else if reply == .done {
+                lastSendWasConfirmed = true
+            }
+            if let (id, waiter) = waiters.first(where: { $0.value.matches(reply) }) {
+                waiters[id] = nil
+                waiter.continuation.resume(returning: reply)
+            }
+        }
+    }
+
+    // MARK: Helpers
+
+    private func setState(_ new: State) {
+        guard new != state else { return }
+        state = new
+        for continuation in stateContinuations.values { continuation.yield(new) }
+    }
+
+    private func removeStateContinuation(_ id: UUID) { stateContinuations[id] = nil }
+
+    private static func sketcherError(from error: Error) -> SketcherError {
+        (error as? SketcherError) ?? .connectionFailed
+    }
+}
