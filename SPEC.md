@@ -186,9 +186,57 @@ time, like a drawing lesson.
   users and honours the Pro appearance choice for Pro users (§7). Everything is authored
   dark-mode-ready from day one — Pro only flips the switch, it is not a separate theme to
   maintain.
-- Dynamic Type, VoiceOver labels on every control, Reduce Motion respected.
+- Accessibility is a requirement, not a pass at the end: see §3.6.
 - All strings in a String Catalog from day one (English first).
 - Kid-proofing: destructive actions confirm; purchase UI lives only in Settings.
+
+### 3.6 Accessibility
+
+The target is WCAG 2.2 level AA and Apple's accessibility guidance, on all three
+platforms. Every screen is built to these rules and none ships without them.
+
+- **Contrast.** Text and meaningful icons meet 4.5:1 against their background (3:1 for
+  large text and for control boundaries), in the light theme, the dark theme and with
+  Increase Contrast on. Semantic system colours are used throughout because they adapt
+  to all three; any custom colour is checked by a unit test that computes its ratio.
+- **Colour is never the only signal.** Status (connected, sending, failed), selection
+  and favourites always carry a symbol or text as well as a colour. Differentiate
+  Without Colour is honoured.
+- **Screen readers (VoiceOver).** Every control has a label; controls whose effect is
+  not obvious have a hint; values (sliders, progress, step n of m) are spoken. Images in
+  the Library are announced by their name, kind and tags. Decorative images are hidden.
+  Related elements are grouped so a Library cell or a settings row is one stop. Send
+  progress, completion, failures and import results are announced without moving focus.
+  Custom actions (favourite, tag, delete, send) are offered on Library cells so nothing
+  depends on a long-press or a drag. Headings are marked so the rotor can jump between
+  sections.
+- **Every gesture has an alternative.** Crop, pan and zoom in the Editor can be done
+  with buttons and adjustable sliders as well as by dragging and pinching. Reordering
+  sequence steps has Move Up / Move Down actions as well as drag. Drag-and-drop import
+  always has a menu equivalent.
+- **Dynamic Type** up to the largest accessibility sizes: layouts reflow (rows stack,
+  grids drop columns), nothing is truncated to an unreadable stub, and no text is drawn
+  at a fixed size.
+- **Targets** are at least 44 × 44 pt on iOS and iPadOS.
+- **Reduce Motion** replaces movement with cross-fades or nothing; **Reduce
+  Transparency** replaces translucent materials with solid ones.
+- **Keyboard, Switch Control, Voice Control and Full Keyboard Access:** every action is
+  reachable without touch; focus order follows reading order; on the Mac every command
+  is in the menu bar with a shortcut where one is conventional. Voice Control names
+  match the visible labels.
+- **Time.** Nothing times out on the user. The step player advances only when asked.
+- **Language.** Plain words, no jargon in errors, and every error says what to do next.
+- **Drawing canvas.** Drawing is inherently visual and motor; the canvas labels its
+  tools and offers Undo, Redo and Clear as buttons, but the app does not pretend a
+  freehand drawing can be made by screen reader. The Text tool is the accessible route
+  to making something to project.
+- **Known tension:** free users get a light-only app (§7). Smart Invert and Classic
+  Invert still work, and the `appearanceLock` flag is the fallback if this proves to
+  harm light-sensitive users.
+
+Testing: contrast and label presence are unit-tested where they can be; each release
+also gets a manual pass with VoiceOver, the largest text size, Increase Contrast and
+keyboard-only use on iPhone, iPad and Mac, recorded in the release checklist.
 
 ---
 
