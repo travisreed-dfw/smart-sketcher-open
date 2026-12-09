@@ -1,0 +1,196 @@
+import OpenSketcherCore
+import SketcherKit
+import SwiftUI
+
+/// The Projector screen (SPEC §3.2): the one active projector, its connection,
+/// and the few things you can do to it.
+public struct ProjectorView: View {
+    @Bindable var model: ProjectorModel
+    @State private var isFindingProjector = false
+    @State private var brightness = 50.0
+
+    /// The usable brightness range is not yet known (SPEC §4.5); this is a guess
+    /// kept behind the `brightnessControl` flag until hardware confirms it.
+    static let assumedBrightnessRange: ClosedRange<Double> = 0...100
+
+    public init(model: ProjectorModel) {
+        self.model = model
+    }
+
+    public var body: some View {
+        Group {
+            if model.activeProjector == nil {
+                emptyState
+            } else {
+                projectorForm
+            }
+        }
+        .navigationTitle(tr("Projector"))
+        .sheet(isPresented: $isFindingProjector) {
+            FindProjectorSheet(model: model)
+        }
+        .alert(
+            tr("Projector Problem"),
+            isPresented: Binding(get: { model.lastError != nil }, set: { if !$0 { model.lastError = nil } }),
+            presenting: model.lastError
+        ) { _ in
+            Button(tr("OK")) { model.lastError = nil }
+        } message: { error in
+            Text(error.userMessage)
+        }
+    }
+
+    // MARK: No projector yet
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label(tr("No Projector Yet"), systemImage: "videoprojector")
+        } description: {
+            Text(tr("Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings."))
+        } actions: {
+            Button(tr("Find My Projector")) { isFindingProjector = true }
+                .buttonStyle(.borderedProminent)
+            if model.canOfferDemo {
+                Button(tr("Try Without a Projector")) {
+                    Task { await model.startDemo() }
+                }
+            }
+        }
+    }
+
+    // MARK: Active projector
+
+    private var projectorForm: some View {
+        Form {
+            if model.isDemo {
+                Section {
+                    FrameView(frame: model.demoDisplay)
+                        .frame(maxWidth: 420)
+                        .frame(maxWidth: .infinity)
+                } header: {
+                    Text(tr("Virtual Projector"))
+                } footer: {
+                    Text(tr("This is a stand-in for a real projector. Anything you send appears here."))
+                }
+            }
+
+            Section {
+                LabeledContent(tr("Name"), value: model.activeProjector?.name ?? "")
+                LabeledContent(tr("Status")) { statusLabel }
+                if let progress = model.sendProgress {
+                    ProgressView(value: progress) { Text(tr("Sending…")) }
+                    Button(tr("Cancel"), role: .cancel) { model.cancelSend() }
+                } else if model.isConnected {
+                    Button(tr("Disconnect")) { Task { await model.disconnect() } }
+                } else {
+                    Button(tr("Connect")) { Task { await model.connect() } }
+                        .disabled(model.connection == .connecting)
+                }
+            }
+
+            Section {
+                Button(tr("Send Last Image Again"), systemImage: "arrow.clockwise") {
+                    Task { await model.resend() }
+                }
+                .disabled(model.lastSentFrame == nil || model.sendProgress != nil)
+                Menu(tr("Clear Projector"), systemImage: "rectangle.dashed") {
+                    Button(tr("White")) { Task { await model.clear(to: .white) } }
+                    Button(tr("Black")) { Task { await model.clear(to: .black) } }
+                }
+                .disabled(model.sendProgress != nil)
+            }
+
+            if model.showsBrightness, model.isConnected {
+                Section(tr("Brightness")) {
+                    Slider(value: $brightness, in: Self.assumedBrightnessRange) {
+                        Text(tr("Brightness"))
+                    } onEditingChanged: { editing in
+                        if !editing { Task { await model.setBrightness(UInt16(brightness)) } }
+                    }
+                }
+            }
+
+            if model.systemVersion != nil || model.lcdVersion != nil {
+                Section(tr("About This Projector")) {
+                    if let version = model.systemVersion {
+                        LabeledContent(tr("System Version"), value: version)
+                    }
+                    if let version = model.lcdVersion {
+                        LabeledContent(tr("Display Version"), value: version)
+                    }
+                }
+            }
+
+            Section {
+                if model.isDemo {
+                    Button(tr("End Demo")) { Task { await model.endDemo() } }
+                } else {
+                    Button(tr("Find a Different Projector")) { isFindingProjector = true }
+                }
+            } footer: {
+                if !model.isDemo {
+                    Text(tr("The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done."))
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .onChange(of: model.brightness, initial: true) { _, new in
+            if let new { brightness = Double(new) }
+        }
+    }
+
+    @ViewBuilder private var statusLabel: some View {
+        switch model.connection {
+        case .disconnected: Text(tr("Not Connected"))
+        case .connecting: Text(tr("Connecting…"))
+        case .connected: Text(tr("Connected"))
+        case .sending: Text(tr("Sending…"))
+        case .failed: Text(tr("Couldn't Connect"))
+        }
+    }
+}
+
+/// Scans for projectors and lets the user pick one.
+struct FindProjectorSheet: View {
+    @Bindable var model: ProjectorModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let error = model.bluetoothState.blockingError {
+                    Label(error.userMessage, systemImage: "exclamationmark.triangle")
+                } else if model.discovered.isEmpty {
+                    HStack(spacing: 12) {
+                        ProgressView()
+                        Text(tr("Looking for projectors…"))
+                    }
+                }
+                ForEach(model.discovered) { projector in
+                    Button {
+                        Task {
+                            await model.select(projector)
+                            dismiss()
+                        }
+                    } label: {
+                        Label(projector.name, systemImage: "videoprojector")
+                    }
+                }
+                Section {
+                    EmptyView()
+                } footer: {
+                    Text(tr("Not showing up? Make sure the projector is switched on, and close any other app that's connected to it."))
+                }
+            }
+            .navigationTitle(tr("Find My Projector"))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("Cancel")) { dismiss() }
+                }
+            }
+        }
+        .frame(minWidth: 320, minHeight: 320)
+        .onAppear { model.startScan() }
+        .onDisappear { model.stopScan() }
+    }
+}
