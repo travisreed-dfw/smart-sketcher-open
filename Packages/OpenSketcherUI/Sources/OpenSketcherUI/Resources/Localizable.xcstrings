@@ -1,54 +1,1062 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "About This Projector": {},
-    "Black": {},
-    "Bluetooth is off. Turn it on in Settings or Control Centre, then try again.": {},
-    "Brightness": {},
-    "Cancel": {},
-    "Changes apply to this device only and are not available in App Store builds.": {},
-    "Clear Projector": {},
-    "Connect": {},
-    "Connected": {},
-    "Connected, but the projector didn't offer the expected data channel. Switch it off and on again, then retry.": {},
-    "Connecting…": {},
-    "Couldn't Connect": {},
-    "Couldn't connect to the projector. Switch it off and on again, then retry.": {},
-    "Couldn't find the projector. Check that it's switched on and nearby. It can only talk to one device at a time, so close any other app that's connected to it.": {},
-    "Disconnect": {},
-    "Display Version": {},
-    "End Demo": {},
-    "Every flag is forced off by the environment.": {},
-    "Every flag is forced on by the environment.": {},
-    "Feature Flags": {},
-    "Find My Projector": {},
-    "Find a Different Projector": {},
-    "Looking for projectors…": {},
-    "Name": {},
-    "No Projector Yet": {},
-    "Not Connected": {},
-    "Not showing up? Make sure the projector is switched on, and close any other app that's connected to it.": {},
-    "OK": {},
-    "Open Sketcher isn't allowed to use Bluetooth. Allow it in Settings, then try again.": {},
-    "Projector": {},
-    "Projector Problem": {},
-    "Reset All to Defaults": {},
-    "Send Last Image Again": {},
-    "Sending…": {},
-    "Status": {},
-    "Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings.": {},
-    "System Version": {},
-    "The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done.": {},
-    "The projector didn't answer in time.": {},
-    "The projector disconnected. Check that it's still switched on and nearby.": {},
-    "The projector is busy with another transfer.": {},
-    "The projector isn't connected.": {},
-    "The transfer stalled. Try again, or switch to Careful speed in Settings.": {},
-    "This device doesn't support the kind of Bluetooth the projector uses.": {},
-    "This is a stand-in for a real projector. Anything you send appears here.": {},
-    "Try Without a Projector": {},
-    "Virtual Projector": {},
-    "White": {}
+    "About This Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Über diesen Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acerca de este proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "À propos de ce projecteur"
+          }
+        }
+      }
+    },
+    "Black": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schwarz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Negro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noir"
+          }
+        }
+      }
+    },
+    "Bluetooth is off. Turn it on in Settings or Control Centre, then try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bluetooth ist ausgeschaltet. Schalte es in den Einstellungen oder im Kontrollzentrum ein und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bluetooth está desactivado. Actívalo en Ajustes o en el Centro de control e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le Bluetooth est désactivé. Activez-le dans Réglages ou dans le Centre de contrôle, puis réessayez."
+          }
+        }
+      }
+    },
+    "Brightness": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Helligkeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Brillo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Luminosité"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abbrechen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Changes apply to this device only and are not available in App Store builds.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Änderungen gelten nur für dieses Gerät und sind in App Store-Versionen nicht verfügbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los cambios solo se aplican a este dispositivo y no están disponibles en las versiones del App Store."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les modifications ne s’appliquent qu’à cet appareil et ne sont pas disponibles dans les versions de l’App Store."
+          }
+        }
+      }
+    },
+    "Clear Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektor leeren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Borrar proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Effacer le projecteur"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbinden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecter"
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecté"
+          }
+        }
+      }
+    },
+    "Connected, but the projector didn't offer the expected data channel. Switch it off and on again, then retry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbunden, aber der Projektor hat den erwarteten Datenkanal nicht angeboten. Schalte ihn aus und wieder ein und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectado, pero el proyector no ofreció el canal de datos esperado. Apágalo, vuelve a encenderlo e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecté, mais le projecteur n’a pas proposé le canal de données attendu. Éteignez-le, rallumez-le, puis réessayez."
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbinden …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connexion…"
+          }
+        }
+      }
+    },
+    "Couldn't Connect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbindung fehlgeschlagen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo conectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connexion impossible"
+          }
+        }
+      }
+    },
+    "Couldn't connect to the projector. Switch it off and on again, then retry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Verbindung zum Projektor ist fehlgeschlagen. Schalte ihn aus und wieder ein und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo conectar con el proyector. Apágalo, vuelve a encenderlo e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de se connecter au projecteur. Éteignez-le, rallumez-le, puis réessayez."
+          }
+        }
+      }
+    },
+    "Couldn't find the projector. Check that it's switched on and nearby. It can only talk to one device at a time, so close any other app that's connected to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor wurde nicht gefunden. Prüfe, ob er eingeschaltet und in der Nähe ist. Er kann nur mit einem Gerät gleichzeitig kommunizieren – schließe daher alle anderen Apps, die mit ihm verbunden sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se encontró el proyector. Comprueba que esté encendido y cerca. Solo puede comunicarse con un dispositivo a la vez, así que cierra cualquier otra app conectada a él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projecteur introuvable. Vérifiez qu’il est allumé et à proximité. Il ne peut communiquer qu’avec un appareil à la fois : fermez toute autre app qui y est connectée."
+          }
+        }
+      }
+    },
+    "Disconnect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desconectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déconnecter"
+          }
+        }
+      }
+    },
+    "Display Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Display-Version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versión de la pantalla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Version de l’écran"
+          }
+        }
+      }
+    },
+    "End Demo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demo beenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminar demostración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terminer la démo"
+          }
+        }
+      }
+    },
+    "Every flag is forced off by the environment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle Schalter werden durch die Umgebung ausgeschaltet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El entorno fuerza todas las opciones a desactivadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’environnement force toutes les options à désactivé."
+          }
+        }
+      }
+    },
+    "Every flag is forced on by the environment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle Schalter werden durch die Umgebung eingeschaltet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El entorno fuerza todas las opciones a activadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’environnement force toutes les options à activé."
+          }
+        }
+      }
+    },
+    "Feature Flags": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Funktionsschalter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones de funciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Options de fonctionnalités"
+          }
+        }
+      }
+    },
+    "Find My Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Meinen Projektor suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar mi proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trouver mon projecteur"
+          }
+        }
+      }
+    },
+    "Find a Different Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anderen Projektor suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar otro proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trouver un autre projecteur"
+          }
+        }
+      }
+    },
+    "Looking for projectors…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektoren werden gesucht …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscando proyectores…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recherche de projecteurs…"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nom"
+          }
+        }
+      }
+    },
+    "No Projector Yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noch kein Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no hay proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas encore de projecteur"
+          }
+        }
+      }
+    },
+    "Not Connected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht verbunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin conexión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non connecté"
+          }
+        }
+      }
+    },
+    "Not showing up? Make sure the projector is switched on, and close any other app that's connected to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wird er nicht angezeigt? Stelle sicher, dass der Projektor eingeschaltet ist, und schließe alle anderen Apps, die mit ihm verbunden sind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿No aparece? Asegúrate de que el proyector esté encendido y cierra cualquier otra app conectada a él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il n’apparaît pas ? Vérifiez que le projecteur est allumé et fermez toute autre app qui y est connectée."
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aceptar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open Sketcher isn't allowed to use Bluetooth. Allow it in Settings, then try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher darf Bluetooth nicht verwenden. Erlaube es in den Einstellungen und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher no tiene permiso para usar Bluetooth. Permítelo en Ajustes e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher n’est pas autorisé à utiliser le Bluetooth. Autorisez-le dans Réglages, puis réessayez."
+          }
+        }
+      }
+    },
+    "Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projecteur"
+          }
+        }
+      }
+    },
+    "Projector Problem": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektorproblem"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Problema con el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Problème de projecteur"
+          }
+        }
+      }
+    },
+    "Reset All to Defaults": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle zurücksetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restablecer todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout réinitialiser"
+          }
+        }
+      }
+    },
+    "Send Last Image Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letztes Bild erneut senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar de nuevo la última imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renvoyer la dernière image"
+          }
+        }
+      }
+    },
+    "Sending…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Senden …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoi…"
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "État"
+          }
+        }
+      }
+    },
+    "Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schalte deinen smART Sketcher 2.0 Projektor ein und halte ihn in der Nähe. Du musst ihn nicht in den Bluetooth-Einstellungen koppeln."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enciende tu proyector smART Sketcher 2.0 y mantenlo cerca. No hace falta enlazarlo en los ajustes de Bluetooth."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allumez votre projecteur smART Sketcher 2.0 et gardez-le à proximité. Inutile de le jumeler dans les réglages Bluetooth."
+          }
+        }
+      }
+    },
+    "System Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Systemversion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versión del sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Version du système"
+          }
+        }
+      }
+    },
+    "The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor nimmt Bilder von jedem Gerät in der Nähe ohne Kopplung an und kommuniziert jeweils nur mit einem Gerät. Schalte ihn aus, wenn du fertig bist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector acepta imágenes de cualquier dispositivo cercano sin enlazarlo y se comunica con un solo dispositivo a la vez. Apágalo cuando termines."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur accepte les images de tout appareil à proximité sans jumelage et communique avec un seul appareil à la fois. Éteignez-le quand vous avez terminé."
+          }
+        }
+      }
+    },
+    "The projector didn't answer in time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor hat nicht rechtzeitig geantwortet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector no respondió a tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur n’a pas répondu à temps."
+          }
+        }
+      }
+    },
+    "The projector disconnected. Check that it's still switched on and nearby.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Verbindung zum Projektor wurde getrennt. Prüfe, ob er noch eingeschaltet und in der Nähe ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector se desconectó. Comprueba que siga encendido y cerca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur s’est déconnecté. Vérifiez qu’il est toujours allumé et à proximité."
+          }
+        }
+      }
+    },
+    "The projector is busy with another transfer.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor ist mit einer anderen Übertragung beschäftigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector está ocupado con otra transferencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur est occupé par un autre transfert."
+          }
+        }
+      }
+    },
+    "The projector isn't connected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor ist nicht verbunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector no está conectado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur n’est pas connecté."
+          }
+        }
+      }
+    },
+    "The transfer stalled. Try again, or switch to Careful speed in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Übertragung ist ins Stocken geraten. Versuche es erneut oder wechsle in den Einstellungen zur Geschwindigkeit „Vorsichtig“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La transferencia se detuvo. Inténtalo de nuevo o cambia a la velocidad Cuidadosa en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le transfert s’est interrompu. Réessayez ou passez à la vitesse Prudente dans Réglages."
+          }
+        }
+      }
+    },
+    "This device doesn't support the kind of Bluetooth the projector uses.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Gerät unterstützt die vom Projektor verwendete Bluetooth-Art nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo no es compatible con el tipo de Bluetooth que usa el proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet appareil ne prend pas en charge le type de Bluetooth utilisé par le projecteur."
+          }
+        }
+      }
+    },
+    "This is a stand-in for a real projector. Anything you send appears here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dies ist ein Ersatz für einen echten Projektor. Alles, was du sendest, erscheint hier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esto sustituye a un proyector real. Todo lo que envíes aparece aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ceci remplace un vrai projecteur. Tout ce que vous envoyez apparaît ici."
+          }
+        }
+      }
+    },
+    "Try Without a Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ohne Projektor ausprobieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Probar sin proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Essayer sans projecteur"
+          }
+        }
+      }
+    },
+    "Virtual Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Virtueller Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Proyector virtual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projecteur virtuel"
+          }
+        }
+      }
+    },
+    "White": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weiß"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Blanco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Blanc"
+          }
+        }
+      }
+    }
   },
   "version": "1.0"
 }
