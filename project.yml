@@ -1,0 +1,138 @@
+# XcodeGen definition for Open Sketcher. The .xcodeproj is generated and not
+# committed:  xcodegen generate   (or: make project)
+#
+# Identifiers, versions and deployment targets live in Config/Base.xcconfig.
+# The bundle id prefix there is a placeholder the owner must change.
+name: OpenSketcher
+
+options:
+  minimumXcodeGenVersion: 2.40.0
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: false
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+
+# Debug, TestFlight and Release. TestFlight is built like Release; the three
+# differ by the compilation condition set in Config/<name>.xcconfig.
+configs:
+  Debug: debug
+  TestFlight: release
+  Release: release
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  TestFlight: Config/TestFlight.xcconfig
+  Release: Config/Release.xcconfig
+
+packages:
+  SketcherKit:
+    path: Packages/SketcherKit
+  OpenSketcherCore:
+    path: Packages/OpenSketcherCore
+  OpenSketcherUI:
+    path: Packages/OpenSketcherUI
+
+fileGroups:
+  - Config
+  - SPEC.md
+  - AGENTS.md
+  - README.md
+
+targets:
+  # The thin app target: entry point, Info.plist, entitlements, assets. No logic.
+  OpenSketcher:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: App
+        excludes:
+          - "*.entitlements"
+          - "Info.plist"
+          - "Store.storekit"
+      # In the project so the scheme can reference it; never copied into the app.
+      - path: App/Store.storekit
+        buildPhase: none
+      - path: App/OpenSketcher-iOS.entitlements
+        buildPhase: none
+      - path: App/OpenSketcher-macOS.entitlements
+        buildPhase: none
+      - path: App/Info.plist
+        buildPhase: none
+    dependencies:
+      - package: SketcherKit
+      - package: OpenSketcherCore
+      - package: OpenSketcherUI
+      - target: OpenSketcherShare
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: OpenSketcher
+        INFOPLIST_FILE: App/Info.plist
+        # One hand-written Info.plist; the preprocessor keeps iOS-only keys
+        # (camera string, launch screen, orientations) out of the Mac build.
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_PREPROCESS: YES
+        "INFOPLIST_PREPROCESSOR_DEFINITIONS[sdk=iphone*]": OPEN_SKETCHER_IOS
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": App/OpenSketcher-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/OpenSketcher-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Alternate icons are an iOS/iPadOS feature (SPEC §7). Names must match
+        # the *.appiconset folders in App/Assets.xcassets.
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "AppIcon-Blueprint AppIcon-Chalkboard AppIcon-Crayon AppIcon-Midnight AppIcon-Mint AppIcon-Sunrise"
+        ENABLE_PREVIEWS: YES
+
+  # Share extension: validates a shared image and drops it in the app-group
+  # inbox. Nothing else (SPEC §5).
+  OpenSketcherShare:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: ShareExtension
+        excludes:
+          - "*.entitlements"
+          - "Info.plist"
+      - path: ShareExtension/OpenSketcherShare-iOS.entitlements
+        buildPhase: none
+      - path: ShareExtension/OpenSketcherShare-macOS.entitlements
+        buildPhase: none
+      - path: ShareExtension/Info.plist
+        buildPhase: none
+    dependencies:
+      - package: OpenSketcherCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(SHARE_EXTENSION_BUNDLE_ID)
+        PRODUCT_NAME: OpenSketcherShare
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_PREPROCESS: YES
+        "INFOPLIST_PREPROCESSOR_DEFINITIONS[sdk=iphone*]": OPEN_SKETCHER_IOS
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": ShareExtension/OpenSketcherShare-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": ShareExtension/OpenSketcherShare-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+
+schemes:
+  OpenSketcher:
+    build:
+      targets:
+        OpenSketcher: all
+        OpenSketcherShare: all
+    run:
+      config: Debug
+      # Local StoreKit testing (SPEC §7): pro.lifetime, no App Store needed.
+      storeKitConfiguration: App/Store.storekit
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,33 @@
+# Light SwiftLint setup: the defaults, minus rules that argue with SwiftFormat
+# or with ordinary Swift Testing code. Run with `make lint`.
+#
+# Only the app shell is linted for now. Add `- Packages` under `included` once
+# the packages have been brought into line (expect large_tuple and line_length
+# findings first); until then nobody else's files are touched.
+included:
+  - App
+  - ShareExtension
+disabled_rules:
+  - trailing_comma        # multi-line literals end with a comma here
+  - opening_brace         # multi-line conditions put the brace on its own line
+  - todo
+  - identifier_name       # x, y, r, g, b are the right names in pixel maths
+  - force_try             # allowed in tests; reviewers watch for it elsewhere
+  - force_unwrapping
+line_length:
+  warning: 130
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+file_length:
+  warning: 600
+  error: 1200
+type_body_length:
+  warning: 400
+  error: 800
+function_body_length:
+  warning: 80
+  error: 200
+cyclomatic_complexity:
+  warning: 20
+  error: 40

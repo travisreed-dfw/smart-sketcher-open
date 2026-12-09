@@ -1,0 +1,38 @@
+// Base.xcconfig — settings shared by every target and configuration.
+//
+// ┌──────────────────────────────────────────────────────────────────────────┐
+// │ OWNER: CHANGE THIS BEFORE SIGNING OR SHIPPING.                           │
+// │ `com.example` is a placeholder. Set it to your reverse-DNS prefix, e.g.  │
+// │ `com.yourname`. The app id, the Share extension id and the App Group id  │
+// │ are all derived from this one line; nothing else needs editing.          │
+// └──────────────────────────────────────────────────────────────────────────┘
+BUNDLE_ID_PREFIX = com.example
+
+// Derived identifiers — do not edit; change BUNDLE_ID_PREFIX above instead.
+APP_BUNDLE_ID = $(BUNDLE_ID_PREFIX).opensketcher
+SHARE_EXTENSION_BUNDLE_ID = $(APP_BUNDLE_ID).share
+APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX).opensketcher
+
+// Version shown to users and the build number. Bump here only.
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Platforms (SPEC §2). Native macOS, not Catalyst.
+IPHONEOS_DEPLOYMENT_TARGET = 26.0
+MACOSX_DEPLOYMENT_TARGET = 26.0
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTS_MACCATALYST = NO
+SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO
+SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO
+
+// Language (SPEC §2): Swift 6, strict concurrency.
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+
+// No development team is set on purpose. Set yours in Xcode (Signing &
+// Capabilities) or in an untracked Config/Local.xcconfig, which is included
+// below when it exists.
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Automatic
+
+#include? "Local.xcconfig"

@@ -1,0 +1,34 @@
+{
+  "identifier" : "6B0E3D5A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6F1C2A90",
+      "localizations" : [
+        {
+          "description" : "Dark mode, alternate app icons and a Pro badge. A thank-you; sending to the projector is always free.",
+          "displayName" : "Open Sketcher Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "pro.lifetime",
+      "referenceName" : "Pro (lifetime)",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

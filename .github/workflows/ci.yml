@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Unit and integration tests for the three packages. Every flag is tested in
+  # both positions (SPEC §11.2), so the suite runs three ways.
+  test:
+    name: Test (${{ matrix.flags }})
+    # Needs Xcode 26 or newer (Swift 6.2 tools, OS 26 SDKs).
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        flags: [default, all-on, all-off]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+      - name: swift test
+        run: make test-${{ matrix.flags }}
+
+  # The app and its Share extension, unsigned, for both platforms.
+  build:
+    name: Build (${{ matrix.target }})
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [build-mac, build-ios]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: command -v xcodegen || brew install xcodegen
+      - name: xcodegen generate, xcodebuild build
+        run: make ${{ matrix.target }}
+
+  lint:
+    name: Lint
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install linters
+        run: |
+          command -v swiftlint || brew install swiftlint
+          command -v swiftformat || brew install swiftformat
+      - name: SwiftLint and SwiftFormat
+        run: make lint

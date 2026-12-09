@@ -1,0 +1,98 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Added to Open Sketcher": {
+      "comment": "Share extension: confirmation that the shared image was saved. es/fr/de are AI-drafted and need native review.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu Open Sketcher hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadido a Open Sketcher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté à Open Sketcher"
+          }
+        }
+      }
+    },
+    "Adding to Open Sketcher…": {
+      "comment": "Share extension: shown while the shared image is being saved. es/fr/de are AI-drafted and need native review.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wird zu Open Sketcher hinzugefügt …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadiendo a Open Sketcher…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajout à Open Sketcher…"
+          }
+        }
+      }
+    },
+    "This image couldn’t be added.": {
+      "comment": "Share extension: the shared item could not be read or saved. es/fr/de are AI-drafted and need native review.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Bild konnte nicht hinzugefügt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se ha podido añadir esta imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible d’ajouter cette image."
+          }
+        }
+      }
+    },
+    "This image is too large to add.": {
+      "comment": "Share extension: the shared file is over the size limit. es/fr/de are AI-drafted and need native review.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Bild ist zu groß, um es hinzuzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta imagen es demasiado grande para añadirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette image est trop volumineuse pour être ajoutée."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

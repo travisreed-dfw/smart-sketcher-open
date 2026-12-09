@@ -1,0 +1,11 @@
+# Light SwiftFormat setup. `make lint` checks App/ and ShareExtension/ only;
+# `make format` rewrites those two folders. Packages are not reformatted in bulk.
+--swiftversion 6.0
+--indent 4
+--maxwidth 130
+--wraparguments before-first
+--wrapcollections before-first
+--commas always
+--self remove
+--ifdef indent
+--disable wrapMultilineStatementBraces,wrapIfStatementBodies,wrapConditionalBodies

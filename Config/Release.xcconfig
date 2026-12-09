@@ -1,0 +1,5 @@
+// Release — the App Store build. No override UI. Maps to BuildConfiguration.release.
+// (No compilation condition is needed: absence of DEBUG and TESTFLIGHT means release.
+// RELEASE is defined anyway so code can say what it means.)
+#include "Base.xcconfig"
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) RELEASE

@@ -1,0 +1,66 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Shown by the system when the app first asks to use Bluetooth. es/fr/de are AI-drafted and need native review.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher verwendet Bluetooth, um deinen Projektor zu finden und Bilder an ihn zu senden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Sketcher uses Bluetooth to find your projector and send images to it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher usa Bluetooth para encontrar tu proyector y enviarle imágenes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher utilise le Bluetooth pour trouver votre projecteur et lui envoyer des images."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Shown by the system when the app first asks to use the camera (iPhone and iPad only). es/fr/de are AI-drafted and need native review.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher verwendet die Kamera nur, wenn du ein Foto zum Abpausen aufnehmen möchtest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Sketcher uses the camera only when you choose to take a photo to trace."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher usa la cámara solo cuando decides hacer una foto para calcar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher utilise l’appareil photo uniquement lorsque vous choisissez de prendre une photo à décalquer."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

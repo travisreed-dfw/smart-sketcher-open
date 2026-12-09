@@ -67,3 +67,4 @@ fastlane/test_output
 *.xcodeproj
 DerivedData/
 .DS_Store
+Config/Local.xcconfig

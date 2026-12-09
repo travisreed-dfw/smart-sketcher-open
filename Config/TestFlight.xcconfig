@@ -1,0 +1,4 @@
+// TestFlight — optimised like Release, but keeps the hidden Developer screen
+// (runtime feature-flag overrides, SPEC §11.3). Maps to BuildConfiguration.testFlight.
+#include "Base.xcconfig"
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) TESTFLIGHT

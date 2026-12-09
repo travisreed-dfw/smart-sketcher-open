@@ -1,0 +1,139 @@
+# Hardware checklists
+
+Bluetooth to the real projector cannot be automated in CI, so these checks are done by
+hand. There are two lists:
+
+1. **M0 confirmation** — done once, the first time the code meets a real projector.
+2. **Per-release checklist** — copied into every release pull request and ticked off.
+
+Nothing on this page has been done yet. Record what you actually saw; an honest "did
+not work" is more useful than a tick.
+
+---
+
+## 1. M0 confirmation (SPEC §4.4)
+
+Goal: the test pattern (corner markers, colour bars, row numbers, a circle) shown
+correctly on a real projector. Work through the items in order; the earlier ones are
+the bigger risks.
+
+Record for the session:
+
+- Date: ____________  Tester: ____________
+- Projector (label / any version shown): ____________
+- Test device and OS version: ____________
+- App commit: ____________
+
+### 1. CoreBluetooth connects, discovers FFE3, subscribes and writes (SPEC §4.1)
+
+- [ ] The projector appears in an unfiltered scan. Advertised name as seen: ____________
+- [ ] The app connects.
+- [ ] The service is found. Service UUID as seen (is it FFE0?): ____________
+- [ ] Characteristic FFE3 is discovered by the specific-UUID request.
+- [ ] If not: is it discovered by the generic fallback? ____________
+- [ ] Subscribing to notifications succeeds.
+- [ ] A command write succeeds and a reply (`OK_nn`) arrives.
+- [ ] System version and LCD version are read. Values: ____________
+
+### 2. Negotiated write length, and split rows
+
+- [ ] `maximumWriteValueLength(for: .withoutResponse)` noted: ______ bytes
+- [ ] Packet size therefore used: ______ bytes
+- [ ] The test pattern displays correctly with rows split into packets.
+- [ ] Notifications seen during a transfer (`OK`, `OKOK`, `Done`?): ____________
+
+### 3. Orientation, rows and colours
+
+- [ ] The image is the right way up (corner markers in the right corners).
+- [ ] The image is not mirrored.
+- [ ] All 128 rows are present (row numbers visible top to bottom).
+- [ ] The colour bars show the right colours (red, green and blue not swapped).
+
+### 4. Pixel shape
+
+- [ ] Is the circle round? ______ If not, measured width : height = ____________
+      (This decides the Editor's crop aspect ratio.)
+
+### 5. Brightness, persistence, cancel, advertising
+
+- [ ] Brightness: lowest value that has an effect ______, highest ______, value read
+      back with Get Brightness ______
+- [ ] Does the image persist after the app disconnects? ______
+- [ ] After a cancelled transfer: what does the projector show, and does the next send
+      work without a power cycle? ____________
+- [ ] Does the toy still advertise while connected (check from a second device)? ______
+
+### Also note
+
+- [ ] Transfer time in Normal: ______ s. In Careful: ______ s.
+- [ ] Any failure the device reported, or did it fail only by silence? ____________
+- [ ] Anything unexpected: ____________
+
+After M0, update `docs/PROTOCOL.md` and SPEC §4 with what was learned, changing
+**[inferred]** and **[unknown]** labels where the hardware settled the question.
+
+---
+
+## 2. Per-release checklist
+
+Copy this section into the release pull request. Every box is ticked, or the release
+notes say why not. Command 0x15 (SD-card reset) is never sent, in testing or otherwise.
+
+Release: ______  Commit: ______  Tester: ______  Date: ______
+Projector: ______  Devices and OS versions: ____________
+
+### Connect
+
+- [ ] iPhone: first Connect shows the explanation, then the Bluetooth permission prompt.
+- [ ] iPhone: the projector is found, connects, and shows as connected.
+- [ ] iPad: the same.
+- [ ] Mac: the same.
+- [ ] Version readout appears on the Projector screen.
+- [ ] Projector switched off: the app shows the "not found" help, and does not hang.
+- [ ] Bluetooth switched off: the app says so plainly.
+- [ ] Bluetooth permission denied: the app says so plainly and points to Settings.
+
+### Send
+
+- [ ] A photo sends and is displayed the right way up, with the right colours.
+- [ ] What is projected matches the app's "as projected" preview.
+- [ ] Progress advances steadily and reaches the end.
+- [ ] Normal speed works. Time: ______ s
+- [ ] Careful speed works. Time: ______ s
+- [ ] Cancel mid-transfer: the app recovers, and the next send works.
+- [ ] Resend shows the last image again.
+- [ ] Clear projector blanks the image.
+- [ ] Three sends in a row without reconnecting all succeed.
+
+### Each kind of item
+
+- [ ] An image (edited: cropped, rotated, adjusted).
+- [ ] A Trace mode image; lines are visible and traceable.
+- [ ] A text item; legible at the size the app says is readable.
+- [ ] A drawing; strokes survive the downscale.
+- [ ] A sequence: Next, Back and Restart each project the right step.
+- [ ] An SVG import.
+
+### Brightness
+
+- [ ] The slider changes the projector's brightness across its range.
+- [ ] The setting is still right after reconnecting.
+
+### Lifecycle
+
+- [ ] Send the app to the background: it disconnects, and the toy is free for another
+      device.
+- [ ] Return to the app: it reconnects to the remembered projector.
+- [ ] Walk out of range mid-transfer: the app reports the stall and recovers.
+- [ ] Projector powered off mid-transfer: the same.
+- [ ] Forget this projector: the app no longer reconnects to it.
+
+### Without hardware
+
+- [ ] Demo mode ("Try without a projector") reaches every screen and shows sent frames.
+- [ ] Share extension: an image shared from Safari and from Photos lands in the Library
+      (iPhone, iPad, Mac).
+
+### Notes
+
+Anything that behaved differently from the last release: ____________
