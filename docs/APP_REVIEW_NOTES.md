@@ -74,7 +74,7 @@ https://github.com/travisreed-dfw/smart-sketcher-open
 - [ ] `demoMode` feature flag is on in the Release configuration.
 - [ ] Bundle id prefix changed from the `com.example` placeholder
       (`Config/Base.xcconfig`); App Group registered.
-- [ ] Final icon artwork in place of the placeholder icons.
+- [ ] Icon artwork approved by the owner (`Design/AppIcons`).
 - [ ] "Open Sketcher" reserved as the app name in App Store Connect.
 - [ ] `pro.lifetime` created in App Store Connect: non-consumable, $4.99, Family
       Sharing on, submitted with the build.

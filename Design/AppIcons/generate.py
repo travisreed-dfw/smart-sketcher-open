@@ -3,73 +3,101 @@
 
 Run from anywhere:  python3 Design/AppIcons/generate.py
 Then render PNGs:   swift Design/AppIcons/render.swift
+Then install:       python3 Design/AppIcons/install.py
 
-One glyph, eight colourways: the default icon plus seven Pro alternates. Each
-colourway comes in the three appearances iOS offers: light (plain name), dark
-(`-Dark`) and tinted (`-Tinted`, greyscale; the system applies the user's tint).
-Every icon is a full-bleed 1024 x 1024 square; the system applies its own mask.
+The design is one bold object in the manner of the system icons: a star caught in
+a projector's beam, on a soft gradient ground. Eight colourways (the default plus
+seven Pro alternates), each in the three appearances iOS offers: light (plain
+name), dark (`-Dark`) and tinted (`-Tinted`, greyscale; the system applies the
+user's tint). Every icon is a full-bleed 1024 x 1024 square; the system applies
+its own corner mask and edge highlights.
 """
+import math
 from pathlib import Path
 
-# name: (background, projector body, lens, beam, paper, drawing stroke, pencil)
+# name: ground (top, bottom), star (top, bottom), beam colour, dark-mode accent (top, bottom)
 ICONS = {
-    "AppIcon":   ("#2F6BFF", "#FFFFFF", "#12307A", "#FFFFFF", "#FFFFFF", "#2F6BFF", "#FFC531"),
-    "Sunset":    ("#FF6B35", "#FFFFFF", "#7A2A0C", "#FFFFFF", "#FFFFFF", "#FF6B35", "#2B2D42"),
-    "Mint":      ("#12A67E", "#FFFFFF", "#0A4E3C", "#FFFFFF", "#FFFFFF", "#12A67E", "#FFC531"),
-    "Grape":     ("#7A54F0", "#FFFFFF", "#2E1A78", "#FFFFFF", "#FFFFFF", "#7A54F0", "#FFC531"),
-    "Bubblegum": ("#F24E94", "#FFFFFF", "#7A1444", "#FFFFFF", "#FFFFFF", "#F24E94", "#2B2D42"),
-    "Midnight":  ("#12141C", "#E9ECF5", "#12141C", "#FFE27A", "#FFF7DA", "#12141C", "#FFC531"),
-    "Paper":     ("#F3EFE6", "#23262F", "#F3EFE6", "#23262F", "#FFFFFF", "#E5484D", "#23262F"),
-    "Gold":      ("#1A1A1E", "#F2C14E", "#1A1A1E", "#F2C14E", "#FFF4D6", "#1A1A1E", "#F2C14E"),
+    "AppIcon":   (("#5AA2FF", "#1A56F0"), ("#FFFFFF", "#DDE9FF"), "#FFFFFF", ("#7DB4FF", "#2F6BFF")),
+    "Sunset":    (("#FFA24D", "#F4511E"), ("#FFFFFF", "#FFE8D6"), "#FFFFFF", ("#FFB066", "#FF6A2B")),
+    "Mint":      (("#4FE0B0", "#0E9E78"), ("#FFFFFF", "#DDF7EE"), "#FFFFFF", ("#6BEBC0", "#17B58A")),
+    "Grape":     (("#A98BFF", "#6238E8"), ("#FFFFFF", "#E8E0FF"), "#FFFFFF", ("#B9A2FF", "#7A54F0")),
+    "Bubblegum": (("#FF8DBD", "#EC3F86"), ("#FFFFFF", "#FFE0EC"), "#FFFFFF", ("#FF9CC6", "#F24E94")),
+    "Midnight":  (("#2B3566", "#0C1030"), ("#FFE98A", "#FFC02E"), "#FFE27A", ("#FFE98A", "#FFC02E")),
+    "Paper":     (("#FFFFFF", "#ECE7DB"), ("#FF6F61", "#E0353B"), "#F2B35E", ("#FF8478", "#F0444A")),
+    "Gold":      (("#2C2C30", "#0E0E10"), ("#FFE7A3", "#E0A526"), "#F2C14E", ("#FFE7A3", "#E0A526")),
 }
 
-# The one colour that identifies each colourway on a dark background.
-ACCENTS = {
-    "AppIcon": "#5B8CFF", "Sunset": "#FF7F4D", "Mint": "#2FCB9F", "Grape": "#9B7CFF",
-    "Bubblegum": "#FF6FAB", "Midnight": "#FFE27A", "Paper": "#FF6166", "Gold": "#F2C14E",
-}
-DARK_GROUND = "#15171C"
-DARK_PAPER = "#2A2E38"
+DARK_GROUND = ("#2A2B30", "#0D0D0F")
+TINTED = (("#1E1E1E", "#000000"), ("#FFFFFF", "#C9C9C9"), "#FFFFFF")
+
+
+def star_path(cx: float, cy: float, outer: float, inner: float) -> str:
+    points = []
+    for index in range(10):
+        radius = outer if index % 2 == 0 else inner
+        angle = -math.pi / 2 + index * math.pi / 5
+        points.append(f"{cx + radius * math.cos(angle):.1f} {cy + radius * math.sin(angle):.1f}")
+    return "M" + " L".join(points) + " Z"
+
+
+STAR = star_path(512, 602, 286, 132)
+
+TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{ground_top}"/><stop offset="1" stop-color="{ground_bottom}"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{beam}" stop-opacity="{beam_strength}"/>
+      <stop offset="1" stop-color="{beam}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{star_top}"/><stop offset="1" stop-color="{star_bottom}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ground)"/>
+  <!-- the projector's beam, widening from the lens -->
+  <path d="M430 150 L594 150 L1010 1024 L14 1024 Z" fill="url(#beam)"/>
+  <!-- the lens -->
+  <rect x="402" y="92" width="220" height="64" rx="32" fill="url(#star)"/>
+  <!-- the star: a soft glass fill inside a bold outline -->
+  <path d="{star}" fill="{star_top}" fill-opacity="{glass}" stroke="url(#star)" stroke-width="58"
+        stroke-linejoin="round"/>
+</svg>
+"""
+
+
+def light(name):
+    ground, star, beam, _ = ICONS[name]
+    return dict(ground_top=ground[0], ground_bottom=ground[1], star_top=star[0], star_bottom=star[1],
+                beam=beam, beam_strength="0.46", glass="0.20")
 
 
 def dark(name):
-    accent = ACCENTS[name]
-    return (DARK_GROUND, accent, DARK_GROUND, accent, DARK_PAPER, accent, "#F1F3F8")
+    accent = ICONS[name][3]
+    return dict(ground_top=DARK_GROUND[0], ground_bottom=DARK_GROUND[1], star_top=accent[0],
+                star_bottom=accent[1], beam=accent[0], beam_strength="0.34", glass="0.16")
 
 
-# Greyscale only: the same for every colourway, because the system supplies the colour.
-TINTED = ("#000000", "#FFFFFF", "#000000", "#FFFFFF", "#3C3C3C", "#FFFFFF", "#B8B8B8")
+def tinted(_name=None):
+    ground, star, beam = TINTED
+    return dict(ground_top=ground[0], ground_bottom=ground[1], star_top=star[0], star_bottom=star[1],
+                beam=beam, beam_strength="0.30", glass="0.14")
 
-TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <rect width="1024" height="1024" fill="{bg}"/>
-  <!-- light beam -->
-  <path d="M452 318 L572 318 L836 640 L188 640 Z" fill="{beam}" fill-opacity="0.26"/>
-  <!-- projector head -->
-  <rect x="372" y="132" width="280" height="150" rx="52" fill="{body}"/>
-  <rect x="452" y="262" width="120" height="64" rx="22" fill="{body}"/>
-  <circle cx="512" cy="207" r="40" fill="{lens}"/>
-  <!-- paper -->
-  <rect x="164" y="560" width="696" height="332" rx="56" fill="{paper}"/>
-  <!-- the drawing being traced: a star, last stroke still to do -->
-  <path d="M512 618 L548 698 L636 708 L570 766 L590 852 L512 806 L434 852 L454 766 L388 708 L476 698 Z"
-        fill="none" stroke="{ink}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
-  <!-- pencil -->
-  <g transform="translate(688 742) rotate(38)">
-    <rect x="-22" y="-150" width="44" height="118" rx="10" fill="{pencil}"/>
-    <path d="M-22 -36 L22 -36 L0 8 Z" fill="{pencil}"/>
-  </g>
-</svg>
-"""
+
+APPEARANCES = (("", light), ("-Dark", dark), ("-Tinted", tinted))
+
+
+def svg(name: str, appearance=light) -> str:
+    return TEMPLATE.format(star=STAR, **appearance(name))
 
 
 def main() -> None:
     out = Path(__file__).parent / "svg"
     out.mkdir(exist_ok=True)
-    for name, light in ICONS.items():
-        for suffix, colours in (("", light), ("-Dark", dark(name)), ("-Tinted", TINTED)):
-            bg, body, lens, beam, paper, ink, pencil = colours
-            svg = TEMPLATE.format(bg=bg, body=body, lens=lens, beam=beam, paper=paper, ink=ink, pencil=pencil)
-            (out / f"{name}{suffix}.svg").write_text(svg)
+    for name in ICONS:
+        for suffix, appearance in APPEARANCES:
+            (out / f"{name}{suffix}.svg").write_text(svg(name, appearance))
         print("wrote", name)
 
 

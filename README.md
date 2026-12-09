@@ -122,11 +122,11 @@ the App Store.
 | `App/` | The thin app target: entry point, Info.plist, entitlements, assets. |
 | `ShareExtension/` | Receives a shared image and drops it in the app's inbox. |
 | `Config/` | Build settings, including the bundle id prefix. |
+| `Design/AppIcons` | Icon sources (SVG), renders (PNG) and the script that installs them into the asset catalog. |
 | `docs/` | Protocol write-up, hardware checklists, App Review notes. |
 
-The app icons in `App/Assets.xcassets` are placeholders drawn by
-`docs/tools/generate_placeholder_icons.swift` (`make icons`). Final artwork does not
-exist yet.
+The app icons are generated from one template in `Design/AppIcons` (`make icons`):
+the default icon and seven alternates, each in light, dark and tinted appearances.
 
 ## Contributing
 

@@ -6,7 +6,7 @@
 #   make build-ios   build the app and Share extension for the iOS Simulator (unsigned)
 #   make lint        SwiftLint and SwiftFormat checks on App/ and ShareExtension/
 #   make format      apply SwiftFormat to App/ and ShareExtension/
-#   make icons       redraw the placeholder app icons
+#   make icons       regenerate the app icons from Design/AppIcons
 #   make clean       remove generated project and build output
 
 PACKAGES := SketcherKit OpenSketcherCore OpenSketcherUI
@@ -62,7 +62,9 @@ format:
 	swiftformat $(SHELL_SOURCES)
 
 icons:
-	swift docs/tools/generate_placeholder_icons.swift
+	python3 Design/AppIcons/generate.py
+	swift Design/AppIcons/render.swift
+	python3 Design/AppIcons/install.py
 
 clean:
 	rm -rf $(PROJECT) $(DERIVED_DATA)

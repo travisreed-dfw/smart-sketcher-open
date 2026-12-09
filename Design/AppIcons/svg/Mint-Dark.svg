@@ -1,19 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <rect width="1024" height="1024" fill="#15171C"/>
-  <!-- light beam -->
-  <path d="M452 318 L572 318 L836 640 L188 640 Z" fill="#2FCB9F" fill-opacity="0.26"/>
-  <!-- projector head -->
-  <rect x="372" y="132" width="280" height="150" rx="52" fill="#2FCB9F"/>
-  <rect x="452" y="262" width="120" height="64" rx="22" fill="#2FCB9F"/>
-  <circle cx="512" cy="207" r="40" fill="#15171C"/>
-  <!-- paper -->
-  <rect x="164" y="560" width="696" height="332" rx="56" fill="#2A2E38"/>
-  <!-- the drawing being traced: a star, last stroke still to do -->
-  <path d="M512 618 L548 698 L636 708 L570 766 L590 852 L512 806 L434 852 L454 766 L388 708 L476 698 Z"
-        fill="none" stroke="#2FCB9F" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
-  <!-- pencil -->
-  <g transform="translate(688 742) rotate(38)">
-    <rect x="-22" y="-150" width="44" height="118" rx="10" fill="#F1F3F8"/>
-    <path d="M-22 -36 L22 -36 L0 8 Z" fill="#F1F3F8"/>
-  </g>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2B30"/><stop offset="1" stop-color="#0D0D0F"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6BEBC0" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#6BEBC0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6BEBC0"/><stop offset="1" stop-color="#17B58A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ground)"/>
+  <!-- the projector's beam, widening from the lens -->
+  <path d="M430 150 L594 150 L1010 1024 L14 1024 Z" fill="url(#beam)"/>
+  <!-- the lens -->
+  <rect x="402" y="92" width="220" height="64" rx="32" fill="url(#star)"/>
+  <!-- the star: a soft glass fill inside a bold outline -->
+  <path d="M512.0 316.0 L589.6 495.2 L784.0 513.6 L637.5 642.8 L680.1 833.4 L512.0 734.0 L343.9 833.4 L386.5 642.8 L240.0 513.6 L434.4 495.2 Z" fill="#6BEBC0" fill-opacity="0.16" stroke="url(#star)" stroke-width="58"
+        stroke-linejoin="round"/>
 </svg>

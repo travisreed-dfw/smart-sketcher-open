@@ -83,7 +83,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Alternate icons are an iOS/iPadOS feature (SPEC §7). Names must match
         # the *.appiconset folders in App/Assets.xcassets.
-        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "AppIcon-Blueprint AppIcon-Chalkboard AppIcon-Crayon AppIcon-Midnight AppIcon-Mint AppIcon-Sunrise"
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "AppIcon-Sunset AppIcon-Mint AppIcon-Grape AppIcon-Bubblegum AppIcon-Midnight AppIcon-Paper AppIcon-Gold"
         ENABLE_PREVIEWS: YES
 
   # Share extension: validates a shared image and drops it in the app-group
