@@ -190,6 +190,23 @@ Projector: ______  Devices and OS versions: ____________
 - [ ] Projector powered off mid-transfer: the same.
 - [ ] Forget this projector: the app no longer reconnects to it.
 
+### Cartridges (flag `cartridges`)
+
+- [ ] With a cartridge in: Cartridges offers "Add This Cartridge"; after naming it,
+      the folder shows the right number of lessons.
+- [ ] Open a lesson: the projector starts it, and the screen shows "Step 1 of N".
+- [ ] Next, Previous, Replay and a tap on a far step number all end on the step shown.
+- [ ] Take a cover photo for a lesson and for the cartridge; retake one; remove one.
+- [ ] "Count Steps in Every Lesson" finishes, and Stop stops it.
+- [ ] Take the cartridge out, then Check Projector: the lesson controls are disabled
+      and the screen says why. Put it back: they work again.
+- [ ] From inside a lesson, pick another screen in the sidebar (iPad) and come back.
+      (This once stopped the app.)
+- [ ] The step buttons are readable in light and in dark appearance.
+
+Done on 10 December 2026 (iPad, one cartridge): adding, lesson count, opening a
+lesson, stepping. The rest is still to do.
+
 ### Without hardware
 
 - [ ] Demo mode ("Try without a projector") reaches every screen and shows sent frames.

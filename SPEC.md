@@ -230,7 +230,10 @@ time, like a drawing lesson.
 The toy takes cartridges of step-by-step drawing lessons, and the projector can be
 told which lesson and step to show (§4.5; commands in docs/TINKERING.md). This
 screen is a remote control for them. Nothing here is a Pro feature. Built, behind
-the `cartridges` flag, and not yet used on hardware from the app.
+the `cartridges` flag. First used on hardware from the app on 10 December 2026 (an
+iPad and the owner's cartridge): adding the cartridge, opening a lesson and stepping
+through it worked. Cover photos, the full step count and a second cartridge have not
+been tried on hardware.
 
 - **Folders, one per cartridge.** A cartridge is recognised by the id the projector
   reports for it (Get SD Id; `00_41` on the owner's). When a cartridge the app has
