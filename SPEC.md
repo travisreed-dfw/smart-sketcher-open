@@ -71,7 +71,8 @@ appearance branch to maintain.
 (`fileImporter`), Camera (iOS/iPadOS), Paste, **New Text**, **New Drawing**,
 **New Sequence**, and a **"Find clipart online"** row that opens clipart-library.com in
 the system browser (§6). Accepts drag-and-drop and images arriving via the Share
-extension. Context menu: Send, Edit, Tags…, Favourite, Duplicate, Delete.
+extension. Context menu: Send, Edit, Rename, Tags…, Favourite, Duplicate, Delete. Rename changes
+only the name shown in the app; an empty name is refused.
 
 Organisation is by **tags**, with a view switch:
 - **Grid view** (default): one flat grid, newest first, with filters for All /

@@ -47,6 +47,18 @@ import Testing
         #expect(model.items.map(\.name) == ["Dog"])
     }
 
+    @Test func renamingAnItemChangesItsNameAndAnEmptyNameIsRefused() async throws {
+        let app = try makeApp()
+        let model = LibraryModel(app: app, scope: .all)
+        await model.importImages([(samplePNG(), nil)], source: .shareExtension)
+        let item = try #require(model.items.first)
+        model.rename(item, to: "  Cactus ")
+        #expect(model.items.map(\.name) == ["Cactus"])
+        model.rename(item, to: "   ")
+        #expect(model.items.map(\.name) == ["Cactus"])
+        #expect(app.notice != nil)
+    }
+
     @Test func toggleFavouriteOnAMixedSelectionMakesAllFavourite() async throws {
         let app = try makeApp()
         let model = LibraryModel(app: app, scope: .all)

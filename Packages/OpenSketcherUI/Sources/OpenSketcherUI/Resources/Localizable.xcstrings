@@ -4643,6 +4643,28 @@
         }
       }
     },
+    "Rename Item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Element umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar elemento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer l’élément"
+          }
+        }
+      }
+    },
     "Rename Projector": {
       "localizations": {
         "de": {

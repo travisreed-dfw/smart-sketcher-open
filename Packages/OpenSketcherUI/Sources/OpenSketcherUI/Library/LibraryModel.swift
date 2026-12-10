@@ -118,6 +118,11 @@ final class LibraryModel {
         app.attempt { try app.library.setFavourite(makeFavourite, for: items) }
     }
 
+    /// Gives an item a new name. An empty name is refused and reported.
+    func rename(_ item: Item, to name: String) {
+        app.attempt { try app.library.rename(item, to: name) }
+    }
+
     func duplicate(_ item: Item) {
         app.attempt { _ = try app.library.duplicate(item) }
     }

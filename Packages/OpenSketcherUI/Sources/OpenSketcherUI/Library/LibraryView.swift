@@ -28,6 +28,8 @@ struct LibraryView: View {
     @State private var isPickingPhotos = false
     @State private var isPickingFiles = false
     @State private var pendingDelete: [Item] = []
+    @State private var renaming: Item?
+    @State private var renameText = ""
     @State private var isExplainingClipart = false
     @AppStorage("library.layout") private var layoutRaw = LibraryModel.Layout.grid.rawValue
     @AppStorage("hasSeenClipartNote") private var hasSeenClipartNote = false
@@ -167,6 +169,14 @@ struct LibraryView: View {
                 pendingDelete = []
             }
         }
+        .alert(tr("Rename Item"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField(tr("Name"), text: $renameText)
+            Button(tr("Cancel"), role: .cancel) { renaming = nil }
+            Button(tr("Rename")) {
+                if let renaming { model.rename(renaming, to: renameText) }
+                renaming = nil
+            }
+        }
         .alert(tr("Finding Clipart"), isPresented: $isExplainingClipart) {
             Button(tr("Open Browser")) {
                 hasSeenClipartNote = true
@@ -218,6 +228,12 @@ struct LibraryView: View {
         }
         Button { pushed = .item(item.id) } label: {
             Label(tr("Edit"), systemImage: "slider.horizontal.3")
+        }
+        Button {
+            renameText = item.name
+            renaming = item
+        } label: {
+            Label(tr("Rename"), systemImage: "pencil")
         }
         Button { sheet = .tags([item.id]) } label: {
             Label(tr("Tags…"), systemImage: "tag")
