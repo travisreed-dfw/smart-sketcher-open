@@ -35,7 +35,10 @@ everything else on this page is still to do, including any run on iPhone or iPad
   and bottom edges are too faint in the photo to call. By eye: barely visible along
   the bottom, not visible on the left. A 1-pixel line is too faint to settle it, so
   the pattern gained blue edge steps (1 to 4 pixels thick, with a comparison line) in
-  the middle of each side; these have not been seen on hardware yet.
+  the middle of each side. From a photo of those: the top shows all four steps; on
+  the left the comparison line is visible but the thinnest step is not, which
+  suggests the first column is lost (or masked by the toy's optics); the right and
+  bottom are too blurred in the photo to count. To be confirmed by eye.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version
