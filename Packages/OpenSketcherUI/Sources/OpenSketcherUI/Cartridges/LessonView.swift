@@ -107,17 +107,26 @@ struct LessonView: View {
 
     @ViewBuilder private var controls: some View {
         Button { Task { await model.previous(); announce(nil) } } label: {
-            Label(tr("Previous"), systemImage: "backward.frame")
+            controlLabel(tr("Previous"), "backward.frame")
         }
         .secondaryButton()
         Button { Task { await model.replay() } } label: {
-            Label(tr("Replay"), systemImage: "arrow.counterclockwise")
+            controlLabel(tr("Replay"), "arrow.counterclockwise")
         }
         .secondaryButton()
         Button { Task { await model.next(); announce(nil) } } label: {
-            Label(tr("Next"), systemImage: "forward.frame")
+            controlLabel(tr("Next"), "forward.frame")
         }
         .primaryButton()
+    }
+
+    /// Not a `Label`: inside a form row a label loses its title and its icon takes
+    /// the accent colour, which made Next a blank blue button.
+    private func controlLabel(_ title: String, _ symbol: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: symbol).accessibilityHidden(true)
+            Text(title)
+        }
     }
 
     private func stepText(count: Int?) -> String {

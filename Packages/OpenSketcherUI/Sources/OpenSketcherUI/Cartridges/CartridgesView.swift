@@ -11,7 +11,10 @@ enum CartridgeRoute: Hashable {
 /// folders, one per cartridge.
 struct CartridgesView: View {
     let app: AppModel
-    @State private var path: [CartridgeRoute] = []
+    /// Type-erased on purpose. When the sidebar swaps this screen for another, SwiftUI
+    /// hands this stack the other screen's path for a moment; a typed array cannot
+    /// hold those values and the app stopped (seen on an iPad).
+    @State private var path = NavigationPath()
     @State private var isNaming = false
     @State private var newName = ""
 
@@ -64,7 +67,7 @@ struct CartridgesView: View {
                 TextField(tr("Name"), text: $newName)
                 Button(tr("Add")) {
                     Task {
-                        if let id = await model.addInserted(name: newName) { path = [.folder(id)] }
+                        if let id = await model.addInserted(name: newName) { path.append(CartridgeRoute.folder(id)) }
                     }
                 }
                 Button(tr("Cancel"), role: .cancel) {}
