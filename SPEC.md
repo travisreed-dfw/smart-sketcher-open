@@ -397,7 +397,12 @@ row numbers, a circle) on a real projector. The M0 checklist, in order:
 ### 4.5 Open protocol questions
 - Brightness value range (the one parameter still genuinely unknown).
 - Whether the device reports failure in any way, or only by silence.
-- Behaviour if a transfer is abandoned midway (needs a reset command? power cycle?).
+- Behaviour if a transfer is abandoned midway. **Answered on hardware (9 December 2026):** the projector does not forget
+  an unfinished picture, even after a disconnect. It takes whatever is written next
+  (the next Send Image command and its pixels) as the missing bytes, so the next
+  picture starts drawing where the old one stopped. No reset command is known. The
+  app therefore counts the bytes still owed and writes them as white (0xFF) before
+  anything new. Whether the projector ever gives up waiting by itself is unknown.
 - Exercise/SD-card content format.
 
 ### 4.6 Image-prep reference for the Editor

@@ -83,10 +83,12 @@ public actor VirtualProjector: SketcherTransport {
         connectCount += 1
     }
 
+    /// Disconnecting does not make the projector forget a half-received picture: it
+    /// goes on waiting for the rest, and takes whatever is written next as pixels
+    /// (seen on hardware: a new picture sent after a cancelled one started drawing
+    /// where the old one stopped).
     public func disconnect() async {
         isConnected = false
-        incoming = nil // assumed: a dropped link abandons a half-received image
-        pendingRowAck = false
     }
 
     public func write(_ bytes: [UInt8]) async throws {
@@ -104,8 +106,6 @@ public actor VirtualProjector: SketcherTransport {
     public func dropConnection() {
         guard isConnected else { return }
         isConnected = false
-        incoming = nil
-        pendingRowAck = false
         dropped.yield()
     }
 
@@ -140,16 +140,17 @@ public actor VirtualProjector: SketcherTransport {
     private func receiveImageBytes(_ bytes: [UInt8]) throws {
         guard var buffer = incoming else { return }
         let before = buffer.count
+        // A stalled write never arrives.
+        if let limit = behaviour.stallAtImageByte, before < limit, before + bytes.count >= limit {
+            behaviour.stallAtImageByte = nil
+            throw SketcherError.stalled
+        }
         buffer.append(contentsOf: bytes)
         if buffer.count > SketcherProtocol.frameByteCount {
             buffer.removeLast(buffer.count - SketcherProtocol.frameByteCount)
         }
         incoming = buffer
 
-        if let limit = behaviour.stallAtImageByte, before < limit, buffer.count >= limit {
-            behaviour.stallAtImageByte = nil
-            throw SketcherError.stalled
-        }
         if let limit = behaviour.disconnectAtImageByte, before < limit, buffer.count >= limit {
             behaviour.disconnectAtImageByte = nil
             dropConnection()

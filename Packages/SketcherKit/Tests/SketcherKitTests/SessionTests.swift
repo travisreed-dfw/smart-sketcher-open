@@ -80,7 +80,8 @@ import Testing
 
         #expect(await projector.lastCompleteFrame == frame)
         #expect(await projector.connectCount == 2)
-        #expect(await projector.completedFrameCount == 1)
+        // The stalled picture is finished off first, then the whole frame is sent.
+        #expect(await projector.completedFrameCount == 2)
     }
 
     @Test func aDroppedConnectionFailsTheSend() async throws {
@@ -111,6 +112,41 @@ import Testing
         try await session.connect()
         try await session.send(.white, timing: .immediate)
         #expect(await projector.lastCompleteFrame == .white)
+    }
+
+    @Test func aPictureSentAfterACancelStartsAtTheTop() async throws {
+        // Found on hardware: the projector keeps waiting for the rest of a cancelled
+        // picture, even across a disconnect, so the next one began where it stopped.
+        let (session, projector) = try await connected()
+        let slow = TransferTiming(commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1))
+        let task = Task { try await session.send(.black, timing: slow) }
+        try await Task.sleep(for: .milliseconds(150))
+        task.cancel()
+        _ = try? await task.value
+
+        let frame = gradientFrame()
+        try await session.connect()
+        try await session.send(frame, timing: .immediate)
+        #expect(await projector.lastCompleteFrame == frame)
+        // The cancelled picture was completed, then the new one sent whole.
+        #expect(await projector.completedFrameCount == 2)
+        #expect(await session.state == .connected)
+    }
+
+    @Test func aCommandSentAfterACancelDoesNotUpsetTheNextPicture() async throws {
+        // Until the old picture is finished the projector takes commands as pixels too.
+        let (session, projector) = try await connected()
+        let slow = TransferTiming(commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1))
+        let task = Task { try await session.send(.black, timing: slow) }
+        try await Task.sleep(for: .milliseconds(150))
+        task.cancel()
+        _ = try? await task.value
+
+        try await session.connect()
+        try await session.setBrightness(40)
+        let frame = gradientFrame()
+        try await session.send(frame, timing: .immediate)
+        #expect(await projector.lastCompleteFrame == frame)
     }
 
     @Test func progressRisesToOne() async throws {

@@ -28,6 +28,17 @@ public actor SketcherSession {
     /// Whether the device said `Done` after the last send. Diagnostic only.
     public private(set) var lastSendWasConfirmed = false
 
+    /// Bytes of an unfinished picture the projector is still waiting for. It does not
+    /// forget a picture that was cancelled or cut off, even across a disconnect, and
+    /// takes whatever is written next as the missing pixels (seen on hardware). So
+    /// before anything new is sent, the old picture is finished off.
+    public private(set) var owedImageBytes = 0
+
+    /// What an unfinished picture is finished with: white. Every byte is 0xFF, so it
+    /// reads the same wherever in a pixel it lands, and if the projector had already
+    /// given up on the old picture it is no command at all.
+    static let fillerByte: UInt8 = 0xFF
+
     private let transport: any SketcherTransport
     private var isBusy = false
     private var pump: Task<Void, Never>?
@@ -86,7 +97,8 @@ public actor SketcherSession {
 
     /// Sends one image. If the link stalls, reconnects and tries once more before
     /// failing with `.stalled`. Cancelling the calling task stops the transfer and
-    /// drops the connection, so the projector is not left waiting for the rest.
+    /// drops the connection. The projector is then still waiting for the rest of that
+    /// picture; the next send finishes it off first (`owedImageBytes`).
     public func send(_ frame: Frame, timing: TransferTiming = .normal) async throws {
         guard state.isConnected else { throw SketcherError.notConnected }
         guard !isBusy else { throw SketcherError.busy }
@@ -116,22 +128,57 @@ public actor SketcherSession {
     }
 
     private func transmit(_ frame: Frame, timing: TransferTiming) async throws {
+        setState(.sending(progress: 0))
+        let maximumWriteLength = await transport.maximumWriteLength
+        let total = Double(owedImageBytes + SketcherProtocol.frameByteCount)
+        var written = 0.0
+        try await finishUnfinishedPicture(timing: timing, maximumWriteLength: maximumWriteLength) { count in
+            written += Double(count)
+            self.setState(.sending(progress: written / total))
+        }
         acknowledgedRows = 0
         lastSendWasConfirmed = false
-        setState(.sending(progress: 0))
         try await transport.write(Command.sendImage.bytes)
+        owedImageBytes = SketcherProtocol.frameByteCount
         try await Task.sleep(for: timing.commandSettle)
-        let maximumWriteLength = await transport.maximumWriteLength
         for row in 0..<Frame.height {
             try Task.checkCancellation()
             for packet in Packetizer.packets(for: frame.row(row), maximumWriteLength: maximumWriteLength) {
                 try await transport.write(packet)
+                owedImageBytes -= packet.count
             }
-            setState(.sending(progress: Double(row + 1) / Double(Frame.height)))
+            written += Double(SketcherProtocol.rowByteCount)
+            setState(.sending(progress: written / total))
             if row < Frame.height - 1 {
                 try await Task.sleep(for: timing.rowDelay)
             }
         }
+    }
+
+    /// Writes the rest of a picture the projector is still waiting for, as white,
+    /// at the same pace as any other picture.
+    private func finishUnfinishedPicture(
+        timing: TransferTiming, maximumWriteLength: Int, wrote: (Int) -> Void
+    ) async throws {
+        guard owedImageBytes > 0 else { return }
+        Self.log.info("Finishing an unfinished picture: \(self.owedImageBytes) bytes")
+        while owedImageBytes > 0 {
+            try Task.checkCancellation()
+            // First up to the end of the row that was cut short, then whole rows.
+            let partial = owedImageBytes % SketcherProtocol.rowByteCount
+            let row = [UInt8](repeating: Self.fillerByte, count: partial > 0 ? partial : SketcherProtocol.rowByteCount)
+            for packet in Packetizer.packets(for: row[...], maximumWriteLength: maximumWriteLength) {
+                try await transport.write(packet)
+                owedImageBytes -= packet.count
+            }
+            wrote(row.count)
+            try await Task.sleep(for: timing.rowDelay)
+        }
+    }
+
+    /// While a picture is unfinished the projector takes a command as pixels too.
+    private func commandWasWritten() {
+        owedImageBytes = max(0, owedImageBytes - SketcherProtocol.commandLength)
     }
 
     // MARK: Commands
@@ -183,6 +230,7 @@ public actor SketcherSession {
             throw state.isConnected ? SketcherError.busy : SketcherError.notConnected
         }
         try await transport.write(command.bytes)
+        commandWasWritten()
     }
 
     private func sendCommand(
@@ -210,6 +258,7 @@ public actor SketcherSession {
     private func writeForWaiter(_ id: UUID, bytes: [UInt8]) async {
         do {
             try await transport.write(bytes)
+            commandWasWritten()
         } catch {
             waiters.removeValue(forKey: id)?.continuation.resume(throwing: Self.sketcherError(from: error))
         }

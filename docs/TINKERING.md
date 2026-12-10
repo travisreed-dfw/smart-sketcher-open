@@ -170,6 +170,13 @@ edge appears to lose its first column; the top does not; the right and bottom co
 not be judged. Treat the outer pixel or two as untrustworthy and keep anything that
 matters away from the edge.
 
+**Never leave a picture half-sent.** The projector does not forget an unfinished
+picture, even if you disconnect. It keeps counting bytes: the next thing you write,
+including your next Send Image command, is taken as the missing pixels, and your new
+picture starts drawing from where the old one stopped. [seen] We know of no reset
+command. If you stop a transfer early, count how many of the 40,960 bytes you still
+owe and write them (we use `0xFF`, which is white) before sending anything else.
+
 **Design for 160 × 128.** That is very few pixels. Bold shapes and thick lines survive;
 fine detail and small text do not. Photos need turning into line art to be traceable.
 
@@ -204,7 +211,8 @@ Good places to start if you want to find something new:
 - Partial-image updates (`0x17`): the exact parameters, and how much faster they are.
   This would make step-by-step drawings far quicker than a full picture each time.
 - Whether a transfer driven by the `OK` acknowledgements beats fixed pauses.
-- What happens to a transfer abandoned halfway: does the next one just work?
+- Whether the projector ever gives up on a half-sent picture by itself (see the
+  lesson above). A power cycle presumably clears it; we have not timed anything else.
 - Whether the picture stays up after you disconnect.
 - The lowest useful brightness value.
 - The built-in exercises and the SD card's contents and format.
