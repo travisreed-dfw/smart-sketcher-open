@@ -30,7 +30,9 @@ everything else on this page is still to do, including any run on iPhone or iPad
   The circle looks round in a photo taken square-on, so projected pixels are close
   to square. Black parts of the pattern (the border and the bottom-right corner
   square) could not be seen, because black is simply no light; the border is now
-  magenta and that corner yellow, and has not been re-checked on hardware.
+  magenta and that corner yellow. Re-sent the same evening: the yellow corner shows,
+  and the magenta line is clear along the top and right edges in a photo; the left
+  and bottom edges are too faint in the photo to call, and need a look by eye.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version
