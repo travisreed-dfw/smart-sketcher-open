@@ -28,6 +28,7 @@ enum LibraryScope: Hashable {
 enum SidebarItem: Hashable {
     case library(LibraryScope)
     case sequences
+    case cartridges
     case projector
     case settings
 }
@@ -115,6 +116,11 @@ public struct RootView: View {
             Tab(tr("Library"), systemImage: "photo.on.rectangle", value: SidebarItem.library(.all)) {
                 LibraryStack(app: app, scope: .all, showsCollections: true)
             }
+            if app.offersCartridges {
+                Tab(tr("Cartridges"), systemImage: "rectangle.stack", value: SidebarItem.cartridges) {
+                    CartridgesView(app: app)
+                }
+            }
             Tab(tr("Projector"), systemImage: "videoprojector", value: SidebarItem.projector) {
                 NavigationStack { ProjectorView(model: app.projector) }
             }
@@ -157,6 +163,10 @@ public struct RootView: View {
                     }
                 }
                 Section {
+                    if app.offersCartridges {
+                        Label(tr("Cartridges"), systemImage: "rectangle.stack")
+                            .tag(SidebarItem.cartridges)
+                    }
                     Label(tr("Projector"), systemImage: "videoprojector")
                         .tag(SidebarItem.projector)
                     #if !os(macOS)
@@ -176,6 +186,8 @@ public struct RootView: View {
                     SequenceListView(app: app)
                         .routes(app: app)
                 }
+            case .cartridges:
+                CartridgesView(app: app)
             case .projector:
                 NavigationStack { ProjectorView(model: app.projector) }
             case .settings:

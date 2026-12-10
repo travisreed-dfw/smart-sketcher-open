@@ -23,6 +23,72 @@
         }
       }
     },
+    "%@ lessons": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ Lektionen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ lecciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ leçons"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ sur %@"
+          }
+        }
+      }
+    },
+    "%@ steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ Schritte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ étapes"
+          }
+        }
+      }
+    },
     "A Swift/CoreBluetooth port that showed the protocol works through CoreBluetooth and surfaced a characteristic-discovery quirk specific to this device.": {
       "localizations": {
         "de": {
@@ -85,6 +151,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Un achat unique qui ajoute le mode sombre, un choix d’icônes d’app et un badge Pro. Tout ce qui sert à envoyer des images à votre projecteur est gratuit et le restera toujours."
+          }
+        }
+      }
+    },
+    "A photo of the finished drawing makes this lesson easy to find again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ein Foto der fertigen Zeichnung hilft, diese Lektion wiederzufinden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una foto del dibujo terminado ayuda a encontrar esta lección otra vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Une photo du dessin terminé permet de retrouver facilement cette leçon."
           }
         }
       }
@@ -239,6 +327,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Ajouter des étapes"
+          }
+        }
+      }
+    },
+    "Add This Cartridge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Kassette hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir este cartucho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter cette cartouche"
           }
         }
       }
@@ -969,6 +1079,50 @@
         }
       }
     },
+    "Cartridges": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kassetten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cartuchos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cartouches"
+          }
+        }
+      }
+    },
+    "Cartridges you add appear here. Put one in the projector to add it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kassetten, die du hinzufügst, erscheinen hier. Stecke eine in den Projektor, um sie hinzuzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los cartuchos que añadas aparecen aquí. Pon uno en el proyector para añadirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les cartouches que vous ajoutez apparaissent ici. Insérez-en une dans le projecteur pour l’ajouter."
+          }
+        }
+      }
+    },
     "Centre": {
       "localizations": {
         "de": {
@@ -1035,6 +1189,50 @@
         }
       }
     },
+    "Check Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektor prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comprobar el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vérifier le projecteur"
+          }
+        }
+      }
+    },
+    "Choose Cover Picture": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Titelbild auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elegir imagen de portada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisir une image de couverture"
+          }
+        }
+      }
+    },
     "Choose a Projector First": {
       "localizations": {
         "de": {
@@ -1053,6 +1251,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Choisissez d’abord un projecteur"
+          }
+        }
+      }
+    },
+    "Choose a projector on the Projector screen first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle zuerst auf dem Bildschirm „Projektor“ einen Projektor aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primero elige un proyector en la pantalla Proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez d’abord un projecteur sur l’écran Projecteur."
           }
         }
       }
@@ -1185,6 +1405,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Connecter"
+          }
+        }
+      }
+    },
+    "Connect and Check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verbinden und prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectar y comprobar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se connecter et vérifier"
           }
         }
       }
@@ -1339,6 +1581,72 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Projecteur introuvable. Vérifiez qu’il est allumé et à proximité. Il ne peut communiquer qu’avec un appareil à la fois : fermez toute autre app qui y est connectée."
+          }
+        }
+      }
+    },
+    "Count Steps in Every Lesson": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte in jeder Lektion zählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contar los pasos de todas las lecciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compter les étapes de chaque leçon"
+          }
+        }
+      }
+    },
+    "Count the Lessons": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lektionen zählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contar las lecciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compter les leçons"
+          }
+        }
+      }
+    },
+    "Counting steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte werden gezählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contando pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comptage des étapes"
           }
         }
       }
@@ -2707,6 +3015,50 @@
         }
       }
     },
+    "In the Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Im Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dans le projecteur"
+          }
+        }
+      }
+    },
+    "In the projector now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jetzt im Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ahora en el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Actuellement dans le projecteur"
+          }
+        }
+      }
+    },
     "Includes Family Sharing": {
       "localizations": {
         "de": {
@@ -2773,6 +3125,28 @@
         }
       }
     },
+    "Its name and the cover photos you took are deleted. The cartridge itself is not changed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Name und die von dir aufgenommenen Titelfotos werden gelöscht. Die Kassette selbst wird nicht verändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se eliminan su nombre y las fotos de portada que hiciste. El cartucho no cambia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Son nom et les photos de couverture que vous avez prises sont supprimés. La cartouche elle-même n’est pas modifiée."
+          }
+        }
+      }
+    },
     "Lagoon": {
       "localizations": {
         "de": {
@@ -2813,6 +3187,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Gauche"
+          }
+        }
+      }
+    },
+    "Lesson %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lektion %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lección %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leçon %@"
           }
         }
       }
@@ -3125,6 +3521,28 @@
         }
       }
     },
+    "More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mehr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plus"
+          }
+        }
+      }
+    },
     "Move Down": {
       "localizations": {
         "de": {
@@ -3297,6 +3715,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Nom"
+          }
+        }
+      }
+    },
+    "Name (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Name (optional)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombre (opcional)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nom (facultatif)"
+          }
+        }
+      }
+    },
+    "Name This Cartridge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kassette benennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ponle nombre a este cartucho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nommer cette cartouche"
           }
         }
       }
@@ -3565,6 +4027,28 @@
         }
       }
     },
+    "No cartridge in the projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Kassette im Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ningún cartucho en el proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune cartouche dans le projecteur."
+          }
+        }
+      }
+    },
     "No data is collected. There are no analytics, no ads and no accounts.": {
       "localizations": {
         "de": {
@@ -3719,6 +4203,28 @@
         }
       }
     },
+    "Not started": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht gestartet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas commencée"
+          }
+        }
+      }
+    },
     "Nothing Here Yet": {
       "localizations": {
         "de": {
@@ -3851,6 +4357,28 @@
         }
       }
     },
+    "On the Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf dem Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur le projecteur"
+          }
+        }
+      }
+    },
     "On the projector": {
       "localizations": {
         "de": {
@@ -3979,6 +4507,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Code source d’Open Sketcher"
+          }
+        }
+      }
+    },
+    "Open Sketcher can't see the drawings on a cartridge. It asks the projector to show them, and any cover pictures are photos you take yourself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher kann die Zeichnungen auf einer Kassette nicht sehen. Es bittet den Projektor, sie anzuzeigen, und Titelbilder sind Fotos, die du selbst aufnimmst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher no puede ver los dibujos de un cartucho. Le pide al proyector que los muestre, y las imágenes de portada son fotos que haces tú."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher ne peut pas voir les dessins d’une cartouche. Il demande au projecteur de les afficher, et les images de couverture sont des photos que vous prenez vous-même."
           }
         }
       }
@@ -4291,6 +4841,28 @@
         }
       }
     },
+    "Previous": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zurück"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anterior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Précédente"
+          }
+        }
+      }
+    },
     "Privacy": {
       "localizations": {
         "de": {
@@ -4445,6 +5017,28 @@
         }
       }
     },
+    "Put this cartridge in the projector to use its lessons.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stecke diese Kassette in den Projektor, um ihre Lektionen zu nutzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pon este cartucho en el proyector para usar sus lecciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Insérez cette cartouche dans le projecteur pour utiliser ses leçons."
+          }
+        }
+      }
+    },
     "Read the Full Privacy Policy": {
       "localizations": {
         "de": {
@@ -4533,6 +5127,50 @@
         }
       }
     },
+    "Remove Cartridge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kassette entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar cartucho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer la cartouche"
+          }
+        }
+      }
+    },
+    "Remove Cover": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Titelbild entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar portada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer la couverture"
+          }
+        }
+      }
+    },
     "Remove Step": {
       "localizations": {
         "de": {
@@ -4573,6 +5211,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Retirer des favoris"
+          }
+        }
+      }
+    },
+    "Remove this cartridge from your list?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Kassette aus deiner Liste entfernen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Quitar este cartucho de tu lista?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer cette cartouche de votre liste ?"
           }
         }
       }
@@ -4639,6 +5299,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Renommer"
+          }
+        }
+      }
+    },
+    "Rename Cartridge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kassette umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar cartucho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer la cartouche"
           }
         }
       }
@@ -4727,6 +5409,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Renommer le tag"
+          }
+        }
+      }
+    },
+    "Replay": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wiederholen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repetir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rejouer"
           }
         }
       }
@@ -5809,6 +6513,28 @@
         }
       }
     },
+    "Stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stopp"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Detener"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Arrêter"
+          }
+        }
+      }
+    },
     "Strokes: %@": {
       "localizations": {
         "de": {
@@ -6047,6 +6773,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Tags…"
+          }
+        }
+      }
+    },
+    "Take Cover Photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Titelfoto aufnehmen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hacer foto de portada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prendre une photo de couverture"
           }
         }
       }
@@ -6425,6 +7173,28 @@
         }
       }
     },
+    "The projector moves one step at a time, so a far step takes a moment.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Projektor geht Schritt für Schritt vor, ein weit entfernter Schritt dauert daher einen Moment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El proyector avanza de paso en paso, así que llegar a un paso lejano tarda un momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le projecteur avance une étape à la fois ; atteindre une étape éloignée prend donc un moment."
+          }
+        }
+      }
+    },
     "The text doesn't fit and will be cut off. Make it smaller or shorter.": {
       "localizations": {
         "de": {
@@ -6531,6 +7301,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Ils ont été notre inspiration et notre point de départ. Open Sketcher n’est affilié à aucun d’entre eux, et aucun code n’en a été copié dans cette app."
+          }
+        }
+      }
+    },
+    "This cartridge was removed from your list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Kassette wurde aus deiner Liste entfernt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este cartucho se quitó de tu lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette cartouche a été retirée de votre liste."
           }
         }
       }
@@ -6931,6 +7723,28 @@
         }
       }
     },
+    "Use whatever name helps you recognise it. You can add a photo of it afterwards.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nimm einen Namen, an dem du sie erkennst. Ein Foto kannst du danach hinzufügen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usa el nombre que te ayude a reconocerlo. Después puedes añadir una foto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utilisez le nom qui vous aide à la reconnaître. Vous pourrez ajouter une photo ensuite."
+          }
+        }
+      }
+    },
     "Uses this font": {
       "localizations": {
         "de": {
@@ -7041,6 +7855,28 @@
         }
       }
     },
+    "Waiting for the projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Warten auf den Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esperando al proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En attente du projecteur"
+          }
+        }
+      }
+    },
     "Warning: %@": {
       "localizations": {
         "de": {
@@ -7147,6 +7983,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Vous pouvez aussi faire glisser l’aperçu pour déplacer l’image et pincer pour zoomer."
+          }
+        }
+      }
+    },
+    "Your Cartridges": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deine Kassetten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus cartuchos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vos cartouches"
+          }
+        }
+      }
+    },
+    "Your Cover and Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein Titelbild und Name"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu portada y nombre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre couverture et votre nom"
           }
         }
       }

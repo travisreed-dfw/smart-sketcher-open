@@ -17,6 +17,7 @@ public final class AppModel {
     public let fonts: FontPreferences
     public let library: LibraryStore
     public let projector: ProjectorModel
+    public let cartridges: CartridgesModel
 
     /// A short message for the user (an import that failed, a save that didn't work).
     /// The root view shows it and clears it.
@@ -32,7 +33,7 @@ public final class AppModel {
     public init(
         flags: FeatureFlags, settings: AppSettings, projectors: ProjectorRegistry,
         entitlements: Entitlements, pro: ProPreferences, fonts: FontPreferences, library: LibraryStore,
-        projector: ProjectorModel
+        projector: ProjectorModel, cartridgeStore: CartridgeStore
     ) {
         self.fonts = fonts
         self.flags = flags
@@ -42,6 +43,7 @@ public final class AppModel {
         self.pro = pro
         self.library = library
         self.projector = projector
+        cartridges = CartridgesModel(store: cartridgeStore, projector: projector)
     }
 
     /// The real app: on-disk Library, StoreKit, Bluetooth.
@@ -90,9 +92,13 @@ public final class AppModel {
         )
         return AppModel(
             flags: flags, settings: settings, projectors: projectors, entitlements: entitlements,
-            pro: pro, fonts: FontPreferences(store: defaults), library: library, projector: projector
+            pro: pro, fonts: FontPreferences(store: defaults), library: library, projector: projector,
+            cartridgeStore: CartridgeStore(root: files.root)
         )
     }
+
+    /// Whether the Cartridges screen exists at all (SPEC §3.7).
+    public var offersCartridges: Bool { flags[.cartridges] }
 
     // MARK: Launch and scene changes
 

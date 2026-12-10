@@ -225,38 +225,45 @@ time, like a drawing lesson.
 - All strings in a String Catalog from day one (English first).
 - Kid-proofing: destructive actions confirm; purchase UI lives only in Settings.
 
-### 3.7 Cartridges (free) — DRAFT, not yet built
+### 3.7 Cartridges (free)
 
 The toy takes cartridges of step-by-step drawing lessons, and the projector can be
 told which lesson and step to show (§4.5; commands in docs/TINKERING.md). This
-screen is a remote control for them. Nothing here is a Pro feature.
+screen is a remote control for them. Nothing here is a Pro feature. Built, behind
+the `cartridges` flag, and not yet used on hardware from the app.
 
 - **Folders, one per cartridge.** A cartridge is recognised by the id the projector
-  reports for it (Get SD Id; `00_41` on the owner's). The first time an unknown id is
-  seen while connected, the app offers to add it. The user gives the folder a name and,
-  if they like, a cover photo of the cartridge. With no cartridge in, the id is `00_00`, and a
-  cartridge can be swapped with the projector on (both seen on hardware), so the app
-  asks for the id on connecting and whenever this screen is opened. *Open: the id has been seen for one cartridge only. Whether two different
+  reports for it (Get SD Id; `00_41` on the owner's). When a cartridge the app has
+  not seen is in the projector, the screen offers to add it. The user gives the
+  folder a name and, if they like, a cover photo of the cartridge. With no cartridge
+  in, the id is `00_00`, and a cartridge can be swapped with the projector on (both
+  seen on hardware), so the app asks for the id whenever a cartridge screen is
+  opened. *Open: the id has been seen for one cartridge only. Whether two different
   cartridges always report different ids must be checked before this is relied on.*
-- **Inside a folder: a grid of lessons,** numbered, each with its step count. The app
-  learns the number of lessons and steps from the projector itself (lesson numbers
-  wrap at the count; Next Step wraps to step 1 after the last), once per cartridge,
-  and remembers them. Counting a whole cartridge takes several minutes, so it happens
-  lesson by lesson as each is first opened, not all at once.
+- **Inside a folder: a grid of lessons,** numbered, each with its step count once
+  known. The app learns both from the projector: starting lesson 0 gives the last
+  lesson, so its number is the lesson count; Previous Step from a lesson's first step
+  lands on its last, so its number is the step count.
+- **Lessons are measured as they are opened,** which adds a few seconds the first
+  time only. The folder's menu also offers **Count Steps in Every Lesson**, which
+  measures all the rest in one go (a few seconds a lesson, with progress and Stop).
 - **Covers are the user's own.** A lesson has no picture until the user takes one
-  with the camera (typically of the finished drawing on the paper) and can retake it
-  at any time. They may also name the lesson. The app never reads, bundles or
-  downloads the maker's artwork.
-- **Inside a lesson: a step controller.** Previous, Next and Replay, "Step 4 of 15"
-  as the projector reports it, and a way to jump to a step. Opening a lesson starts
-  it on the projector. The list of steps is numbers only.
-- **Needs a connected projector** with that cartridge in. Without one the folders
-  and covers can still be browsed, and the controls say what is missing.
+  with the camera (typically of the finished drawing on the paper) and can retake or
+  remove it at any time. They may also name the lesson. The app never reads, bundles
+  or downloads the maker's artwork.
+- **Inside a lesson: a step controller.** Previous, Replay and Next, "Step 4 of 15"
+  as the projector reports it, and a numbered grid to jump to a step (the app steps
+  there the short way round, one step at a time). Opening a lesson starts it on the
+  projector.
+- **The lesson controls work only while that cartridge is in the projector.**
+  Otherwise the folders and covers can still be browsed, and the screen says what is
+  missing.
 - **Stored locally** like everything else: names, covers and counts, keyed by
-  cartridge id. Deleting a folder deletes its photos.
+  cartridge id. Removing a folder deletes its photos; the cartridge is not changed.
 - **Camera** is asked for only when the user first chooses to take a cover photo.
-  Mac: choose a picture file instead.
-- **Never sends 0x15.** Feature flag: `cartridges`.
+  Without a camera (Mac, Simulator): choose a picture file instead.
+- **Never sends 0x15.** Feature flag: `cartridges`, off in Release until it has been
+  used on hardware from the app.
 
 ### 3.6 Accessibility
 
@@ -847,7 +854,7 @@ remote kill switch**; that is a direct consequence of the privacy promise. Flags
 | `testPattern` | Send Test Pattern button on the Projector screen | |
 | `autoReconnect` | Reconnect on foreground | |
 | `ackDrivenTransfer` | Faster ack-paced sends | later; default off |
-| `cartridges` | Cartridges tab: remote control for the toy's lessons (§3.7) | not yet built |
+| `cartridges` | Cartridges tab: remote control for the toy's lessons (§3.7) | off in Release until used on hardware |
 
 Core sending (connect, encode, send) is deliberately not flagged: it is the app.
 Transfer speed (Normal / Careful) is a user setting, not a flag.

@@ -38,7 +38,7 @@
 	<string>$(APP_GROUP_ID)</string>
 #ifdef OPEN_SKETCHER_IOS
 	<key>NSCameraUsageDescription</key>
-	<string>Open Sketcher uses the camera only when you choose to take a photo to trace.</string>
+	<string>Open Sketcher uses the camera only when you choose to take a photo, to trace or as a cover picture.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

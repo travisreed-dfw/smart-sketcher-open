@@ -257,6 +257,27 @@ public final class ProjectorModel {
         await send(frame)
     }
 
+    // MARK: Cartridge lessons (SPEC §3.7)
+
+    /// Which cartridge is in the projector, connecting first if needed.
+    public func cartridgeID() async throws -> CartridgeID {
+        let (session, timing) = try await connectedSession()
+        return try await session.cartridgeID(timing: timing)
+    }
+
+    /// Sends one lesson command and returns where the projector now is.
+    public func lesson(_ command: Command) async throws -> LessonPosition {
+        let (session, timing) = try await connectedSession()
+        return try await session.lesson(command, timing: timing)
+    }
+
+    private func connectedSession() async throws -> (SketcherSession, TransferTiming) {
+        guard let projector = activeProjector else { throw SketcherError.projectorNotFound }
+        let session = session(for: ProjectorID(projector.id))
+        try await session.connect()
+        return (session, currentTiming)
+    }
+
     // MARK: Device settings
 
     public func setBrightness(_ value: UInt16) async {

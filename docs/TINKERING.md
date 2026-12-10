@@ -113,13 +113,20 @@ can be told to show them. All of this is [seen], from a Mac, on our one unit:
   without switching off, the id went `00_41` → `00_00` → `00_41` and lessons played
   again at once. Where Am I can be stale after a swap (it answered lesson 1, step 2
   before any lesson was started), so trust the id, not the position.
-- **After the last step, Next Step wraps to step 1.** That is how to count a lesson's
-  steps. Counted this way our card has 1,248 steps across its 66 lessons, from 11 to
+- **Steps wrap at both ends.** After the last step, Next Step goes to step 1; from
+  step 1, Previous Step goes to the last step (and takes about 2.5 seconds). So one
+  Previous Step after starting a lesson tells you how many steps it has, and shows
+  the finished drawing. Our card has 1,248 steps across its 66 lessons, from 11 to
   30 a lesson. In lesson order: 14 12 12 13 13 11 14 15 15 15 15 15 16 16 16 16 18 17
   17 17 17 17 17 17 17 17 17 18 18 18 18 18 18 18 19 19 19 19 20 20 20 20 20 20 21 21
   21 21 21 21 22 23 23 22 24 25 26 28 29 30 18 26 26 15 22 25.
 - A step change is answered in about three quarters of a second.
 - No command we know of reads a picture or a file back from the card. [unknown]
+- **Inside the cartridge is an ordinary microSD card** in a socket on a small carrier
+  board marked "MltCard v1.009, FlyCatcher"; two screws open the shell. [seen] What is
+  on the card has not been looked at. The drawings are the maker's; if you read
+  yours, write-protect it first (an SD adapter's lock switch) so your computer does
+  not add its own hidden files.
 
 ## What the projector says back
 

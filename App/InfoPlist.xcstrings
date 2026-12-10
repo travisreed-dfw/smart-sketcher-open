@@ -38,25 +38,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open Sketcher verwendet die Kamera nur, wenn du ein Foto zum Abpausen aufnehmen möchtest."
+            "value" : "Open Sketcher verwendet die Kamera nur, wenn du ein Foto aufnehmen möchtest, zum Abpausen oder als Titelbild."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Sketcher uses the camera only when you choose to take a photo to trace."
+            "value" : "Open Sketcher uses the camera only when you choose to take a photo, to trace or as a cover picture."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open Sketcher usa la cámara solo cuando decides hacer una foto para calcar."
+            "value" : "Open Sketcher usa la cámara solo cuando decides hacer una foto, para calcar o como portada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open Sketcher utilise l’appareil photo uniquement lorsque vous choisissez de prendre une photo à décalquer."
+            "value" : "Open Sketcher utilise l’appareil photo uniquement lorsque vous choisissez de prendre une photo, à décalquer ou comme image de couverture."
           }
         }
       }
