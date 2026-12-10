@@ -72,8 +72,8 @@ https://github.com/travisreed-dfw/smart-sketcher-open
 - [ ] Record the hardware video and put its link in the notes above.
 - [ ] Confirm the demo-mode steps above match the shipped UI word for word.
 - [ ] `demoMode` feature flag is on in the Release configuration.
-- [ ] Bundle id prefix changed from the `com.example` placeholder
-      (`Config/Base.xcconfig`); App Group registered.
+- [x] Bundle id prefix set to `dev.travisreed` (`Config/Base.xcconfig`).
+- [ ] App Group `group.dev.travisreed.opensketcher` registered.
 - [x] Icon artwork approved by the owner (`Design/AppIcons`).
 - [ ] "Open Sketcher" reserved as the app name in App Store Connect.
 - [ ] `pro.lifetime` created in App Store Connect: non-consumable, $4.99, Family

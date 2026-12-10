@@ -1,12 +1,10 @@
 // Base.xcconfig — settings shared by every target and configuration.
 //
-// ┌──────────────────────────────────────────────────────────────────────────┐
-// │ OWNER: CHANGE THIS BEFORE SIGNING OR SHIPPING.                           │
-// │ `com.example` is a placeholder. Set it to your reverse-DNS prefix, e.g.  │
-// │ `com.yourname`. The app id, the Share extension id and the App Group id  │
-// │ are all derived from this one line; nothing else needs editing.          │
-// └──────────────────────────────────────────────────────────────────────────┘
-BUNDLE_ID_PREFIX = com.example
+// The project owner's reverse-DNS prefix (travisreed.dev). If you are building your
+// own copy, change this to a prefix of your own: you cannot sign with someone else's.
+// The app id, the Share extension id and the App Group id are all derived from this
+// one line; nothing else needs editing.
+BUNDLE_ID_PREFIX = dev.travisreed
 
 // Derived identifiers — do not edit; change BUNDLE_ID_PREFIX above instead.
 APP_BUNDLE_ID = $(BUNDLE_ID_PREFIX).opensketcher

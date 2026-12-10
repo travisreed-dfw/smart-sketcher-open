@@ -101,9 +101,10 @@ make lint         # SwiftLint and SwiftFormat checks (brew install swiftlint swi
 
 ### Before you run it on a device
 
-1. Open `Config/Base.xcconfig` and change `BUNDLE_ID_PREFIX` from the placeholder
-   `com.example` to your own reverse-DNS prefix. The app id, the Share extension id and
-   the App Group id all follow from that one line.
+1. Open `Config/Base.xcconfig` and change `BUNDLE_ID_PREFIX` from the project's
+   `dev.travisreed` to your own reverse-DNS prefix (you cannot sign with someone
+   else's). The app id, the Share extension id and the App Group id all follow from
+   that one line.
 2. Choose your development team in Xcode (Signing & Capabilities) for both targets, or
    set `DEVELOPMENT_TEAM` in an untracked `Config/Local.xcconfig`.
 3. The App Group (`group.<your prefix>.opensketcher`) must exist in your developer
