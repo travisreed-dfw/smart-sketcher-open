@@ -86,10 +86,17 @@ struct EditorView: View {
             .pickerStyle(.segmented)
             .accessibilityHint(tr("Fit shows the whole picture. Fill covers the whole frame and crops what overhangs."))
 
+            // Each row keeps its labels on one line, so a row that is too wide is
+            // passed over instead of squeezing its text into a column of letters.
             ViewThatFits(in: .horizontal) {
-                HStack { turnButtons }
-                VStack(alignment: .leading) { turnButtons }
+                HStack { rotateButtons; flipButtons }.fixedSize()
+                VStack(alignment: .leading) {
+                    HStack { rotateButtons }.fixedSize()
+                    HStack { flipButtons }.fixedSize()
+                }
+                VStack(alignment: .leading) { rotateButtons; flipButtons }
             }
+            .lineLimit(1)
             .buttonStyle(.bordered)
 
             ColorPicker(
@@ -108,13 +115,16 @@ struct EditorView: View {
         }
     }
 
-    @ViewBuilder private var turnButtons: some View {
+    @ViewBuilder private var rotateButtons: some View {
         Button { model.edit { $0.rotateCounterClockwise() } } label: {
             Label(tr("Rotate Left"), systemImage: "rotate.left")
         }
         Button { model.edit { $0.rotateClockwise() } } label: {
             Label(tr("Rotate Right"), systemImage: "rotate.right")
         }
+    }
+
+    @ViewBuilder private var flipButtons: some View {
         Button { model.edit { $0.flipHorizontally() } } label: {
             Label(tr("Flip Horizontally"), systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right")
         }
@@ -144,8 +154,11 @@ struct EditorView: View {
                 range: EditorModel.panRange, format: signedPercentText
             )
             ViewThatFits(in: .horizontal) {
-                HStack { nudgeButtons }
-                VStack(alignment: .leading) { nudgeButtons }
+                HStack { zoomButtons; moveButtons }.fixedSize()
+                VStack(alignment: .leading) {
+                    HStack { zoomButtons }.fixedSize()
+                    HStack { moveButtons }.fixedSize()
+                }
             }
             .buttonStyle(.bordered)
             .labelStyle(.iconOnly)
@@ -158,9 +171,12 @@ struct EditorView: View {
         }
     }
 
-    @ViewBuilder private var nudgeButtons: some View {
+    @ViewBuilder private var zoomButtons: some View {
         Button { model.zoomOut() } label: { Label(tr("Zoom Out"), systemImage: "minus.magnifyingglass") }
         Button { model.zoomIn() } label: { Label(tr("Zoom In"), systemImage: "plus.magnifyingglass") }
+    }
+
+    @ViewBuilder private var moveButtons: some View {
         Button { model.nudge(x: -1, y: 0) } label: { Label(tr("Move Left"), systemImage: "arrow.left") }
         Button { model.nudge(x: 1, y: 0) } label: { Label(tr("Move Right"), systemImage: "arrow.right") }
         Button { model.nudge(x: 0, y: -1) } label: { Label(tr("Move Up"), systemImage: "arrow.up") }

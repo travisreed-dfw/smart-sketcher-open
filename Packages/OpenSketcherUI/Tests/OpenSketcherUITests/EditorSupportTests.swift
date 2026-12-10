@@ -83,3 +83,33 @@ struct EditorSupportTests {
         #expect(PixelColor(resolved) == colour)
     }
 }
+
+@Suite struct ToolArrangementTests {
+    @Test func aNarrowRegularScreenStacksInsteadOfShrinkingThePreview() {
+        // iPad mini beside the sidebar: about 440 points in portrait, 820 in landscape.
+        #expect(ToolArrangement(width: 440, largeText: false) == .stacked)
+        #expect(ToolArrangement(width: 820, largeText: false) == .sideBySide)
+        #expect(ToolArrangement(width: 390, largeText: false) == .stacked)
+        #expect(ToolArrangement(width: 639, largeText: false) == .stacked)
+        #expect(ToolArrangement(width: 640, largeText: false) == .sideBySide)
+    }
+
+    @Test func theLargestTextSizesAlwaysGetOneColumn() {
+        #expect(ToolArrangement(width: 1200, largeText: true) == .oneColumn)
+        #expect(ToolArrangement(width: 390, largeText: true) == .oneColumn)
+    }
+
+    @Test func sideBySideLeavesThePreviewAtLeastItsMinimum() {
+        for width in stride(from: 640.0, through: 1400, by: 20) {
+            let controls = ToolArrangement.controlsWidth(in: width)
+            #expect(controls >= ToolArrangement.minimumControlsWidth && controls <= 440)
+            #expect(width - controls >= ToolArrangement.minimumPreviewWidth)
+        }
+    }
+
+    @Test func aStackedPreviewGrowsWithTheScreenWithinLimits() {
+        #expect(ToolArrangement.stackedPreviewHeight(in: 500) == 220)
+        #expect(ToolArrangement.stackedPreviewHeight(in: 1000) == 340)
+        #expect(ToolArrangement.stackedPreviewHeight(in: 2000) == 380)
+    }
+}
