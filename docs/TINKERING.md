@@ -94,7 +94,7 @@ can be told to show them. All of this is [seen], from a Mac, on our one unit:
 |---|---|---|
 | Start lesson 1 | `OK_02_01_01_00_00_00` | Lesson 1, step 1 |
 | Next Step | `OK_05_01_02_00_00_00` | Lesson 1, step 2 |
-| Previous Step | `OK_06_01_01_00_00_00` | Back a step |
+| Previous Step (from step 3) | `OK_06_01_02_00_00_00` | Back to step 2 |
 | Replay Steps | `OK_07_01_02_00_00_00` | Lesson and step unchanged |
 | Where Am I | `OK_12_01_02_00_00_00` | Current lesson and step (`00_00` before any lesson) |
 | Get SD Id | `OK_08_00_41_00_00_00` | Matches the `SD_1_00_41` in the status line |
