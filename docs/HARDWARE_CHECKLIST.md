@@ -27,9 +27,14 @@ everything else on this page is still to do, including any run on iPhone or iPad
 - Test pattern, from a photo of the projection: the F reads correctly (no flip or
   mirroring); the red, green and blue corner squares are in the right corners; the
   eight colour bars are in order and the right colours; the row ticks are visible.
-  Black parts of the pattern (the border and the bottom-right corner square) cannot
-  be seen, because black is simply no light, so the pattern cannot yet show whether
-  the outermost row and column arrive.
+  The circle looks round in a photo taken square-on, so projected pixels are close
+  to square. Black parts of the pattern (the border and the bottom-right corner
+  square) could not be seen, because black is simply no light; the border is now
+  magenta and that corner yellow, and has not been re-checked on hardware.
+- Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
+  a much clearer picture. The toy's own lens focus control did not help.
+- The projector reports its physical buttons: each press sends `UserInterrupted_…`
+  with a code (docs/PROTOCOL.md §5).
 
 ---
 

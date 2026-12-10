@@ -1,9 +1,9 @@
 /// The hardware confirmation image (SPEC §4.4, M0 checklist). Each element answers
 /// one question about a real projector:
 ///
-/// - a 1-pixel black border: do all 160 columns and 128 rows arrive?
+/// - a 1-pixel magenta border: do all 160 columns and 128 rows arrive?
 /// - corner squares (top-left red, top-right green, bottom-left blue, bottom-right
-///   black): orientation, mirroring and colour channel order;
+///   yellow): orientation, mirroring and colour channel order;
 /// - eight colour bars: colour accuracy;
 /// - a circle: are projected pixels square?
 /// - a letter F: catches any flip or rotation at a glance;
@@ -31,19 +31,21 @@ public enum TestPattern {
             for row in y { for column in x { set(column, row, colour) } }
         }
         let black: (UInt8, UInt8, UInt8) = (0, 0, 0)
+        let edge: (UInt8, UInt8, UInt8) = (255, 0, 255)
 
-        // Border.
-        fill(x: 0..<width, y: 0..<1, black)
-        fill(x: 0..<width, y: (height - 1)..<height, black)
-        fill(x: 0..<1, y: 0..<height, black)
-        fill(x: (width - 1)..<width, y: 0..<height, black)
+        // Border and bottom-right corner are coloured, not black: a projector shows
+        // black as no light at all, so black edges cannot be seen (found on hardware).
+        fill(x: 0..<width, y: 0..<1, edge)
+        fill(x: 0..<width, y: (height - 1)..<height, edge)
+        fill(x: 0..<1, y: 0..<height, edge)
+        fill(x: (width - 1)..<width, y: 0..<height, edge)
 
         // Corner squares, just inside the border.
         let size = cornerSize
         fill(x: 1..<(1 + size), y: 1..<(1 + size), (255, 0, 0))
         fill(x: (width - 1 - size)..<(width - 1), y: 1..<(1 + size), (0, 255, 0))
         fill(x: 1..<(1 + size), y: (height - 1 - size)..<(height - 1), (0, 0, 255))
-        fill(x: (width - 1 - size)..<(width - 1), y: (height - 1 - size)..<(height - 1), black)
+        fill(x: (width - 1 - size)..<(width - 1), y: (height - 1 - size)..<(height - 1), (255, 255, 0))
 
         // Colour bars: eight bars, 15 px wide, outlined so the white bar is visible.
         let barWidth = 15
@@ -74,8 +76,8 @@ public enum TestPattern {
         fill(x: 116..<144, y: 56..<61, black) // top bar
         fill(x: 116..<136, y: 76..<81, black) // middle bar
 
-        // Row ticks every 16 rows on the left edge; longer every 64.
-        for row in stride(from: 0, to: height, by: 16) {
+        // Row ticks every 16 rows on the left edge; longer every 64. Row 0 is the border.
+        for row in stride(from: 16, to: height, by: 16) {
             let length = row % 64 == 0 ? 8 : 4
             fill(x: 12..<(12 + length), y: row..<(row + 1), black)
         }

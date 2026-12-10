@@ -13,18 +13,18 @@ import Testing
         #expect(pixel(frame, 5, 5) == [255, 0, 0]) // top-left red
         #expect(pixel(frame, 154, 5) == [0, 255, 0]) // top-right green
         #expect(pixel(frame, 5, 122) == [0, 0, 255]) // bottom-left blue
-        #expect(pixel(frame, 154, 122) == [0, 0, 0]) // bottom-right black
+        #expect(pixel(frame, 154, 122) == [255, 255, 0]) // bottom-right yellow: black cannot be seen when projected
     }
 
     @Test func borderCoversEveryEdge() {
         let frame = TestPattern.frame()
         for x in 0..<Frame.width {
-            #expect(pixel(frame, x, 0) == [0, 0, 0])
-            #expect(pixel(frame, x, Frame.height - 1) == [0, 0, 0])
+            #expect(pixel(frame, x, 0) == [255, 0, 255])
+            #expect(pixel(frame, x, Frame.height - 1) == [255, 0, 255])
         }
         for y in 0..<Frame.height {
-            #expect(pixel(frame, 0, y) == [0, 0, 0])
-            #expect(pixel(frame, Frame.width - 1, y) == [0, 0, 0])
+            #expect(pixel(frame, 0, y) == [255, 0, 255])
+            #expect(pixel(frame, Frame.width - 1, y) == [255, 0, 255])
         }
     }
 

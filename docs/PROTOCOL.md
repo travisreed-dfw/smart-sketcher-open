@@ -143,6 +143,11 @@ Seen on hardware, 9 December 2026 **[verified, one projector]**:
   `UserInterrupted_BR_99OK_SD_1_00_41`. `BR_99` is presumably the brightness, which
   would put the top of the range at 99 or 100; `OK_SD_…` presumably the SD card. The
   app must not read this as the answer to anything.
+- While connected, the projector sends `UserInterrupted_00_nn` when one of its own
+  buttons is pressed (codes seen: 01, 02, 08, 10, 20, and `UserInterrupted_AN_01`),
+  and a bare `UserInterrupted` about every six seconds for a while afterwards. Which
+  button gives which code has not been mapped. The app ignores these today; they
+  could later let the toy's buttons step through a sequence.
 - Get System Version (0x09) answers `OK_09_07_79_02_00_00`: the command id, then the
   version's fields. The app shows this as "7.79.2" (trailing zeros dropped; how the
   maker writes the version is not known).
