@@ -212,7 +212,9 @@ Projector: ______  Devices and OS versions: ____________
 - [ ] The step buttons are readable in light and in dark appearance.
 
 Done on 10 December 2026 (iPad, one cartridge): adding, lesson count, opening a
-lesson, stepping. The rest is still to do.
+lesson, stepping, cover photos with the app's own camera (the iPad's Camera app
+still worked afterwards), Count Steps in Every Lesson (several runs), and the step
+buttons in light and dark appearance. The rest is still to do.
 
 ### Without hardware
 

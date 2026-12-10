@@ -237,8 +237,8 @@ told which lesson and step to show (§4.5; commands in docs/TINKERING.md). This
 screen is a remote control for them. Nothing here is a Pro feature. Built, behind
 the `cartridges` flag. First used on hardware from the app on 10 December 2026 (an
 iPad and the owner's cartridge): adding the cartridge, opening a lesson and stepping
-through it worked. Cover photos, the full step count and a second cartridge have not
-been tried on hardware.
+through it worked, as did cover photos and Count Steps in Every Lesson (run several
+times). A second cartridge has not been tried.
 
 - **Folders, one per cartridge.** A cartridge is recognised by the id the projector
   reports for it (Get SD Id; `00_41` on the owner's). When a cartridge the app has
