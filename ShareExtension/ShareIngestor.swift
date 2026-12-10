@@ -68,11 +68,33 @@ enum ShareIngestor {
                     log.info("Read as data: \(type.identifier, privacy: .public)")
                     return LoadedImage(data: data, name: fallbackName)
                 }
+                let start = data.prefix(12).map { String(format: "%02x", $0) }.joined()
+                log.info("Data for \(type.identifier, privacy: .public) is not a picture: \(data.count) bytes, starts \(start, privacy: .public)")
                 // Some apps put a file URL where the picture's bytes should be.
                 if let url = fileURL(in: data), let image = await read(url) {
                     log.info("Read through a file URL given as data")
                     return image
                 }
+                // Mac apps often send an archived image object instead of a file's bytes.
+                if let unpacked = unarchivedPicture(data), ImageImporter.isReadable(unpacked) {
+                    log.info("Read from an archived image object")
+                    return LoadedImage(data: unpacked, name: name)
+                }
+            }
+            switch await loadItem(from: provider, type: type) {
+            case .data(let data) where ImageImporter.isReadable(data):
+                log.info("Read as an item: \(type.identifier, privacy: .public)")
+                return LoadedImage(data: data, name: fallbackName)
+            case .url(let url) where url.isFileURL:
+                if let image = await read(url) {
+                    log.info("Read through an item's file URL")
+                    return image
+                }
+            case .url:
+                // The app makes no network requests, so a web address cannot be used.
+                log.error("The item is only a web address")
+            case .data, .other, .none:
+                break
             }
             if let data = await loadFile(from: provider, type: type), ImageImporter.isReadable(data) {
                 log.info("Read as a file: \(type.identifier, privacy: .public)")
@@ -93,6 +115,46 @@ enum ShareIngestor {
     }
 
     private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "OpenSketcherShare", category: "share")
+
+    private enum LoadedItem: Sendable {
+        case data(Data)
+        case url(URL)
+        case other(String)
+    }
+
+    /// The provider's item in whatever form the sharing app chose.
+    private static func loadItem(from provider: NSItemProvider, type: UTType) async -> LoadedItem? {
+        await withCheckedContinuation { continuation in
+            provider.loadItem(forTypeIdentifier: type.identifier, options: nil) { item, _ in
+                switch item {
+                case let data as Data: continuation.resume(returning: .data(data))
+                case let url as URL: continuation.resume(returning: .url(url))
+                #if canImport(AppKit)
+                case let image as NSImage:
+                    continuation.resume(returning: image.tiffRepresentation.map(LoadedItem.data))
+                #else
+                case let image as UIImage:
+                    continuation.resume(returning: image.pngData().map(LoadedItem.data))
+                #endif
+                case let item?:
+                    let kind = String(describing: Swift.type(of: item))
+                    log.info("Item is a \(kind, privacy: .public)")
+                    continuation.resume(returning: .other(kind))
+                case nil: continuation.resume(returning: nil)
+                }
+            }
+        }
+    }
+
+    /// Picture bytes from a keyed archive of an image object, if that is what this is.
+    private static func unarchivedPicture(_ data: Data) -> Data? {
+        guard data.starts(with: Array("bplist".utf8)) else { return nil }
+        #if canImport(AppKit)
+        return (try? NSKeyedUnarchiver.unarchivedObject(ofClass: NSImage.self, from: data))?.tiffRepresentation
+        #else
+        return (try? NSKeyedUnarchiver.unarchivedObject(ofClass: UIImage.self, from: data))?.pngData()
+        #endif
+    }
 
     private static func fileURL(in data: Data) -> URL? {
         guard data.count < 4096, let text = String(data: data, encoding: .utf8),
