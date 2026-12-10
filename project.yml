@@ -35,6 +35,21 @@ packages:
   OpenSketcherUI:
     path: Packages/OpenSketcherUI
 
+# Xcode's "recommended settings", set here because the project file is generated:
+# accepting them in Xcode's dialog would be lost at the next `xcodegen generate`.
+attributes:
+  LastUpgradeCheck: "2720"
+
+settings:
+  base:
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    # Adds the app group to the Mac provisioning profile (needed for the Share inbox).
+    REGISTER_APP_GROUPS: YES
+
 fileGroups:
   - Config
   - SPEC.md
