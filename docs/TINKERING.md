@@ -123,10 +123,26 @@ can be told to show them. All of this is [seen], from a Mac, on our one unit:
 - A step change is answered in about three quarters of a second.
 - No command we know of reads a picture or a file back from the card. [unknown]
 - **Inside the cartridge is an ordinary microSD card** in a socket on a small carrier
-  board marked "MltCard v1.009, FlyCatcher"; two screws open the shell. [seen] What is
-  on the card has not been looked at. The drawings are the maker's; if you read
-  yours, write-protect it first (an SD adapter's lock switch) so your computer does
-  not add its own hidden files.
+  board marked "MltCard v1.009, FlyCatcher"; two screws open the shell. [seen]
+- **The card has no file system.** A computer calls it unreadable; it is raw 512-byte
+  blocks (ours: 125.8 MB), read here from a write-protected copy. [seen, one card]
+  - Block 0: bytes 2–3 are the lesson count (`00 42` = 66) and bytes 4–5 the id
+    (`00 29` = 41, the `00_41` that Get SD Id reports). So the id is written by the
+    maker and names the title, not the individual card.
+  - Each lesson starts with a block whose second byte is its step count, the same
+    number the projector reports.
+  - Each step is a whole 160 × 128 picture: 128 blocks, one row each, two zero bytes
+    then 320 bytes of RGB565, high byte first, the same pixel format as Send Image.
+    Nothing is compressed or encrypted.
+  - Step 1 is a small preview with the number of drawing steps; the last steps are
+    the coloured, finished picture.
+  - Before the last picture sit short records starting `00 15 00 78 …`, presumably
+    the pieces of its animation. Not decoded. [unknown]
+  - After lesson 66 the card holds four more lessons (23, 30, 33 and 14 steps) that
+    the projector does not reach by number. [seen]
+  - The drawings are the maker's. Open Sketcher does not read, copy or ship them
+    (SPEC, Non-goals). If you read your own card, write-protect it first (an SD
+    adapter's lock switch) so your computer does not add hidden files.
 
 ## What the projector says back
 
