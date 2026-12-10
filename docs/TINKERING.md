@@ -104,7 +104,13 @@ can be told to show them. All of this is [seen], from a Mac, on our one unit:
   gave 9, and 0 gave 66.
 - Replies to these take about half a second, longer than the questions.
 - You do not need to know the card's file format: the projector reads its own card.
-- How many steps a lesson has, and what Next Step says at the end, is [unknown].
+- **After the last step, Next Step wraps to step 1.** That is how to count a lesson's
+  steps. Counted this way our card has 1,248 steps across its 66 lessons, from 11 to
+  30 a lesson. In lesson order: 14 12 12 13 13 11 14 15 15 15 15 15 16 16 16 16 18 17
+  17 17 17 17 17 17 17 17 17 18 18 18 18 18 18 18 19 19 19 19 20 20 20 20 20 20 21 21
+  21 21 21 21 22 23 23 22 24 25 26 28 29 30 18 26 26 15 22 25.
+- A step change is answered in about three quarters of a second.
+- No command we know of reads a picture or a file back from the card. [unknown]
 
 ## What the projector says back
 
@@ -249,7 +255,7 @@ Good places to start if you want to find something new:
 - Whether the picture stays up after you disconnect.
 - The lowest useful brightness value.
 - What Reset SD Card (`0x15`) is actually for, and what Animation Speed Toggle does.
-- How many steps each built-in lesson has. The cartridge's contents and format.
+- The cartridge's contents and format, and whether anything can be read back from it.
 - Whether the projector ever reports an error, or only goes quiet.
 - Whether other units, or other firmware versions, behave the same.
 
