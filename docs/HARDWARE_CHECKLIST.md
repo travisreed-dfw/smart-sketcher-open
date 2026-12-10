@@ -46,6 +46,10 @@ everything else on this page is still to do, including any run on iPhone or iPad
   PencilKit canvas works. Two faults found and fixed: the Bluetooth permission prompt
   appeared at launch instead of when looking for a projector, and the system tool
   palette covered the Send button.
+- Text looked much heavier on the projector (and in the app's preview) than the fonts
+  themselves, and the dotted fonts came out as solid lines. Cause: the downsample that
+  keeps thin lines in pictures. Text now uses a coverage downsample instead; not yet
+  seen on hardware.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version

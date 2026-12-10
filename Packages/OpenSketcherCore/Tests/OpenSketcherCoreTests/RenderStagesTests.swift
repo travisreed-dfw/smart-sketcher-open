@@ -34,6 +34,25 @@ import Testing
         #expect(Downsample.linePreserving(source, factor: 4).color(x: 0, y: 0) == PixelColor(red: 30, green: 30, blue: 30))
     }
 
+    @Test func coverageKeepsAThinLineThinInsteadOfMakingItBlack() {
+        // A quarter-pixel line becomes half ink, not a full black pixel; a half-pixel
+        // line (and anything thicker) is fully black. Its neighbours stay paper.
+        let thin = TestImages.buffer(width: 16, height: 4) { x, _ in x == 5 ? .black : .white }
+        let small = Downsample.coverage(thin, factor: 4)
+        #expect(small.color(x: 1, y: 0).isClose(to: PixelColor(red: 128, green: 128, blue: 128), tolerance: 2))
+        #expect(small.color(x: 0, y: 0) == .white && small.color(x: 2, y: 0) == .white)
+
+        let half = TestImages.buffer(width: 16, height: 4) { x, _ in x == 5 || x == 6 ? .black : .white }
+        #expect(Downsample.coverage(half, factor: 4).color(x: 1, y: 0) == .black)
+    }
+
+    @Test func coverageTreatsLightInkOnDarkPaperTheSameWay() {
+        let thin = TestImages.buffer(width: 16, height: 4) { x, _ in x == 5 ? .white : .black }
+        let small = Downsample.coverage(thin, factor: 4, lightInk: true)
+        #expect(small.color(x: 1, y: 0).isClose(to: PixelColor(red: 128, green: 128, blue: 128), tolerance: 2))
+        #expect(small.color(x: 0, y: 0) == .black)
+    }
+
     @Test func factorOneIsTheIdentity() {
         let source = TestImages.buffer(width: 3, height: 2) { x, y in PixelColor(red: UInt8(x * 40), green: UInt8(y * 90), blue: 7) }
         #expect(Downsample.linePreserving(source, factor: 1) == source)

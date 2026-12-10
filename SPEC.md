@@ -405,6 +405,11 @@ downscale instead of being averaged away into grey. Techniques worth reimplement
 Core Image / vImage) for our Editor and Trace mode:
 - **Line-preserving downsample:** render at 4× then downsample, but for near-neutral
   regions keep the darkest sub-pixel instead of the box average, so strokes stay crisp.
+  Used for pictures and drawings. **Text is the exception:** keeping the darkest
+  sub-pixel turns every pixel a stroke touches black, which on hardware made all type
+  look bold and dotted fonts lose their dots. Text is instead downsampled by coverage
+  (the share of each pixel that is ink, doubled), so letters keep the weight their
+  font gave them and a hairline shows as grey.
 - **Line-thickness adjust** via iterative min/max neighbourhood passes (grow/shrink
   strokes).
 - **Tone (contrast/brightness)** and a **quantize-to-RGB565 preview** so the on-screen

@@ -24,6 +24,25 @@ import Testing
         #expect(try frame(TextSpec(string: "")) == .white)
     }
 
+    @Test func shrinkingToTheProjectorDoesNotFattenLetters() throws {
+        // Found on hardware: every font looked chunky, and dotted fonts lost their
+        // dots, because the darkest-point downsample made for photos and line art
+        // turns any pixel a stroke touches fully black.
+        let spec = TextSpec(
+            string: "Testing", font: TextFont(source: .included, name: "Codystar"), size: 44,
+            weight: .regular, style: .filled
+        )
+        let result = try RenderPipeline.render(.text(spec))
+        let preview = try #require(PixelBuffer(cgImage: result.preview))
+        let fattened = try #require(
+            Frame(rgba: Downsample.linePreserving(preview, factor: RenderPipeline.supersample).bytes)
+        )
+        #expect(result.frame.darkPixelCount > 0)
+        #expect(Double(result.frame.darkPixelCount) < Double(fattened.darkPixelCount) * 0.7)
+        // Text takes the coverage downsample of its preview, nothing else.
+        #expect(Frame(rgba: Downsample.coverage(preview, factor: RenderPipeline.supersample).bytes) == result.frame)
+    }
+
     @Test func outlineUsesLessInkThanFilled() throws {
         let outline = try frame(TextSpec(string: "HELLO", style: .outline)).darkPixelCount
         let filled = try frame(TextSpec(string: "HELLO", style: .filled)).darkPixelCount
