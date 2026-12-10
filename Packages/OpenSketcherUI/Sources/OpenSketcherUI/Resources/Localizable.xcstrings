@@ -3785,6 +3785,28 @@
         }
       }
     },
+    "Ocean": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ozean"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Océano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Océan"
+          }
+        }
+      }
+    },
     "On This Device": {
       "localizations": {
         "de": {
@@ -4111,28 +4133,6 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Les lettres en contour sont plus faciles à décalquer."
-          }
-        }
-      }
-    },
-    "Paper": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Papier"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Papel"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Papier"
           }
         }
       }

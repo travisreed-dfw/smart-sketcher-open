@@ -37,7 +37,7 @@ extension AppModel {
 
 extension IconNames {
     /// The seven Pro alternates, in the order the picker shows them.
-    public static let alternates = ["Sunset", "Mint", "Grape", "Bubblegum", "Midnight", "Paper", "Gold"].map { prefix + $0 }
+    public static let alternates = ["Ocean", "Sunset", "Mint", "Grape", "Bubblegum", "Midnight", "Gold"].map { prefix + $0 }
 }
 
 /// Menu-bar commands (SPEC §3.1). Screen-specific shortcuts (import, paste, send)

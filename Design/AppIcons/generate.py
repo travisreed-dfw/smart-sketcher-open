@@ -7,7 +7,7 @@ Then install:       python3 Design/AppIcons/install.py
 
 The design is one bold object in the manner of the system icons: a star caught in
 a projector's beam, being traced by a white pencil, on a soft gradient ground. The
-pencil is white in every colourway and appearance. Eight colourways (the default plus
+pencil is white in every colourway and appearance. Eight colourways (the Aqua Splash default plus
 seven Pro alternates), each in the three appearances iOS offers: light (plain
 name), dark (`-Dark`) and tinted (`-Tinted`, greyscale; the system applies the
 user's tint). Every icon is a full-bleed 1024 x 1024 square; the system applies
@@ -18,13 +18,15 @@ from pathlib import Path
 
 # name: ground (top, bottom), star (top, bottom), beam colour, dark-mode accent (top, bottom)
 ICONS = {
-    "AppIcon":   (("#5AA2FF", "#1A56F0"), ("#FFFFFF", "#DDE9FF"), "#FFFFFF", ("#7DB4FF", "#2F6BFF")),
+    # The default is Pantone 14-4812 "Aqua Splash" (about #85CED1), the ground a gradient
+    # centred on it.
+    "AppIcon":   (("#A3DEE0", "#5DB3B8"), ("#FFFFFF", "#E4F6F6"), "#FFFFFF", ("#A6E3E5", "#6CC3C7")),
+    "Ocean":     (("#5AA2FF", "#1A56F0"), ("#FFFFFF", "#DDE9FF"), "#FFFFFF", ("#7DB4FF", "#2F6BFF")),
     "Sunset":    (("#FFA24D", "#F4511E"), ("#FFFFFF", "#FFE8D6"), "#FFFFFF", ("#FFB066", "#FF6A2B")),
     "Mint":      (("#4FE0B0", "#0E9E78"), ("#FFFFFF", "#DDF7EE"), "#FFFFFF", ("#6BEBC0", "#17B58A")),
     "Grape":     (("#A98BFF", "#6238E8"), ("#FFFFFF", "#E8E0FF"), "#FFFFFF", ("#B9A2FF", "#7A54F0")),
     "Bubblegum": (("#FF8DBD", "#EC3F86"), ("#FFFFFF", "#FFE0EC"), "#FFFFFF", ("#FF9CC6", "#F24E94")),
     "Midnight":  (("#2B3566", "#0C1030"), ("#FFE98A", "#FFC02E"), "#FFE27A", ("#FFE98A", "#FFC02E")),
-    "Paper":     (("#FFFFFF", "#ECE7DB"), ("#FF6F61", "#E0353B"), "#F2B35E", ("#FF8478", "#F0444A")),
     "Gold":      (("#2C2C30", "#0E0E10"), ("#FFE7A3", "#E0A526"), "#F2C14E", ("#FFE7A3", "#E0A526")),
 }
 

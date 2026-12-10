@@ -332,7 +332,7 @@ public enum IconNames {
         case "Grape": tr("Grape")
         case "Bubblegum": tr("Bubblegum")
         case "Midnight": tr("Midnight")
-        case "Paper": tr("Paper")
+        case "Ocean": tr("Ocean")
         case "Gold": tr("Gold")
         case let other?: other
         }
