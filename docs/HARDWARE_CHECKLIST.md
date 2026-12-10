@@ -197,6 +197,11 @@ Projector: ______  Devices and OS versions: ____________
 - [ ] Open a lesson: the projector starts it, and the screen shows "Step 1 of N".
 - [ ] Next, Previous, Replay and a tap on a far step number all end on the step shown.
 - [ ] Take a cover photo for a lesson and for the cartridge; retake one; remove one.
+- [ ] After taking a photo in the app (Library and cover photo), the iPad's own
+      Camera app still works. (With the system photo picker it did not: every camera
+      went black until a restart, iPadOS 27.2. The app now has its own camera screen.)
+- [ ] The camera preview is upright in every orientation, the photo comes out the
+      right way up, and Switch Camera works.
 - [ ] "Count Steps in Every Lesson" finishes, and Stop stops it.
 - [ ] Take the cartridge out, then Check Projector: the lesson controls are disabled
       and the screen says why. Put it back: they work again.
