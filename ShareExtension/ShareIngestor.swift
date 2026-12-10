@@ -114,7 +114,7 @@ enum ShareIngestor {
         return nil
     }
 
-    private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "OpenSketcherShare", category: "share")
+    private nonisolated static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "OpenSketcherShare", category: "share")
 
     private enum LoadedItem: Sendable {
         case data(Data)
