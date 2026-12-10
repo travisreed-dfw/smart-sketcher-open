@@ -80,5 +80,9 @@ enum Strings {
         text("error.purchase.restoreFailed", "Purchases couldn’t be restored. Check that you’re signed in to the App Store.")
     }
 
+    static var cartridgeNone: String { text("error.cartridge.none", "There is no cartridge in the projector.") }
+    static var cartridgeUnknown: String { text("error.cartridge.unknown", "That cartridge is no longer in your list.") }
+    static var cartridgePhoto: String { text("error.cartridge.photo", "That photo couldn’t be used. Please try another.") }
+
     static var generic: String { text("error.generic", "Something went wrong. Please try again.") }
 }

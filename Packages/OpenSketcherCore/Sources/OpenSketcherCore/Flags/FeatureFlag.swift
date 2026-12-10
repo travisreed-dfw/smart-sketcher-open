@@ -19,6 +19,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
     case testPattern
     case autoReconnect
     case ackDrivenTransfer
+    case cartridges
 
     public var id: String { rawValue }
 
@@ -43,6 +44,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
         case .testPattern: "Send Test Pattern button"
         case .autoReconnect: "Reconnect on foreground"
         case .ackDrivenTransfer: "Faster ack-paced sends"
+        case .cartridges: "Cartridges tab: remote control for the toy's lessons"
         }
     }
 
@@ -72,6 +74,8 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
             false // later optimisation, needs hardware data
         case .brightnessControl:
             configuration != .release // until the range is known from M0
+        case .cartridges:
+            configuration != .release // until it has been used on hardware from the app
         default:
             true
         }

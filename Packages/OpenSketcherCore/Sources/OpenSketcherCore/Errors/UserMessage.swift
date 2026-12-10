@@ -10,6 +10,7 @@ public enum UserMessage {
         case let error as LibraryError: text(for: error)
         case let error as RenderError: text(for: error)
         case let error as PurchaseError: text(for: error)
+        case let error as CartridgeError: text(for: error)
         default: Strings.generic
         }
     }
@@ -50,6 +51,14 @@ public enum UserMessage {
         case .missingContent: Strings.renderMissingContent
         case .invalidDrawing: Strings.renderInvalidDrawing
         case .renderFailed: Strings.renderFailed
+        }
+    }
+
+    public static func text(for error: CartridgeError) -> String {
+        switch error {
+        case .noCartridge: Strings.cartridgeNone
+        case .unknownCartridge: Strings.cartridgeUnknown
+        case .unreadablePhoto: Strings.cartridgePhoto
         }
     }
 
