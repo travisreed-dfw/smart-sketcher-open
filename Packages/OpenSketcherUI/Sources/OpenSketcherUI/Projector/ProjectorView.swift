@@ -180,11 +180,11 @@ struct FindProjectorSheet: View {
                         Label(projector.name, systemImage: "videoprojector")
                     }
                 }
-                Section {
-                    EmptyView()
-                } footer: {
-                    Text(tr("Not showing up? Make sure the projector is switched on, and close any other app that's connected to it.")).footnoteStyle()
-                }
+                // An ordinary row, not a section footer, so it wraps on every platform.
+                Text(tr("Not showing up? Make sure the projector is switched on, and close any other app that's connected to it."))
+                    .font(.callout)
+                    .footnoteStyle()
+                    .listRowSeparator(.hidden)
             }
             .navigationTitle(tr("Find My Projector"))
             .toolbar {

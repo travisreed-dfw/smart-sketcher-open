@@ -114,8 +114,12 @@ extension View {
     }
 
     /// Supporting text under a form section.
+    /// Always wraps: on the Mac a list's footer would otherwise be cut to one line.
     func footnoteStyle() -> some View {
         foregroundStyle(Palette.secondaryText)
+            .lineLimit(nil)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
