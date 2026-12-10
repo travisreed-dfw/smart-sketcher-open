@@ -46,7 +46,7 @@ public struct ProjectorView: View {
         EmptyState {
             Label(tr("No Projector Yet"), systemImage: "videoprojector")
         } description: {
-            Text(tr("Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings."))
+            Text(tr("Switch on your projector and keep it nearby. You don't need to pair it in Bluetooth settings."))
         } actions: {
             Button(tr("Find My Projector")) { isFindingProjector = true }
                 .primaryButton()
