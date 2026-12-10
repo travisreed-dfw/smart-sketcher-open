@@ -33,6 +33,8 @@ everything else on this page is still to do, including any run on iPhone or iPad
   magenta and that corner yellow, and has not been re-checked on hardware.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
+- After the fix the Projector screen reads System Version 7.79.2 and Display Version
+  0.5, and the brightness slider starts from the projector's own value (99).
 - The projector reports its physical buttons: each press sends `UserInterrupted_…`
   with a code (docs/PROTOCOL.md §5).
 

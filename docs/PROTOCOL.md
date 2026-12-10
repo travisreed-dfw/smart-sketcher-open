@@ -135,7 +135,6 @@ docs/HARDWARE_CHECKLIST.md) bore that out for image transfer from macOS.
 
 - The brightness value range (the one parameter still genuinely unknown). Seen on
   hardware: a new brightness applies to the next picture drawn, not the one showing.
-- The reply formats for Get LCD Version and Get Brightness. No write-up gives them.
 
 Seen on hardware, 9 December 2026 **[verified, one projector]**:
 
@@ -148,6 +147,9 @@ Seen on hardware, 9 December 2026 **[verified, one projector]**:
   and a bare `UserInterrupted` about every six seconds for a while afterwards. Which
   button gives which code has not been mapped. The app ignores these today; they
   could later let the toy's buttons step through a sequence.
+- Get LCD Version (0x20) answers `OK_32_00_05_00_00_00` (shown as "0.5") and Get
+  Brightness (0x10) answers `OK_16_99_00_00_00_00`: the value is the first field. All
+  three queries were answered within about a quarter of a second of connecting.
 - Get System Version (0x09) answers `OK_09_07_79_02_00_00`: the command id, then the
   version's fields. The app shows this as "7.79.2" (trailing zeros dropped; how the
   maker writes the version is not known).
