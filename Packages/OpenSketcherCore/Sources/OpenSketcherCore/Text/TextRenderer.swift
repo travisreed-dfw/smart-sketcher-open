@@ -99,7 +99,14 @@ enum TextRenderer {
     static func font(_ spec: TextSpec, scale: Double) -> CTFont {
         let size = CGFloat(spec.clampedSize * scale)
         let heavy = spec.weight != .regular && spec.weight != .medium
-        switch spec.font {
+        switch spec.font.source {
+        case .included, .device:
+            return FontCatalog.font(family: spec.font.name, weight: spec.weight, size: size)
+                ?? systemFont(size: size, weight: spec.weight, design: .rounded)
+        case .style:
+            break
+        }
+        switch TextFont.Style(rawValue: spec.font.name) ?? .rounded {
         case .system: return systemFont(size: size, weight: spec.weight, design: nil)
         case .rounded: return systemFont(size: size, weight: spec.weight, design: .rounded)
         case .serif: return systemFont(size: size, weight: spec.weight, design: .serif)

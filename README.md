@@ -32,6 +32,9 @@ Everything that sends an image to the projector is free and always will be.
   projector's real resolution (160 × 128).
 - **Trace mode:** turns a photo into line art so it can be traced.
 - **Text tool:** type a name or short phrase and project it, filled or outline-only.
+  Fifteen open-licensed fonts are included (handwriting-practice, dotted, friendly and
+  easy-to-read faces), every font on the device can be used, and fonts can be marked
+  as favourites.
 - **Drawing canvas** on iPhone and iPad (PencilKit). The Mac can view, tag and send
   drawings but not edit them in the first version.
 - **Step-by-step sequences:** an ordered set of items stepped through one at a time,
@@ -77,7 +80,8 @@ The full policy is in [PRIVACY.md](PRIVACY.md).
 
 Requirements: a Mac with Xcode 26 or newer (the app targets iOS 26, iPadOS 26 and
 macOS 26) and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`). There are no third-party dependencies in the app.
+(`brew install xcodegen`). There are no third-party code dependencies in the app; the
+only third-party assets are the bundled fonts credited below.
 
 ```sh
 make project      # generates OpenSketcher.xcodeproj from project.yml
@@ -155,9 +159,20 @@ reverse-engineering and prior work generously shared by others. Our thanks to:
 These were our inspiration and jumping-off point. Open Sketcher is not affiliated with
 any of them, and no code from them is copied into this app.
 
+**Fonts.** The fonts that come with the app are the generous work of their designers,
+shared under open licences: Playwrite (The Playwrite Project Authors, TypeTogether),
+Raleway Dots (Matt McInerney, Pablo Impallari and Brenda Gallo), Codystar and
+Schoolbell (Font Diner), Patrick Hand (Patrick Wagesreiter), Fredoka (The Fredoka
+Project Authors), Baloo 2 (The Baloo 2 Project Authors, Ek Type), Atkinson
+Hyperlegible (Braille Institute of America), Lexend (The Lexend Project Authors) and
+OpenDyslexic (Abbie Gonzalez). All are under the SIL Open Font License 1.1 except
+Schoolbell (Apache License 2.0). Each font's licence file sits beside it in
+`Packages/OpenSketcherCore/Sources/OpenSketcherCore/Resources/Fonts`.
+
 smART Sketcher® is a trademark of its respective owner. Open Sketcher is an
 independent project and is not affiliated with or endorsed by them.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The bundled fonts keep their own licences (see
+Acknowledgements).

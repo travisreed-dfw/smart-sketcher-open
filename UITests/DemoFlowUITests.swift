@@ -25,6 +25,14 @@ final class DemoFlowUITests: XCTestCase {
         }
     }
 
+    /// Lists are lazy: scroll until the row exists and can be tapped.
+    private func scroll(to element: XCUIElement, down: Bool = true) {
+        for _ in 0..<12 where !(element.exists && element.isHittable) {
+            if down { app.swipeUp(velocity: .slow) } else { app.swipeDown(velocity: .slow) }
+        }
+        XCTAssertTrue(element.exists, "\(element) not found")
+    }
+
     private func audit(_ name: String) {
         do {
             try app.performAccessibilityAudit { issue in
@@ -59,6 +67,19 @@ final class DemoFlowUITests: XCTestCase {
         field.typeText("Hello")
         snap("05-text-tool")
         audit("text-tool")
+        // The font list: star one, pick one.
+        app.swipeUp()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Font'")).firstMatch.tap()
+        sleep(2)
+        snap("05b-font-picker")
+        scroll(to: app.buttons["Fredoka"])
+        audit("font-picker")
+        let star = app.buttons.matching(NSPredicate(format: "label == 'Add to Favourites' AND value == 'Fredoka'")).firstMatch
+        star.tap()
+        snap("05c-font-favourite")
+        app.buttons["Patrick Hand"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Send to Projector"].firstMatch.waitForExistence(timeout: 10))
+        snap("05d-text-new-font")
         app.buttons["Send to Projector"].firstMatch.tap()
         sleep(6)
         snap("06-text-sent")

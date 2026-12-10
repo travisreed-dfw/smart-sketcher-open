@@ -1,17 +1,5 @@
 import Foundation
 
-/// The curated fonts of the Text tool (SPEC §3.5). All are system fonts.
-public enum TextFont: String, Codable, CaseIterable, Sendable {
-    case system
-    case rounded
-    case serif
-    case monospaced
-    /// A handwriting-style face.
-    case handwriting
-    case chalkboard
-    case marker
-}
-
 public enum TextWeight: String, Codable, CaseIterable, Sendable {
     case regular, medium, semibold, bold, heavy
 }

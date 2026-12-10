@@ -24,6 +24,8 @@ final class TextToolModel {
     }
 
     var isAvailable: Bool { app.flags[.textTool] }
+    /// More fonts, favourites and recents (SPEC §3.5). Off: the seven styles only.
+    var offersFontLibrary: Bool { app.flags[.fontLibrary] }
     var isEmpty: Bool { spec.string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     var hasChanges: Bool { !isEmpty && spec != saved }
     var legibility: TextLegibility? { isEmpty ? nil : spec.legibility }
@@ -59,6 +61,7 @@ final class TextToolModel {
                 Announcer.say(tr("Saved to your Library"))
             }
             saved = spec
+            if offersFontLibrary { app.fonts.noteUsed(spec.font) }
             return item
         } catch {
             app.report(error)

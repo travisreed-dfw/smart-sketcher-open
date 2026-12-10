@@ -14,6 +14,7 @@ public final class AppModel {
     public let projectors: ProjectorRegistry
     public let entitlements: Entitlements
     public let pro: ProPreferences
+    public let fonts: FontPreferences
     public let library: LibraryStore
     public let projector: ProjectorModel
 
@@ -25,9 +26,10 @@ public final class AppModel {
 
     public init(
         flags: FeatureFlags, settings: AppSettings, projectors: ProjectorRegistry,
-        entitlements: Entitlements, pro: ProPreferences, library: LibraryStore,
+        entitlements: Entitlements, pro: ProPreferences, fonts: FontPreferences, library: LibraryStore,
         projector: ProjectorModel
     ) {
+        self.fonts = fonts
         self.flags = flags
         self.settings = settings
         self.projectors = projectors
@@ -83,7 +85,7 @@ public final class AppModel {
         )
         return AppModel(
             flags: flags, settings: settings, projectors: projectors, entitlements: entitlements,
-            pro: pro, library: library, projector: projector
+            pro: pro, fonts: FontPreferences(store: defaults), library: library, projector: projector
         )
     }
 

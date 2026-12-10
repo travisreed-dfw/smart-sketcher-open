@@ -331,6 +331,28 @@
         }
       }
     },
+    "Added to Favourites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu Favoriten hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadida a favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoutée aux favoris"
+          }
+        }
+      }
+    },
     "Added to your Library: %@": {
       "localizations": {
         "de": {
@@ -1651,6 +1673,28 @@
         }
       }
     },
+    "Dotted, for Tracing Over": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gepunktet, zum Nachfahren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Punteadas, para repasar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En pointillés, à repasser"
+          }
+        }
+      }
+    },
     "Draw with a finger or Apple Pencil. To make something without drawing, use the Text tool.": {
       "localizations": {
         "de": {
@@ -1779,6 +1823,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Dupliquer"
+          }
+        }
+      }
+    },
+    "Easy to Read": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gut lesbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fáciles de leer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faciles à lire"
           }
         }
       }
@@ -2311,6 +2377,28 @@
         }
       }
     },
+    "Fonts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schriften"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tipos de letra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Polices"
+          }
+        }
+      }
+    },
     "Forget": {
       "localizations": {
         "de": {
@@ -2351,6 +2439,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Oublier ce projecteur"
+          }
+        }
+      }
+    },
+    "Friendly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Freundlich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Simpáticas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sympathiques"
           }
         }
       }
@@ -2527,6 +2637,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Manuscrite"
+          }
+        }
+      }
+    },
+    "Handwriting Practice": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schreiben lernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Práctica de escritura"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apprentissage de l’écriture"
           }
         }
       }
@@ -3653,6 +3785,28 @@
         }
       }
     },
+    "On This Device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf diesem Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur cet appareil"
+          }
+        }
+      }
+    },
     "On the projector": {
       "localizations": {
         "de": {
@@ -3715,6 +3869,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Open Sketcher"
+          }
+        }
+      }
+    },
+    "Open Sketcher (MIT Licence)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher (MIT-Lizenz)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher (licencia MIT)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher (licence MIT)"
           }
         }
       }
@@ -3807,24 +3983,24 @@
         }
       }
     },
-    "Open Sketcher is open source under the MIT Licence. It includes no third-party code.": {
+    "Open Sketcher is open source. It includes no third-party code.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher ist Open Source unter der MIT-Lizenz. Die App enthält keinen Code von Drittanbietern."
+            "value": "Open Sketcher ist Open Source und enthält keinen Code von Dritten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher es de código abierto bajo la licencia MIT. No incluye código de terceros."
+            "value": "Open Sketcher es de código abierto. No incluye código de terceros."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher est open source sous licence MIT. Elle ne contient aucun code tiers."
+            "value": "Open Sketcher est open source. Il n’inclut aucun code tiers."
           }
         }
       }
@@ -4291,6 +4467,28 @@
         }
       }
     },
+    "Recently Used": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zuletzt verwendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usadas recientemente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utilisées récemment"
+          }
+        }
+      }
+    },
     "Redo": {
       "localizations": {
         "de": {
@@ -4375,6 +4573,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Retirer des favoris"
+          }
+        }
+      }
+    },
+    "Removed from Favourites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aus Favoriten entfernt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminada de favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirée des favoris"
           }
         }
       }
@@ -4727,6 +4947,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Enregistré dans votre bibliothèque"
+          }
+        }
+      }
+    },
+    "Search fonts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schriften suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar tipos de letra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rechercher des polices"
           }
         }
       }
@@ -5545,6 +5787,28 @@
         }
       }
     },
+    "Styles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stile"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estilos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Styles"
+          }
+        }
+      }
+    },
     "Sunset": {
       "localizations": {
         "de": {
@@ -5893,6 +6157,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "La première étape montre vos premiers traits. Chaque étape suivante en ajoute d’autres, dans l’ordre où vous les avez tracés."
+          }
+        }
+      }
+    },
+    "The fonts that come with the app are the generous work of their designers, shared under open licences:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die mitgelieferten Schriften sind das großzügige Werk ihrer Gestalter und stehen unter offenen Lizenzen:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los tipos de letra incluidos en la app son obra generosa de sus diseñadores, compartidos con licencias abiertas:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les polices fournies avec l’app sont l’œuvre généreuse de leurs créateurs, partagées sous licences ouvertes :"
           }
         }
       }
@@ -6403,6 +6689,28 @@
         }
       }
     },
+    "Try a different name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versuche einen anderen Namen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prueba con otro nombre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Essayez un autre nom."
+          }
+        }
+      }
+    },
     "Turns this drawing into a step-by-step sequence, in the order you drew it.": {
       "localizations": {
         "de": {
@@ -6531,6 +6839,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Utilisez les commandes Position ci-dessous pour déplacer et agrandir l’image."
+          }
+        }
+      }
+    },
+    "Uses this font": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verwendet diese Schrift"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usa este tipo de letra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utilise cette police"
           }
         }
       }

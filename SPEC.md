@@ -157,8 +157,24 @@ Data, app version.
 ### 3.5 Creation tools (all free, all v1)
 
 **Text tool** — type letters, a name or a short phrase and project it for tracing.
-- Curated list of system fonts (including a rounded and a handwriting-style face),
-  size, weight, alignment, multi-line.
+- Size, weight, alignment, multi-line.
+- **Fonts** come from three places, chosen in one searchable list where every font is
+  shown in its own letters:
+  1. **Styles:** seven built-in styles drawn with system fonts (Standard, Rounded,
+     Serif, Typewriter, Handwriting, Chalkboard, Marker).
+  2. **Included fonts:** open-licensed fonts that ship with the app, grouped by what
+     they are for. *Handwriting practice:* Playwrite (US Trad, US Modern, GB S, ES,
+     FR Trad, DE Grund). *Dotted, for tracing over:* Raleway Dots, Codystar.
+     *Friendly:* Patrick Hand, Schoolbell, Fredoka, Baloo 2. *Easy to read:* Atkinson
+     Hyperlegible, Lexend, OpenDyslexic. All are under the SIL Open Font License except
+     Schoolbell (Apache 2.0); each font's licence file ships with it and is shown in
+     Settings → Licence, and the designers are credited in Thanks & Credits (§7.1).
+     These are assets, not code: the "no third-party dependencies" rule still holds.
+  3. **On this device:** every font family installed on the device.
+- **Favourites and recently used:** any font can be starred; favourites and the six
+  most recently used fonts sit at the top of the list. Both are stored on the device.
+  A font counts as used when text is saved or sent with it. If a device font is later
+  removed, it drops out of the lists and text that used it is drawn in Rounded.
 - Style: filled or **outline-only** letters (outline is the tracing-friendly default).
 - Live preview at projector resolution, with a warning when text is too small to read
   at 160 × 128. Saved as an editable Library item, not a flattened image.
@@ -235,9 +251,10 @@ platforms. Every screen is built to these rules and none ships without them.
   tools and offers Undo, Redo and Clear as buttons, but the app does not pretend a
   freehand drawing can be made by screen reader. The Text tool is the accessible route
   to making something to project.
-- **Known tension:** free users get a light-only app (§7). Smart Invert and Classic
-  Invert still work, and the `appearanceLock` flag is the fallback if this proves to
-  harm light-sensitive users.
+- **Dark mode is Pro-only, with no accessibility exception.** Decided by the owner:
+  free users get the light theme whatever the device is set to, and people who find it
+  bright can lower the device's brightness. Smart Invert and Classic Invert still work
+  because they are system features.
 
 Testing: contrast and label presence are unit-tested where they can be; each release
 also gets a manual pass with VoiceOver, the largest text size, Increase Contrast and
@@ -528,14 +545,12 @@ Honesty for users:
   genuinely good, high-contrast light theme (not a nagged-at placeholder), and the Pro
   upsell for appearance is shown **only** in Settings, never as an interstitial or a
   dimmed control elsewhere.
-- **Accessibility caveat [flagged]:** gating system-appearance means a user whose whole
-  device is in dark mode still sees a light app until they buy Pro. That is a deliberate
-  product choice, accepted by the owner. To keep it from reading as broken or harming
-  light-sensitive users: respect **Increase Contrast** and **Reduce Transparency** in
-  the free light theme, and make sure Dynamic Type and contrast are excellent there.
-  (If App Store review or accessibility feedback ever pushes back, the fallback is the
-  "follow system for free, Pro unlocks manual override" model — no code is wasted, since
-  both schemes are already built.)
+- **No accessibility exception (decided).** A user whose whole device is in dark mode
+  still sees a light app until they buy Pro; the owner considered and declined an
+  exception for light-sensitive users, who can lower the device's brightness. The free
+  light theme therefore has to be excellent on its own: it meets the contrast rules in
+  §3.6 and honours Increase Contrast and Reduce Transparency. The `appearanceLock` flag
+  remains only as a switch for App Store review trouble, not as a planned change.
 
 ### 7.1 Credits / acknowledgements
 
@@ -563,6 +578,14 @@ The finished copy to use verbatim (adjust links/handles if any change):
 >
 > These were our inspiration and jumping-off point. Open Sketcher is not affiliated with
 > any of them, and no code from them is copied into this app.
+>
+> **Fonts.** The fonts that come with the app are the generous work of their designers,
+> shared under open licences: Playwrite (The Playwrite Project Authors, TypeTogether),
+> Raleway Dots (Matt McInerney, Pablo Impallari and Brenda Gallo), Codystar and
+> Schoolbell (Font Diner), Patrick Hand (Patrick Wagesreiter), Fredoka (The Fredoka
+> Project Authors), Baloo 2 (The Baloo 2 Project Authors, Ek Type), Atkinson
+> Hyperlegible (Braille Institute of America), Lexend (The Lexend Project Authors) and
+> OpenDyslexic (Abbie Gonzalez).
 >
 > smART Sketcher® is a trademark of its respective owner. Open Sketcher is an
 > independent project and is not affiliated with or endorsed by them.
@@ -738,6 +761,7 @@ remote kill switch**; that is a direct consequence of the privacy promise. Flags
 | Flag | Guards | Notes |
 |---|---|---|
 | `textTool` | Text tool | |
+| `fontLibrary` | Included and device fonts, favourites, recents | off = the seven built-in styles only |
 | `drawingCanvas` | Drawing canvas | |
 | `sequences` | Sequence builder and player | |
 | `sequenceBuildUp` | Auto-steps from stroke order | depends on `sequences` |

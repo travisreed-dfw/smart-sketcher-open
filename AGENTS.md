@@ -34,7 +34,8 @@ Dependencies point one way: App → UI → Core → SketcherKit.
 3. **Every user-facing feature sits behind a `FeatureFlag`,** checked at its entry
    point. A flag that is off leaves no trace in the UI. Test both positions.
 4. **No third-party dependencies** and **no network requests** from the app. No
-   analytics, no telemetry.
+   analytics, no telemetry. The bundled fonts (SPEC §3.5) are the only third-party
+   assets; adding one means adding its licence file and its credit.
 5. **Swift 6 strict concurrency,** minimum iOS / iPadOS / macOS 26. System components
    and semantic colours before anything custom.
 6. **Never send protocol command 0x15** (SD-card reset).

@@ -47,8 +47,16 @@ struct TextToolView: View {
                 }
                 .pickerStyle(.segmented)
                 .accessibilityHint(tr("Outline letters are easier to trace."))
-                Picker(tr("Font"), selection: $model.spec.font) {
-                    ForEach(TextFont.allCases, id: \.self) { Text($0.title).tag($0) }
+                if model.offersFontLibrary {
+                    NavigationLink {
+                        FontPickerView(app: app, selection: $model.spec.font, sample: model.spec.string)
+                    } label: {
+                        InfoRow(tr("Font"), value: model.spec.font.title)
+                    }
+                } else {
+                    Picker(tr("Font"), selection: $model.spec.font) {
+                        ForEach(TextFont.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
                 }
                 Picker(tr("Weight"), selection: $model.spec.weight) {
                     ForEach(TextWeight.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -91,8 +99,11 @@ struct TextToolView: View {
 }
 
 extension TextFont {
+    /// The name shown for a font: a translated name for the built-in styles, the
+    /// family's own name for everything else.
     var title: String {
-        switch self {
+        switch style {
+        case nil: name
         case .system: tr("Standard")
         case .rounded: tr("Rounded")
         case .serif: tr("Serif")

@@ -2,6 +2,7 @@
 /// summary and defaults, and guard the feature at its entry point.
 public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
     case textTool
+    case fontLibrary
     case drawingCanvas
     case sequences
     case sequenceBuildUp
@@ -24,6 +25,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
     public var summary: String {
         switch self {
         case .textTool: "Text tool"
+        case .fontLibrary: "Included and device fonts, favourites, recents"
         case .drawingCanvas: "Drawing canvas"
         case .sequences: "Sequence builder and player"
         case .sequenceBuildUp: "Auto-steps from stroke order"
@@ -55,6 +57,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
     public var requires: FeatureFlag? {
         switch self {
         case .sequenceBuildUp: .sequences
+        case .fontLibrary: .textTool
         default: nil
         }
     }
