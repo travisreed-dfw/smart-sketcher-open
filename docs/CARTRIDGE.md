@@ -63,6 +63,34 @@ After lesson 66 there are four more lessons with ordinary headers (23, 30, 33 an
 steps). Lesson numbers on the projector wrap at 66, so they cannot be started by
 number. What they are for is [unknown].
 
+## Why a computer cannot open the card, and how it was read
+
+A normal SD card starts with a partition table and a file system (usually FAT or
+exFAT) that says where each file lives. A computer looks for one when a card is
+inserted. This card has neither, so macOS reports "The disk you attached was not
+readable by this computer". The maker wrote the pictures straight onto the card's
+raw 512-byte blocks, in a fixed layout that only the projector's firmware knows.
+
+The data is not hidden or protected, though. Reading it took three steps:
+
+1. **Copy the raw blocks.** `dd` reads the card block by block, ignoring file
+   systems, into one file (125.8 MB for ours). It needs `sudo` because macOS only
+   lets an administrator read a raw disk device.
+2. **Look for structure in the copy.** Mapping which blocks hold data, and printing
+   the start of each, showed that almost every block has the same shape: two zero
+   bytes, 320 bytes of data, then zeros to the end. 320 bytes is exactly one row of
+   the projector's 160-pixel-wide picture at two bytes per pixel, the format already
+   known from sending pictures over Bluetooth. So each block is one row, and 128
+   blocks in a row make one picture.
+3. **Find the lesson boundaries.** Between the runs of pictures are nearly empty
+   blocks holding a single small number. Those numbers match the step counts measured
+   over Bluetooth (14, 12, 12, 13, …), so they are lesson headers. The first block
+   holds 66 and 41: the lesson count and the id the projector reports.
+
+From there a decoder walks the blocks, collects every 128 rows into a picture,
+converts the pixels to ordinary colour and writes an image file. Nothing is
+compressed or encrypted, so there was nothing to break.
+
 ## How to read a card
 
 1. Open the cartridge (two screws) and take out the microSD card.
