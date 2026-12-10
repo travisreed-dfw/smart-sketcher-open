@@ -23,9 +23,11 @@ ICONS = {
     "AppIcon":   (("#A3DEE0", "#5DB3B8"), ("#FFFFFF", "#E4F6F6"), "#FFFFFF", ("#A6E3E5", "#6CC3C7")),
     "Ocean":     (("#5AA2FF", "#1A56F0"), ("#FFFFFF", "#DDE9FF"), "#FFFFFF", ("#7DB4FF", "#2F6BFF")),
     "Sunset":    (("#FFA24D", "#F4511E"), ("#FFFFFF", "#FFE8D6"), "#FFFFFF", ("#FFB066", "#FF6A2B")),
-    "Mint":      (("#4FE0B0", "#0E9E78"), ("#FFFFFF", "#DDF7EE"), "#FFFFFF", ("#6BEBC0", "#17B58A")),
     "Grape":     (("#A98BFF", "#6238E8"), ("#FFFFFF", "#E8E0FF"), "#FFFFFF", ("#B9A2FF", "#7A54F0")),
     "Bubblegum": (("#FF8DBD", "#EC3F86"), ("#FFFFFF", "#FFE0EC"), "#FFFFFF", ("#FF9CC6", "#F24E94")),
+    # The default's dark appearance, offered as an icon of its own. The three dark
+    # icons sit together at the end.
+    "Lagoon":    (("#2A2B30", "#0D0D0F"), ("#A6E3E5", "#6CC3C7"), "#A6E3E5", ("#A6E3E5", "#6CC3C7")),
     "Midnight":  (("#2B3566", "#0C1030"), ("#FFE98A", "#FFC02E"), "#FFE27A", ("#FFE98A", "#FFC02E")),
     "Gold":      (("#2C2C30", "#0E0E10"), ("#FFE7A3", "#E0A526"), "#F2C14E", ("#FFE7A3", "#E0A526")),
 }

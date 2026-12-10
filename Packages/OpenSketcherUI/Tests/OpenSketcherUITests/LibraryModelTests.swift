@@ -188,7 +188,7 @@ import Testing
     @Test func iconNamesMapToPreviewAssetsAndTitles() {
         #expect(IconNames.alternates.count == 7)
         #expect(IconNames.previewAsset(nil) == "IconPreview-Default")
-        #expect(IconNames.previewAsset("AppIcon-Mint") == "IconPreview-Mint")
+        #expect(IconNames.previewAsset("AppIcon-Lagoon") == "IconPreview-Lagoon")
         #expect(IconNames.displayName("AppIcon-Gold") == "Gold")
     }
 }

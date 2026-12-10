@@ -2773,6 +2773,28 @@
         }
       }
     },
+    "Lagoon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lagune"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Laguna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lagon"
+          }
+        }
+      }
+    },
     "Left": {
       "localizations": {
         "de": {
@@ -3099,28 +3121,6 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Minuit"
-          }
-        }
-      }
-    },
-    "Mint": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Minze"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Menta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Menthe"
           }
         }
       }

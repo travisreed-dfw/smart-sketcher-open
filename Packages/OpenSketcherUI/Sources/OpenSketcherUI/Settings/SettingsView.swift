@@ -328,7 +328,7 @@ public enum IconNames {
         switch name.map({ String($0.dropFirst(prefix.count)) }) {
         case nil: tr("Default")
         case "Sunset": tr("Sunset")
-        case "Mint": tr("Mint")
+        case "Lagoon": tr("Lagoon")
         case "Grape": tr("Grape")
         case "Bubblegum": tr("Bubblegum")
         case "Midnight": tr("Midnight")
