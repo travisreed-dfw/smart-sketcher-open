@@ -23,7 +23,7 @@ public struct TransferTiming: Equatable, Sendable {
 
     /// A guess, on the safe side. On hardware, "a moment" was enough and sending
     /// "quite quickly" was not; the real figure has not been timed.
-    public static let assumedAbandonedPictureWait: Duration = .seconds(8)
+    public static let assumedAbandonedPictureWait: Duration = .seconds(4)
 
     public static let normal = TransferTiming(
         commandSettle: .milliseconds(50), rowDelay: .milliseconds(50), replyTimeout: .seconds(3)

@@ -162,7 +162,7 @@ Seen on hardware, 9 December 2026 **[verified, one projector]**:
   missing bytes, so a picture sent straight away starts drawing where the old one
   stopped. Left alone for a moment it gives up, and the next picture is fine. How
   long that takes has not been timed. No reset command is known. The app therefore
-  writes nothing for a few seconds (8, a guess on the safe side) after a picture is
+  writes nothing for a few seconds (4, a guess) after a picture is
   cut short.
 - The exercise / SD-card content format.
 - Whether the toy advertises while connected, and whether the image persists after

@@ -176,7 +176,7 @@ disconnect. Anything you write in that time, including your next Send Image comm
 is taken as the missing pixels, and your new picture starts drawing from where the old
 one stopped. Leave it alone for a moment and it gives up; the next picture is then
 fine. [seen] How long "a moment" is has not been timed: sending "quite quickly" went
-wrong, and Open Sketcher waits 8 seconds to be safe. We know of no reset command.
+wrong, and Open Sketcher waits 4 seconds. We know of no reset command.
 
 **Design for 160 × 128.** That is very few pixels. Bold shapes and thick lines survive;
 fine detail and small text do not. Photos need turning into line art to be traceable.

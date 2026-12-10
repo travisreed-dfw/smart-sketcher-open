@@ -53,7 +53,7 @@ everything else on this page is still to do, including any run on iPhone or iPad
 - Cancelling a send and sending again quite quickly drew the new picture starting
   where the cancelled one had stopped. Waiting a moment before sending again gave a
   correct picture. So the projector waits a while for the rest of an unfinished
-  picture, even across a disconnect, then gives up. The app now holds off for 8
+  picture, even across a disconnect, then gives up. The app now holds off for 4
   seconds (a guess; the real figure is not timed) after a send is cut short; not yet
   confirmed on hardware.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
