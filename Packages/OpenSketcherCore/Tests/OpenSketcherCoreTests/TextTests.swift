@@ -11,9 +11,13 @@ import Testing
         try RenderPipeline.render(.text(spec)).frame
     }
 
-    @Test func defaultsAreTracingFriendly() {
+    @Test func defaultsShowAFontAsItWasDrawn() {
+        // Filled and regular: on the projector that is closest to the font itself
+        // (owner's choice after seeing both on hardware).
         let spec = TextSpec(string: "Mia")
-        #expect(spec.style == .outline)
+        #expect(spec.style == .filled)
+        #expect(spec.weight == .regular)
+        #expect(TextStyle.allCases.first == .filled)
         #expect(spec.alignment == .center)
     }
 
@@ -127,7 +131,7 @@ import Testing
         #expect(TextSpec(string: "Hello", size: 10, style: .outline).legibility.isTooSmall)
         #expect(TextSpec(string: "Hello", size: 8, style: .filled).legibility.isTooSmall)
         // Filled letters stay readable at sizes where outlines have closed up.
-        let borderline = TextSpec(string: "Hello", font: .system, size: 14)
+        let borderline = TextSpec(string: "Hello", font: .system, size: 14, style: .outline)
         var filled = borderline
         filled.style = .filled
         #expect(borderline.legibility.isTooSmall && !filled.legibility.isTooSmall)

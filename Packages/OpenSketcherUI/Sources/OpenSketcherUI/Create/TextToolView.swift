@@ -42,11 +42,10 @@ struct TextToolView: View {
             }
             Section {
                 Picker(tr("Letters"), selection: $model.spec.style) {
-                    Text(tr("Outline")).tag(TextStyle.outline)
                     Text(tr("Filled")).tag(TextStyle.filled)
+                    Text(tr("Outline")).tag(TextStyle.outline)
                 }
                 .pickerStyle(.segmented)
-                .accessibilityHint(tr("Outline letters are easier to trace."))
                 if model.offersFontLibrary {
                     NavigationLink {
                         FontPickerView(app: app, selection: $model.spec.font, sample: model.spec.string)

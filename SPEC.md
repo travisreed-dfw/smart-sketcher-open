@@ -182,7 +182,9 @@ Data, app version.
   most recently used fonts sit at the top of the list. Both are stored on the device.
   A font counts as used when text is saved or sent with it. If a device font is later
   removed, it drops out of the lists and text that used it is drawn in Rounded.
-- Style: filled or **outline-only** letters (outline is the tracing-friendly default).
+- Style: **filled** letters (the default) or outline-only, offered in that order. New
+  text starts at Regular weight. Both defaults are the owner's choice after seeing
+  them on the projector: filled, regular type is closest to the font as drawn.
 - Live preview at projector resolution, with a warning when text is too small to read
   at 160 × 128. Saved as an editable Library item, not a flattened image.
 

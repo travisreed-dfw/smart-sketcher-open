@@ -4137,28 +4137,6 @@
         }
       }
     },
-    "Outline letters are easier to trace.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Umrissbuchstaben lassen sich leichter nachzeichnen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Las letras de contorno son más fáciles de calcar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Les lettres en contour sont plus faciles à décalquer."
-          }
-        }
-      }
-    },
     "Paste": {
       "localizations": {
         "de": {

@@ -9,9 +9,10 @@ public enum TextAlignment: String, Codable, CaseIterable, Sendable {
 }
 
 public enum TextStyle: String, Codable, CaseIterable, Sendable {
-    /// Letter outlines only: the tracing-friendly default.
-    case outline
+    /// Solid letters, as the font was drawn: the default.
     case filled
+    /// Letter outlines only.
+    case outline
 }
 
 /// An editable text item: what to write and how. Rendered through `RenderPipeline`.
@@ -32,9 +33,9 @@ public struct TextSpec: Codable, Equatable, Hashable, Sendable {
         string: String = "",
         font: TextFont = .rounded,
         size: Double = TextSpec.defaultSize,
-        weight: TextWeight = .bold,
+        weight: TextWeight = .regular,
         alignment: TextAlignment = .center,
-        style: TextStyle = .outline
+        style: TextStyle = .filled
     ) {
         self.string = string
         self.font = font

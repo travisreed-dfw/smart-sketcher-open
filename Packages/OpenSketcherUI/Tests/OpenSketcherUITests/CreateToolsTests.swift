@@ -28,11 +28,11 @@ struct TextToolModelTests {
         #expect(item.textSpec?.string == "Ada")
         #expect(!model.hasChanges)
 
-        model.spec.style = .filled
+        model.spec.style = .outline
         #expect(model.hasChanges)
         _ = await model.save()
         #expect(app.library.items().count == 1)
-        #expect(item.textSpec?.style == .filled)
+        #expect(item.textSpec?.style == .outline)
     }
 
     @Test func openingAnItemStartsFromItsText() async throws {
