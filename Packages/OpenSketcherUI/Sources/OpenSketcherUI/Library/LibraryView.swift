@@ -136,6 +136,9 @@ struct LibraryView: View {
         #if os(macOS)
         .onPasteCommand(of: [.image, .fileURL]) { _ in paste() }
         #endif
+        // The app is moving to the Projector screen; a sheet must not stay on top.
+        // Creation tools save before they send, so nothing is lost.
+        .onChange(of: app.projectorPrompts) { sheet = nil }
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .newText:

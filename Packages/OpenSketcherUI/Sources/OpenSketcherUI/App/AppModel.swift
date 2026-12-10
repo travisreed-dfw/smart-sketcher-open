@@ -21,6 +21,11 @@ public final class AppModel {
     /// A short message for the user (an import that failed, a save that didn't work).
     /// The root view shows it and clears it.
     public var notice: String?
+    /// The heading for `notice`; nil means the general "Something Went Wrong".
+    public var noticeTitle: String?
+    /// Goes up each time a send was asked for with no projector chosen. The root view
+    /// watches it and takes the person to the Projector screen (SPEC §3.1).
+    public private(set) var projectorPrompts = 0
     /// The item currently being rendered and sent, for progress on its screen.
     public private(set) var sendingItemID: UUID?
 
@@ -124,7 +129,9 @@ public final class AppModel {
     @discardableResult
     public func send(_ frame: Frame, itemID: UUID? = nil) async -> Bool {
         guard projector.activeProjector != nil else {
-            notice = tr("Choose a projector first. Open the Projector tab to find yours, or try the app without one.")
+            projectorPrompts += 1
+            noticeTitle = tr("Choose a Projector First")
+            notice = tr("Nothing was sent. Find your projector here, or try the app without one.")
             return false
         }
         sendingItemID = itemID
@@ -138,6 +145,7 @@ public final class AppModel {
     // MARK: Messages
 
     public func report(_ error: any Error) {
+        noticeTitle = nil
         notice = (error as? SketcherError)?.userMessage ?? UserMessage.text(for: error)
     }
 

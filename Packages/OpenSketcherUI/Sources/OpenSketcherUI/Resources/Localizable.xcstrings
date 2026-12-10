@@ -1035,24 +1035,24 @@
         }
       }
     },
-    "Choose a projector first. Open the Projector tab to find yours, or try the app without one.": {
+    "Choose a Projector First": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Wähle zuerst einen Projektor. Öffne den Tab „Projektor“, um deinen zu finden, oder probiere die App ohne Projektor aus."
+            "value": "Zuerst einen Projektor wählen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Primero elige un proyector. Abre la pestaña Proyector para encontrar el tuyo o prueba la app sin proyector."
+            "value": "Elige primero un proyector"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Choisissez d’abord un projecteur. Ouvrez l’onglet Projecteur pour trouver le vôtre, ou essayez l’app sans projecteur."
+            "value": "Choisissez d’abord un projecteur"
           }
         }
       }
@@ -3759,6 +3759,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Rien à ajouter"
+          }
+        }
+      }
+    },
+    "Nothing was sent. Find your projector here, or try the app without one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es wurde nichts gesendet. Suche hier deinen Projektor oder probiere die App ohne einen aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se ha enviado nada. Busca tu proyector aquí o prueba la app sin uno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien n’a été envoyé. Trouvez votre projecteur ici ou essayez l’app sans projecteur."
           }
         }
       }

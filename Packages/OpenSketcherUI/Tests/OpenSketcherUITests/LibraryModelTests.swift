@@ -127,10 +127,21 @@ import Testing
 
 @MainActor
 @Suite struct AppModelTests {
-    @Test func sendingWithNoProjectorExplainsWhatToDo() async throws {
+    @Test func sendingWithNoProjectorAsksForTheProjectorScreenAndExplains() async throws {
         let app = try makeApp()
+        #expect(app.projectorPrompts == 0)
         let arrived = await app.send(Frame.white)
         #expect(!arrived)
+        #expect(app.projectorPrompts == 1)
+        #expect(app.noticeTitle != nil)
+        #expect(app.notice != nil)
+    }
+
+    @Test func anOrdinaryErrorDoesNotAskForTheProjectorScreen() throws {
+        let app = try makeApp()
+        app.report(CocoaError(.fileReadUnknown))
+        #expect(app.projectorPrompts == 0)
+        #expect(app.noticeTitle == nil)
         #expect(app.notice != nil)
     }
 

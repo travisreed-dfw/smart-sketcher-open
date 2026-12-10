@@ -54,9 +54,15 @@ public struct RootView: View {
             }
         }
         .preferredColorScheme(app.pro.resolvedAppearance.colorScheme)
+        // Sending with no projector chosen: go to the Projector screen, where the
+        // message that follows makes sense.
+        .onChange(of: app.projectorPrompts) {
+            tab = .projector
+            sidebar = .projector
+        }
         .alert(
-            tr("Something Went Wrong"),
-            isPresented: Binding(get: { app.notice != nil }, set: { if !$0 { app.notice = nil } }),
+            app.noticeTitle ?? tr("Something Went Wrong"),
+            isPresented: Binding(get: { app.notice != nil }, set: { if !$0 { app.notice = nil; app.noticeTitle = nil } }),
             presenting: app.notice
         ) { _ in
             Button(tr("OK")) { app.notice = nil }
