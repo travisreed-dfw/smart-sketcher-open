@@ -197,6 +197,8 @@ Data, app version.
 **Step-by-step sequences** — an ordered set of Library items stepped through one at a
 time, like a drawing lesson.
 - Build by picking and reordering items; each step can be any image, text or drawing.
+- Each sequence has a name the person chooses, set in the builder or with Rename in
+  the list of sequences. An empty name is refused.
 - **Build-up helper:** from a drawing, auto-create steps by stroke order (step 1 shows
   the first strokes, each later step adds more), so one drawing becomes a lesson.
 - Player: big Next / Back / Restart controls and a step counter; each step is a normal

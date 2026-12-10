@@ -25,6 +25,11 @@ struct SequenceBuilderView: View {
         return List {
             Section {
                 TextField(tr("Sequence Name"), text: $model.name)
+                    #if os(macOS)
+                    // A plain Mac text field in a list looks like a label; the border
+                    // shows it can be typed in.
+                    .textFieldStyle(.roundedBorder)
+                    #endif
                     .onSubmit { model.commitName() }
                     .accessibilityLabel(tr("Sequence Name"))
             } header: {

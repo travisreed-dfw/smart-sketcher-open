@@ -6,6 +6,8 @@ struct SequenceListView: View {
     let app: AppModel
     @State private var path: StepSequence?
     @State private var pendingDelete: StepSequence?
+    @State private var renaming: StepSequence?
+    @State private var renameText = ""
 
     private var sequences: [StepSequence] {
         _ = app.library.revision
@@ -37,10 +39,13 @@ struct SequenceListView: View {
                         }
                         .swipeActions {
                             Button(tr("Delete"), role: .destructive) { pendingDelete = sequence }
+                            Button(tr("Rename")) { beginRename(sequence) }
                         }
                         .contextMenu {
+                            Button(tr("Rename"), systemImage: "pencil") { beginRename(sequence) }
                             Button(tr("Delete"), systemImage: "trash", role: .destructive) { pendingDelete = sequence }
                         }
+                        .accessibilityAction(named: tr("Rename")) { beginRename(sequence) }
                         .accessibilityAction(named: tr("Delete")) { pendingDelete = sequence }
                     }
                 }
@@ -54,6 +59,14 @@ struct SequenceListView: View {
         }
         .navigationDestination(item: $path) { sequence in
             SequenceBuilderView(app: app, sequence: sequence)
+        }
+        .alert(tr("Rename Sequence"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField(tr("Name"), text: $renameText)
+            Button(tr("Cancel"), role: .cancel) { renaming = nil }
+            Button(tr("Rename")) {
+                if let renaming { app.attempt { try app.library.rename(renaming, to: renameText) } }
+                renaming = nil
+            }
         }
         .confirmationDialog(
             tr("Delete this sequence?"),
@@ -87,6 +100,11 @@ struct SequenceListView: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private func beginRename(_ sequence: StepSequence) {
+        renameText = sequence.name
+        renaming = sequence
     }
 
     private func create() {

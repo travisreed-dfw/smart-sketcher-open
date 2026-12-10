@@ -4709,6 +4709,28 @@
         }
       }
     },
+    "Rename Sequence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sequenz umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar secuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer la séquence"
+          }
+        }
+      }
+    },
     "Rename Tag": {
       "localizations": {
         "de": {
