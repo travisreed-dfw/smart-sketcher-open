@@ -22,6 +22,20 @@ import UniformTypeIdentifiers
         #expect(stored.color(x: 90, y: 50).isClose(to: TestImages.yellow, tolerance: 40))
     }
 
+    @Test func picturesAreReadable() {
+        #expect(ImageImporter.isReadable(TestImages.encoded(picture, as: .png)))
+        #expect(ImageImporter.isReadable(TestImages.encoded(picture, as: .gif)))
+        #expect(ImageImporter.isReadable(Data("<svg xmlns=\"http://www.w3.org/2000/svg\"/>".utf8)))
+    }
+
+    @Test func thingsThatAreNotPicturesAreNotReadable() {
+        #expect(!ImageImporter.isReadable(Data()))
+        #expect(!ImageImporter.isReadable(Data("file:///Users/someone/cactus.gif".utf8)))
+        #expect(!ImageImporter.isReadable(Data("https://example.com/cactus.gif".utf8)))
+        #expect(!ImageImporter.isReadable(Data("%PDF-1.7".utf8)))
+        #expect(!ImageImporter.isReadable(Data("<html><body>cactus</body></html>".utf8)))
+    }
+
     @Test func decodesWebP() throws {
         // ImageIO reads WebP but cannot write it, so this one is a tiny canned file (1 x 1).
         let webp = try #require(Data(base64Encoded: "UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=="))

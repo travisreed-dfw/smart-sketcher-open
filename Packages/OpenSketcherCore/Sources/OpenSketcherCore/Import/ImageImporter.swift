@@ -34,6 +34,23 @@ public enum ImageImporter {
         return SVGDocument.looksLikeSVG(data) ? .svg : .raster
     }
 
+    /// Whether these bytes are a picture the import path can take: an SVG, or a raster
+    /// image ImageIO recognises. A cheap header check; no pixels are decoded. The Share
+    /// extension asks this before depositing, so it never reports success for bytes
+    /// the app will then refuse.
+    public static func isReadable(_ data: Data) -> Bool {
+        guard !data.isEmpty else { return false }
+        switch format(of: data) {
+        case .pdf: return false
+        case .svg: return true
+        case .raster:
+            guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+                  let type = CGImageSourceGetType(source), CGImageSourceGetCount(source) > 0
+            else { return false }
+            return UTType(type as String)?.conforms(to: .pdf) != true
+        }
+    }
+
     /// Validates and normalises raster image data. Throws `ImportError`.
     public static func prepare(_ data: Data) throws -> Prepared {
         guard !data.isEmpty else { throw ImportError.empty }

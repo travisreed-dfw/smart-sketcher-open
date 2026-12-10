@@ -80,6 +80,13 @@ public struct RootView: View {
         // A refund or revocation puts the standard icon back (SPEC §7).
         .onChange(of: app.pro.activeIconName) { _, name in IconApplier.apply(name) }
         #endif
+        #if os(macOS)
+        // A Mac window does not reliably change scene phase when the app comes back
+        // to the front, so pictures shared while it was running are picked up here.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await app.ingestInbox() }
+        }
+        #endif
         .onChange(of: scenePhase) { _, phase in
             Task {
                 switch phase {
