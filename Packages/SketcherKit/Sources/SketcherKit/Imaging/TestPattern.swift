@@ -2,6 +2,11 @@
 /// one question about a real projector:
 ///
 /// - a 1-pixel magenta border: do all 160 columns and 128 rows arrive?
+/// - blue edge steps in the middle of each side, 1, 2, 3 and 4 pixels thick, with a
+///   1-pixel blue line just inside them for comparison: a 1-pixel line at the very
+///   edge is hard to see, so count the steps instead. Four steps, the thinnest as thin
+///   as the comparison line, means nothing is cut off; each missing step is one lost
+///   row or column;
 /// - corner squares (top-left red, top-right green, bottom-left blue, bottom-right
 ///   yellow): orientation, mirroring and colour channel order;
 /// - eight colour bars: colour accuracy;
@@ -10,6 +15,13 @@
 /// - ticks down the left edge every 16 rows: which rows are missing, if any.
 public enum TestPattern {
     public static let cornerSize = 10
+    /// Edge steps: how many, how long each runs along the edge, and how far in the
+    /// comparison line sits.
+    public static let edgeStepCount = 4
+    public static let edgeStepLength = 8
+    public static let edgeReferenceInset = 6
+    public static let edgeColour: (UInt8, UInt8, UInt8) = (0, 0, 255)
+
     public static let barColours: [(UInt8, UInt8, UInt8)] = [
         (255, 255, 255), (255, 255, 0), (0, 255, 255), (0, 255, 0),
         (255, 0, 255), (255, 0, 0), (0, 0, 255), (0, 0, 0),
@@ -81,6 +93,25 @@ public enum TestPattern {
             let length = row % 64 == 0 ? 8 : 4
             fill(x: 12..<(12 + length), y: row..<(row + 1), black)
         }
+
+        // Edge steps and their comparison lines, centred on each side.
+        let run = edgeStepCount * edgeStepLength
+        let startX = (width - run) / 2, startY = (height - run) / 2
+        let inset = edgeReferenceInset
+        for step in 0..<edgeStepCount {
+            let thickness = step + 1
+            let along = step * edgeStepLength
+            let xs = (startX + along)..<(startX + along + edgeStepLength)
+            let ys = (startY + along)..<(startY + along + edgeStepLength)
+            fill(x: xs, y: 0..<thickness, edgeColour) // top
+            fill(x: xs, y: (height - thickness)..<height, edgeColour) // bottom
+            fill(x: 0..<thickness, y: ys, edgeColour) // left
+            fill(x: (width - thickness)..<width, y: ys, edgeColour) // right
+        }
+        fill(x: startX..<(startX + run), y: inset..<(inset + 1), edgeColour)
+        fill(x: startX..<(startX + run), y: (height - 1 - inset)..<(height - inset), edgeColour)
+        fill(x: inset..<(inset + 1), y: startY..<(startY + run), edgeColour)
+        fill(x: (width - 1 - inset)..<(width - inset), y: startY..<(startY + run), edgeColour)
 
         return Frame(rgba: rgba)!
     }
