@@ -12,6 +12,9 @@ struct DrawingCanvasView: View {
     @State private var madeSequence: StepSequence?
     #if canImport(UIKit)
     @State private var canvas = CanvasController()
+    /// Where this screen's bottom edge is in its window, and how tall the window is.
+    @State private var bottomEdge: CGFloat = 0
+    @State private var windowHeight: CGFloat = 0
     #endif
 
     init(app: AppModel, item: Item?) {
@@ -28,14 +31,15 @@ struct DrawingCanvasView: View {
     private var content: some View {
         VStack(spacing: 0) {
             #if canImport(UIKit)
-            // Send sits right under the canvas, not at the bottom of the screen: the
-            // system tool palette rests along the bottom and would cover it (seen on
-            // an iPad mini).
+            // The system tool palette rests along the bottom of the window and would
+            // cover whatever is there (seen on an iPad mini, worst in landscape). So
+            // Send sits right under the canvas, and both stay above the palette.
             drawingArea
                 .padding()
                 .layoutPriority(1)
             sendBar
             Spacer(minLength: 0)
+            Color.clear.frame(height: Self.paletteOverlap(bottomEdge: bottomEdge, windowHeight: windowHeight))
             #else
             drawingArea
                 .padding()
@@ -50,7 +54,10 @@ struct DrawingCanvasView: View {
                     .padding(.bottom, 8)
             }
         }
-        #if !canImport(UIKit)
+        #if canImport(UIKit)
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { bottomEdge = $0 }
+        .background { WindowHeightReader { windowHeight = $0 } }
+        #else
         .safeAreaInset(edge: .bottom, spacing: 0) { sendBar }
         #endif
         .navigationTitle(model.item?.name ?? tr("New Drawing"))
@@ -68,6 +75,17 @@ struct DrawingCanvasView: View {
         }
         .task { await model.load() }
         .onDisappear { Task { _ = await model.save() } }
+    }
+
+    /// Room the tool palette takes at the bottom of the window in its resting place,
+    /// measured on an iPad mini (about 112 points tall, 18 above the edge).
+    static let paletteAllowance: CGFloat = 132
+
+    /// How much of this screen the resting palette would cover. A sheet that ends
+    /// above the palette loses nothing.
+    static func paletteOverlap(bottomEdge: CGFloat, windowHeight: CGFloat) -> CGFloat {
+        guard windowHeight > 0 else { return 0 }
+        return min(paletteAllowance, max(0, bottomEdge - (windowHeight - paletteAllowance)))
     }
 
     private var sendBar: some View {
@@ -167,6 +185,41 @@ struct DrawingCanvasView: View {
 
 #if canImport(UIKit)
 import UIKit
+
+/// Reports the height of the window this view is in.
+private struct WindowHeightReader: UIViewRepresentable {
+    let report: (CGFloat) -> Void
+
+    func makeUIView(context: Context) -> Probe {
+        let view = Probe()
+        view.isUserInteractionEnabled = false
+        view.report = report
+        return view
+    }
+
+    func updateUIView(_ view: Probe, context: Context) { view.report = report }
+
+    final class Probe: UIView {
+        var report: ((CGFloat) -> Void)?
+        private var last: CGFloat = 0
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            tell()
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            tell()
+        }
+
+        private func tell() {
+            guard let height = window?.bounds.height, height != last else { return }
+            last = height
+            DispatchQueue.main.async { [weak self] in self?.report?(height) }
+        }
+    }
+}
 
 /// Lets toolbar buttons reach the PencilKit canvas (Undo, Redo, Clear).
 @MainActor

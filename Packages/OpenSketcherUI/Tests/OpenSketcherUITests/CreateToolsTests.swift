@@ -158,4 +158,16 @@ struct DrawingModelTests {
         #expect(await model.save() == nil)
         #expect(app.library.items().isEmpty)
     }
+
+    @Test func theDrawingScreenStaysAboveTheRestingToolPalette() {
+        let allowance = DrawingCanvasView.paletteAllowance
+        // A full-height screen gives up the whole allowance.
+        #expect(DrawingCanvasView.paletteOverlap(bottomEdge: 744, windowHeight: 744) == allowance)
+        // A sheet that ends well above the palette gives up nothing.
+        #expect(DrawingCanvasView.paletteOverlap(bottomEdge: 500, windowHeight: 1133) == 0)
+        // A sheet that reaches partly into it gives up only the part covered.
+        #expect(DrawingCanvasView.paletteOverlap(bottomEdge: 700, windowHeight: 744) == 700 - (744 - allowance))
+        // Before the window is known, nothing is reserved.
+        #expect(DrawingCanvasView.paletteOverlap(bottomEdge: 700, windowHeight: 0) == 0)
+    }
 }
