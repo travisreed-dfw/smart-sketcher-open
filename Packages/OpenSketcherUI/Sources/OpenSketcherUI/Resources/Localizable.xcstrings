@@ -6667,6 +6667,28 @@
         }
       }
     },
+    "Tip: for a sharper picture, raise the projector about 2 inches (5 cm) above the paper, on a book or a box.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tipp: Für ein schärferes Bild den Projektor etwa 5 cm über das Papier anheben, zum Beispiel auf ein Buch oder eine Schachtel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Consejo: para una imagen más nítida, eleva el proyector unos 5 cm sobre el papel, encima de un libro o una caja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Astuce : pour une image plus nette, surélevez le projecteur d’environ 5 cm au-dessus du papier, sur un livre ou une boîte."
+          }
+        }
+      }
+    },
     "Trace": {
       "localizations": {
         "de": {

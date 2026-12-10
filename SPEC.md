@@ -98,7 +98,8 @@ Organisation is by **tags**, with a view switch:
 
 **Projector** — the one active projector: connection status, scan/connect/disconnect, brightness slider
 (the projector applies a new brightness to the next picture it draws, so the screen says
-to send the picture again), **Send Test Pattern** (colour bars, corner markers and a
+to send the picture again), a tip that raising the projector about 2 inches (5 cm) off
+the paper sharpens the picture, **Send Test Pattern** (colour bars, corner markers and a
 circle, for checking colour, orientation and edges),
 system/LCD version readout (display only — the toy has no firmware-update path),
 "Forget this projector". Empty state explains how to power on the device.

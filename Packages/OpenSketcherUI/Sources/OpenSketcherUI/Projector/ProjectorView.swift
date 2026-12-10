@@ -107,6 +107,9 @@ public struct ProjectorView: View {
                     }
                     .disabled(model.sendProgress != nil)
                 }
+            } footer: {
+                // Found on hardware: the toy's own focus control does little.
+                Text(tr("Tip: for a sharper picture, raise the projector about 2 inches (5 cm) above the paper, on a book or a box.")).footnoteStyle()
             }
 
             if model.showsBrightness, model.isConnected {
