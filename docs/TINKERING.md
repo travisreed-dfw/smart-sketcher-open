@@ -104,6 +104,11 @@ can be told to show them. All of this is [seen], from a Mac, on our one unit:
   gave 9, and 0 gave 66.
 - Replies to these take about half a second, longer than the questions.
 - You do not need to know the card's file format: the projector reads its own card.
+- **With no cartridge in, Get SD Id answers `OK_08_00_00_00_00_00`** instead of
+  `00_41`, so the id belongs to the cartridge. Starting lesson 1 is still answered
+  `OK_02_01_01`, but Next Step stays at step 1: a lesson with one step means there is
+  nothing to show. Whether two different cartridges report different ids is [unknown];
+  we have one.
 - **After the last step, Next Step wraps to step 1.** That is how to count a lesson's
   steps. Counted this way our card has 1,248 steps across its 66 lessons, from 11 to
   30 a lesson. In lesson order: 14 12 12 13 13 11 14 15 15 15 15 15 16 16 16 16 18 17
