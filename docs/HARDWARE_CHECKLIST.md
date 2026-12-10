@@ -21,10 +21,15 @@ everything else on this page is still to do, including any run on iPhone or iPad
 - Clear to white takes about 10 seconds; clear to black about 14 seconds.
 - Brightness has a strong effect, but only on the next picture drawn: the picture
   already showing keeps its old brightness until it is sent again.
-- The System Version readout showed `UserInterrupted_BR_99`, which does not look like
-  a version. The reply formats for the version and brightness queries are not
-  documented in any write-up; the session now logs the projector's raw replies so the
-  real formats can be read (open question in docs/PROTOCOL.md §5).
+- The System Version readout showed `UserInterrupted_BR_99`. That was the projector's
+  unasked status line, not a version; the real reply is `OK_09_07_79_02_00_00`
+  (docs/PROTOCOL.md §5). Fixed the same evening.
+- Test pattern, from a photo of the projection: the F reads correctly (no flip or
+  mirroring); the red, green and blue corner squares are in the right corners; the
+  eight colour bars are in order and the right colours; the row ticks are visible.
+  Black parts of the pattern (the border and the bottom-right corner square) cannot
+  be seen, because black is simply no light, so the pattern cannot yet show whether
+  the outermost row and column arrive.
 
 ---
 

@@ -148,7 +148,7 @@ import Testing
         let (on, real, _, _) = makeModel(flags: makeFlags([.brightnessControl: true]), memory: memory)
         await on.connect()
         #expect(on.showsBrightness)
-        #expect(on.systemVersion == "V1.0")
+        #expect(on.systemVersion == "7.79.2")
         await on.setBrightness(80)
         #expect(await real.projector.brightness == 80)
         #expect(on.brightness == 80)

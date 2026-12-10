@@ -135,9 +135,17 @@ docs/HARDWARE_CHECKLIST.md) bore that out for image transfer from macOS.
 
 - The brightness value range (the one parameter still genuinely unknown). Seen on
   hardware: a new brightness applies to the next picture drawn, not the one showing.
-- The reply formats for Get System Version, Get LCD Version and Get Brightness. No
-  write-up gives them, and the first hardware session showed text
-  (`UserInterrupted_BR_99`) the app took for a version.
+- The reply formats for Get LCD Version and Get Brightness. No write-up gives them.
+
+Seen on hardware, 9 December 2026 **[verified, one projector]**:
+
+- On connecting, the projector sends a status line unasked:
+  `UserInterrupted_BR_99OK_SD_1_00_41`. `BR_99` is presumably the brightness, which
+  would put the top of the range at 99 or 100; `OK_SD_…` presumably the SD card. The
+  app must not read this as the answer to anything.
+- Get System Version (0x09) answers `OK_09_07_79_02_00_00`: the command id, then the
+  version's fields. The app shows this as "7.79.2" (trailing zeros dropped; how the
+  maker writes the version is not known).
 - Whether the device reports failure in any way, or only by silence.
 - What happens if a transfer is abandoned midway (does it need a reset command, or a
   power cycle?).

@@ -154,13 +154,28 @@ public actor SketcherSession {
         }, timeout: timing.replyTimeout)
     }
 
-    /// The text reply to a version query (the device first acknowledges, then answers).
-    public func queryText(_ command: Command, timing: TransferTiming = .normal) async throws -> String {
+    /// A version, read from the acknowledgement of a version query. A real projector
+    /// answers `OK_09_07_79_02_00_00`: the command id, then the version's fields. Only
+    /// that acknowledgement counts; other text the projector sends on its own (its
+    /// status line on connecting, say) is not a version. Throws `.timedOut` when the
+    /// projector acknowledges without any fields, or not at all.
+    public func queryVersion(_ command: Command, timing: TransferTiming = .normal) async throws -> String {
+        let id = Int(command.id)
         let reply = try await sendCommand(command, awaiting: { reply in
-            if case .text = reply { true } else { false }
+            if case let .ok(command, _) = reply { command == id } else { false }
         }, timeout: timing.replyTimeout)
-        guard case let .text(text) = reply else { throw SketcherError.timedOut }
-        return text
+        guard case let .ok(_, fields) = reply, let version = Self.versionText(fields) else {
+            throw SketcherError.timedOut
+        }
+        return version
+    }
+
+    /// `[7, 79, 2, 0, 0]` reads as "7.79.2": the fields joined with dots, without the
+    /// zeros that pad the end. Nil when there is nothing to show.
+    static func versionText(_ fields: [Int]) -> String? {
+        var fields = fields[...]
+        while fields.count > 1, fields.last == 0 { fields = fields.dropLast() }
+        return fields.isEmpty ? nil : fields.map(String.init).joined(separator: ".")
     }
 
     private func sendCommand(_ command: Command) async throws {

@@ -20,8 +20,13 @@ public actor VirtualProjector: SketcherTransport {
         public var sendsAcknowledgements = true
         /// Deliver row acknowledgements two at a time (`OKOK`), as real devices sometimes do.
         public var coalescesAcknowledgements = false
-        public var systemVersion = "V1.0"
-        public var lcdVersion = "LCD1"
+        /// Version fields, answered the way a real projector was seen to answer
+        /// (`OK_09_07_79_02_00_00`).
+        public var systemVersion = [7, 79, 2, 0, 0]
+        public var lcdVersion = [1, 0]
+        /// Status text sent unasked, as a real projector does on connecting
+        /// (seen: `UserInterrupted_BR_99OK_SD_1_00_41`). Sent before the first answer.
+        public var greeting: String?
         public init() {}
     }
 
@@ -109,6 +114,10 @@ public actor VirtualProjector: SketcherTransport {
     private func receiveCommand(_ bytes: [UInt8]) {
         guard bytes.count == SketcherProtocol.commandLength else { return }
         let id = UInt16(bytes[0]) | (UInt16(bytes[1]) << 8)
+        if let greeting = behaviour.greeting {
+            behaviour.greeting = nil
+            acknowledge(greeting)
+        }
         switch id {
         case Command.sendImage.id:
             incoming = []
@@ -120,11 +129,9 @@ public actor VirtualProjector: SketcherTransport {
         case Command.getBrightness.id:
             acknowledge("OK_\(id)_\(brightness)")
         case Command.getSystemVersion.id:
-            acknowledge("OK_\(id)")
-            acknowledge(behaviour.systemVersion)
+            acknowledge(Self.versionReply(id, behaviour.systemVersion))
         case Command.getLCDVersion.id:
-            acknowledge("OK_\(id)")
-            acknowledge(behaviour.lcdVersion)
+            acknowledge(Self.versionReply(id, behaviour.lcdVersion))
         default:
             break // unknown commands are ignored
         }
@@ -184,6 +191,10 @@ public actor VirtualProjector: SketcherTransport {
             pendingRowAck = false
             acknowledge("OK")
         }
+    }
+
+    private static func versionReply(_ id: UInt16, _ fields: [Int]) -> String {
+        ([Int(id)] + fields).reduce("OK") { $0 + String(format: "_%02d", $1) }
     }
 
     private func acknowledge(_ text: String) {

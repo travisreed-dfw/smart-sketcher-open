@@ -136,7 +136,23 @@ import Testing
         #expect(await projector.brightness == 77)
         #expect(try await session.query(.getBrightness, timing: .immediate)
             == .ok(command: 16, parameters: [77]))
-        #expect(try await session.queryText(.getSystemVersion, timing: .immediate) == "V1.0")
+        #expect(try await session.queryVersion(.getSystemVersion, timing: .immediate) == "7.79.2")
+        #expect(try await session.queryVersion(.getLCDVersion, timing: .immediate) == "1")
+    }
+
+    @Test func theProjectorsStatusLineIsNotMistakenForAVersion() async throws {
+        // Seen on hardware: the status line arrives around the first question.
+        var behaviour = VirtualProjector.Behaviour()
+        behaviour.greeting = "UserInterrupted_BR_99OK_SD_1_00_41"
+        let (session, _) = try await connected(behaviour)
+        #expect(try await session.queryVersion(.getSystemVersion, timing: .immediate) == "7.79.2")
+    }
+
+    @Test func versionFieldsAreJoinedWithoutTheirPadding() {
+        #expect(SketcherSession.versionText([7, 79, 2, 0, 0]) == "7.79.2")
+        #expect(SketcherSession.versionText([1, 0, 3]) == "1.0.3")
+        #expect(SketcherSession.versionText([0, 0]) == "0")
+        #expect(SketcherSession.versionText([]) == nil)
     }
 
     @Test func aQueryWithNoAnswerTimesOut() async throws {

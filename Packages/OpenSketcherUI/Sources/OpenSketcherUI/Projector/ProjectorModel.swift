@@ -273,8 +273,8 @@ public final class ProjectorModel {
     private func refreshDeviceInfo() async {
         guard let session else { return }
         let timing = currentTiming
-        systemVersion = try? await session.queryText(.getSystemVersion, timing: timing)
-        lcdVersion = try? await session.queryText(.getLCDVersion, timing: timing)
+        systemVersion = try? await session.queryVersion(.getSystemVersion, timing: timing)
+        lcdVersion = try? await session.queryVersion(.getLCDVersion, timing: timing)
         if showsBrightness, case let .ok(_, parameters)? = try? await session.query(.getBrightness, timing: timing),
            let value = parameters.first, let level = UInt16(exactly: value) {
             brightness = level
