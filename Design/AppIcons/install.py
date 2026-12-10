@@ -58,15 +58,19 @@ def install_icon_set(name: str) -> None:
     if name == DEFAULT:
         # macOS shape: an 824 px rounded square centred on a transparent 1024 canvas.
         master = folder / "mac-master.png"
-        magick(str(PNG / f"{name}.png"), "-resize", "824x824",
-               "(", "+clone", "-alpha", "extract", "-fill", "black", "-colorize", "100",
-               "-fill", "white", "-draw", "roundrectangle 0,0 823,823 185,185", ")",
-               "-alpha", "off", "-compose", "CopyOpacity", "-composite",
-               "-background", "none", "-gravity", "center", "-extent", "1024x1024", str(master))
+        mask = folder / "mac-mask.png"
+        magick("-size", "824x824", "xc:black", "-fill", "white",
+               "-draw", "roundrectangle 0,0 823,823 185,185", str(mask))
+        # PNG32 keeps colour and transparency whatever ImageMagick infers. Compositing
+        # goes back to Over after the mask, or -extent would blank the colour.
+        magick(str(PNG / f"{name}.png"), "-resize", "824x824", str(mask), "-alpha", "off",
+               "-compose", "CopyOpacity", "-composite", "-compose", "Over",
+               "-background", "none", "-gravity", "center", "-extent", "1024x1024", f"PNG32:{master}")
+        mask.unlink()
         for size in MAC_SIZES:
             for scale in (1, 2):
                 filename = f"mac-{size}@{scale}x.png"
-                magick(str(master), "-resize", f"{size * scale}x{size * scale}", str(folder / filename))
+                magick(str(master), "-resize", f"{size * scale}x{size * scale}", f"PNG32:{folder / filename}")
                 images.append({"filename": filename, "idiom": "mac", "scale": f"{scale}x",
                                "size": f"{size}x{size}"})
         master.unlink()
