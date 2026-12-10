@@ -271,8 +271,8 @@ times). A second cartridge has not been tried.
   cartridge id. Removing a folder deletes its photos; the cartridge is not changed.
 - **Camera** is asked for only when the user first chooses to take a cover photo.
   Without a camera (Mac, Simulator): choose a picture file instead.
-- **Never sends 0x15.** Feature flag: `cartridges`, off in Release until it has been
-  used on hardware from the app.
+- **Never sends 0x15.** Feature flag: `cartridges`, on in every build since it was
+  used on hardware from the app (10 December 2026).
 
 ### 3.6 Accessibility
 
@@ -863,7 +863,7 @@ remote kill switch**; that is a direct consequence of the privacy promise. Flags
 | `testPattern` | Send Test Pattern button on the Projector screen | |
 | `autoReconnect` | Reconnect on foreground | |
 | `ackDrivenTransfer` | Faster ack-paced sends | later; default off |
-| `cartridges` | Cartridges tab: remote control for the toy's lessons (§3.7) | off in Release until used on hardware |
+| `cartridges` | Cartridges tab: remote control for the toy's lessons (§3.7) | on, Release included, since it was used on hardware |
 
 Core sending (connect, encode, send) is deliberately not flagged: it is the app.
 Transfer speed (Normal / Careful) is a user setting, not a flag.

@@ -74,8 +74,6 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
             false // later optimisation, needs hardware data
         case .brightnessControl:
             configuration != .release // until the range is known from M0
-        case .cartridges:
-            configuration != .release // until it has been used on hardware from the app
         default:
             true
         }

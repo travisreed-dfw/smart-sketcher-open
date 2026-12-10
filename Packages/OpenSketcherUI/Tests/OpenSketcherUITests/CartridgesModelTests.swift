@@ -145,9 +145,9 @@ import Testing
         #expect(try !makeApp([.cartridges: false]).offersCartridges)
     }
 
-    @Test func itIsOffInReleaseUntilProvenOnHardware() {
+    @Test func itIsOnInEveryBuildNowThatItHasBeenUsedOnHardware() {
         #expect(FeatureFlag.cartridges.defaultValue(in: .debug))
         #expect(FeatureFlag.cartridges.defaultValue(in: .testFlight))
-        #expect(!FeatureFlag.cartridges.defaultValue(in: .release))
+        #expect(FeatureFlag.cartridges.defaultValue(in: .release))
     }
 }
