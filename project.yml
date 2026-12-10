@@ -85,7 +85,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
-        PRODUCT_NAME: OpenSketcher
+        # The app file is "Open Sketcher.app": the Mac's Dock and Finder show the
+        # file's name, not CFBundleDisplayName. The Swift module keeps its plain name.
+        PRODUCT_NAME: Open Sketcher
+        PRODUCT_MODULE_NAME: OpenSketcher
         INFOPLIST_FILE: App/Info.plist
         # One hand-written Info.plist; the preprocessor keeps iOS-only keys
         # (camera string, launch screen, orientations) out of the Mac build.
