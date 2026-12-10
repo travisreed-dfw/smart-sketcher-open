@@ -19,8 +19,10 @@ everything else on this page is still to do, including any run on iPhone or iPad
 - A full picture takes about 10 to 12 seconds, drawn top to bottom, starting about
   1 second after Send.
 - Clear to white takes about 10 seconds; clear to black about 14 seconds.
-- Brightness has a strong effect, but only on the next picture drawn: the picture
-  already showing keeps its old brightness until it is sent again.
+- The projector's brightness slider has a strong effect and changes the picture
+  already showing almost at once; nothing needs sending again. (An earlier note here
+  said the opposite. That was a misreading: the remark about sending again was about
+  the brightness adjustment in the image editor, which changes the picture itself.)
 - The System Version readout showed `UserInterrupted_BR_99`. That was the projector's
   unasked status line, not a version; the real reply is `OK_09_07_79_02_00_00`
   (docs/PROTOCOL.md §5). Fixed the same evening.

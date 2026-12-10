@@ -121,8 +121,6 @@ public struct ProjectorView: View {
                     }
                 } header: {
                     Text(tr("Brightness"))
-                } footer: {
-                    Text(tr("The picture already on the projector keeps its old brightness. Send it again to see the change.")).footnoteStyle()
                 }
             }
 

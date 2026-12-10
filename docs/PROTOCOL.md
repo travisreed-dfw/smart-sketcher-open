@@ -134,7 +134,7 @@ docs/HARDWARE_CHECKLIST.md) bore that out for image transfer from macOS.
 ## 5. Open questions [unknown]
 
 - The brightness value range (the one parameter still genuinely unknown). Seen on
-  hardware: a new brightness applies to the next picture drawn, not the one showing.
+  hardware: a new brightness changes the picture already showing, almost at once.
 
 Seen on hardware, 9 December 2026 **[verified, one projector]**:
 

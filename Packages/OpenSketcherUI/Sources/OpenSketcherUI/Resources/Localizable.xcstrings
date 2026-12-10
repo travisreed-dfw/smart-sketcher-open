@@ -6315,28 +6315,6 @@
         }
       }
     },
-    "The picture already on the projector keeps its old brightness. Send it again to see the change.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Das Bild, das der Projektor gerade zeigt, behält seine alte Helligkeit. Sende es erneut, um die Änderung zu sehen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "La imagen que ya está en el proyector conserva su brillo anterior. Envíala de nuevo para ver el cambio."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "L’image déjà affichée par le projecteur garde son ancienne luminosité. Envoyez-la de nouveau pour voir le changement."
-          }
-        }
-      }
-    },
     "The pictures in it stay in your Library.": {
       "localizations": {
         "de": {
