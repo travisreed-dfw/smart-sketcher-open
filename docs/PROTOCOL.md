@@ -1,9 +1,11 @@
 # smART Sketcher 2.0 Bluetooth protocol
 
 This is the device protocol as Open Sketcher understands it, written up from
-[SPEC.md §4](../SPEC.md). **None of it has been confirmed on hardware by this project
-yet.** The first hardware session is described in
-[HARDWARE_CHECKLIST.md](HARDWARE_CHECKLIST.md).
+[SPEC.md §4](../SPEC.md). It was written before this project had a projector; the
+first hardware sessions (9 December 2026) confirmed image transfer, brightness and the
+version queries, and are described in [HARDWARE_CHECKLIST.md](HARDWARE_CHECKLIST.md).
+The labels below still describe what the reference code says. For a shorter guide that
+marks what has been seen on hardware, read [TINKERING.md](TINKERING.md).
 
 Each statement carries one of three labels:
 

@@ -9,16 +9,20 @@ independent project and is not affiliated with or endorsed by them.
 
 ## Status
 
-**Pre-release. First tested on a real projector on 9 December 2026, from a Mac.**
+**Pre-release. First tested on a real projector on 9 December 2026, from a Mac and an iPad mini.**
 
 The app is under construction and nothing has been released. The protocol code follows
 several independent write-ups of the device (see [docs/PROTOCOL.md](docs/PROTOCOL.md)).
 In the first hardware session the Mac app found the projector, connected, and sent
-pictures that arrived the right way up and in the right colours. iPhone and iPad have
-not been tried on hardware yet, and the full checklist in
+pictures that arrived the right way up and in the right colours; an iPad mini did the
+same later that evening. iPhone has not been tried on hardware yet, and the full
+checklist in
 [docs/HARDWARE_CHECKLIST.md](docs/HARDWARE_CHECKLIST.md) has not been worked through.
 [SPEC.md](SPEC.md) is the source of truth for what the app is meant to do; the list
 below describes the plan, not a finished product.
+
+Want to talk to the projector from your own code? [docs/TINKERING.md](docs/TINKERING.md)
+is a short guide to the commands, the replies and the lessons learned.
 
 ## Planned features
 

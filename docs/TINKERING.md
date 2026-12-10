@@ -1,0 +1,238 @@
+# Tinkering with the smART Sketcher 2.0
+
+A field guide for anyone who wants to talk to this projector from their own code: what
+it is, every command we know of, how to put a picture on it, and what we learned the
+hard way. It is distilled from building Open Sketcher and from the first sessions with
+a real projector.
+
+It is short on purpose. The longer reasoning, and the comparison of the earlier
+projects' code, is in [PROTOCOL.md](PROTOCOL.md).
+
+## How far to trust this page
+
+Each fact is marked with where it comes from:
+
+- **[seen]** — we saw it ourselves, on one projector (system version 7.79.2, display
+  version 0.5), from a Mac and an iPad mini, on 9 December 2026. One unit is not many.
+- **[others]** — read in the earlier projects' code or notes (credited at the end);
+  we have not tried it.
+- **[unknown]** — nobody we know of has an answer.
+
+## The device in one paragraph
+
+A toy projector with a small LCD, 160 pixels wide and 128 tall, that shines a picture
+down onto paper for tracing. It speaks Bluetooth Low Energy. It has no pairing and no
+password: anything in range can connect and send it a picture. It also has its own
+buttons and an SD card of built-in drawings, neither of which you need.
+
+## Connecting
+
+| What | Value | |
+|---|---|---|
+| Advertised name | `smART_sketcher2.0` | [seen] |
+| Service | `0000FFE0-0000-1000-8000-00805F9B34FB` | [others] |
+| Characteristic | `0000FFE3-0000-1000-8000-00805F9B34FB` | [seen] working |
+| Pairing / bonding | none | [seen] |
+
+- **One characteristic does everything.** You write commands and picture data to
+  `FFE3`, and you subscribe to notifications on the same characteristic for replies.
+- **Scan without a service filter** and match on the name. Other sources spell the
+  name with different capitals, so compare case-insensitively ("smart" and "sketch").
+- **One connection at a time.** [seen] We always disconnected one device before
+  connecting another. Whether the toy still advertises while connected is [unknown];
+  if you cannot find it, check that no other app is holding it.
+- **Characteristic discovery.** One earlier Swift port reported that the firmware may
+  not answer a generic "list all characteristics" request, and asks for `FFE3` by
+  UUID first. Open Sketcher does the same, with the generic request as a fallback,
+  and it works. Which of the two requests succeeded was not recorded, so whether the
+  precaution is needed is [unknown].
+- **Write type.** Write without response, if the characteristic offers it.
+- **Range** is good: it worked from across a room. [seen]
+
+## Commands
+
+Every command is exactly **8 bytes**: a 2-byte command number (low byte first), then
+six parameter bytes. Unused bytes are zero.
+
+| No. | Command | Bytes to write | |
+|---|---|---|---|
+| `0x01` | Send Image | `01 00 00 00 50 00 01 00`, then the picture | [seen] |
+| `0x09` | Get System Version | `09 00 00 00 00 00 00 00` | [seen] |
+| `0x0F` | Set Brightness | `0F 00 00 00 00 00 LL HH` (value, low byte first) | [seen] |
+| `0x10` | Get Brightness | `10 00 00 00 00 00 00 00` | [seen] |
+| `0x20` | Get Display (LCD) Version | `20 00 00 00 00 00 00 00` | [seen] |
+| `0x17` | Send Partial Image (x, y, width, height) | parameters not worked out by us | [others] |
+| `0x02`, `0x05`–`0x07`, `0x0A`–`0x0C` | Built-in exercises, step navigation, animation speed | — | [others] |
+| `0x08` | SD card id | — | [others] |
+| `0x15` | **Reset SD card. Do not send.** | — | [others] |
+
+In Send Image, `0x50` is 80, the packet size the maker's own app is reported to use,
+and the `0x01` in the seventh byte is a mode. One earlier script uses mode `0x02` with
+120 rows and has trouble finishing; mode `0x01` with 128 rows works. [seen]
+
+**About `0x15`:** it is described as wiping or resetting the SD card that holds the
+toy's built-in drawings. Nobody has documented a way to put them back. Open Sketcher's
+code cannot even construct that command.
+
+## What the projector says back
+
+Replies are plain text (ASCII) notifications. All of these are [seen]:
+
+| You do | It says | Meaning |
+|---|---|---|
+| Connect (nothing asked) | `UserInterrupted_BR_99OK_SD_1_00_41` | A status line. `BR_99` matches the brightness; `SD_…` is presumably the card. |
+| Get System Version | `OK_09_07_79_02_00_00` | Command 9, then the version fields: 7.79.2 |
+| Get Display Version | `OK_32_00_05_00_00_00` | Command 32 (`0x20`), then 0.5 |
+| Get Brightness | `OK_16_99_00_00_00_00` | Command 16 (`0x10`), then the value: 99 |
+| Send picture data | `OK` after each row, `Done` at the end | |
+| Press a button on the toy | `UserInterrupted_00_nn` | `nn` seen: 01, 02, 08, 10, 20. Also `UserInterrupted_AN_01`. |
+| Nothing, after a button press | `UserInterrupted` | Repeats about every six seconds for a while |
+
+Things to know when reading replies:
+
+- **The number after `OK_` is the command number in decimal,** not hex. `0x20` comes
+  back as `32`.
+- **Replies run together.** The status line above is two messages in one
+  notification, and row acknowledgements can arrive as `OKOK`. Split on the words,
+  not on notification boundaries.
+- **Match the reply to your question.** The status line arrives around the time of
+  your first question. Our first version took "the next text that arrives" as the
+  system version and proudly displayed `UserInterrupted_BR_99`. Wait for the `OK_nn`
+  whose number matches the command you sent.
+- **Which button sends which code** has not been mapped. [unknown] It could let the
+  toy's own buttons drive your program (next step, previous step).
+- All three questions were answered within about a quarter of a second of connecting.
+
+## Putting a picture on it
+
+1. Write the Send Image command: `01 00 00 00 50 00 01 00`.
+2. Wait about 50 ms.
+3. Write the picture: 128 rows, top row first, each row 160 pixels left to right,
+   each pixel 2 bytes. That is 320 bytes a row and 40,960 bytes in all.
+4. Pause about 50 ms after each row.
+5. The projector answers `OK` per row and `Done` when it has the whole picture.
+
+**Pixel format** is RGB565, high byte first. From 8-bit red, green and blue:
+
+```
+byte0 = (r & 0xF8) | (g >> 5)
+byte1 = ((g & 0x1C) << 3) | (b >> 3)
+```
+
+The second line uses **blue**. One of the earlier scripts uses green there by mistake,
+which gives wrong colours; do not copy that line.
+
+**Packet size.** Do not hand a 320-byte row to your Bluetooth library and hope. Some
+libraries split a long write for you; Apple's CoreBluetooth does not, and the data is
+lost. Cut each row into packets of at most 80 bytes, or fewer if your link's maximum
+write length is smaller (20 on the smallest links). The projector treats what arrives
+as one stream of bytes, so where you cut does not matter. [seen] with rows cut into
+packets; the write length our devices negotiated was not recorded.
+
+**Pacing.** We pause a fixed time between rows and do not wait for each `OK`. The
+earlier projects found the acknowledgements unreliable; on our projector they did
+arrive. Driving the transfer from the acknowledgements might be faster. [unknown]
+
+### What it looks like in practice [seen]
+
+- The picture appears **top to bottom as it arrives**, starting about 1 second after
+  you send, and takes **10 to 12 seconds** in all. That is slower than the 50 ms
+  pauses alone would give (about 6.5 seconds), so the link or the toy is the limit.
+- Sending a plain white picture took about 10 seconds; plain black about 14.
+- Orientation is right for the person sitting at the toy: row 0 is the top, column 0
+  the left, nothing mirrored.
+- Colours are right: red, green and blue are not swapped, and the usual eight
+  colour bars come out as expected.
+- Pixels are close to square: a circle looks round.
+
+## Brightness
+
+- Set Brightness takes effect **almost at once, on the picture already showing.** You
+  do not need to send the picture again. [seen]
+- Our projector reported 99, and the status line said `BR_99`, so the top of the
+  range is probably 99 or 100. The bottom of the useful range is [unknown].
+
+## Lessons learned
+
+**Black is not a colour here.** A projector makes black by sending no light, so black
+lines on the picture are simply paper. For tracing this is what you want: dark lines on
+a white picture show up as shadow lines on a lit page. But a black border or marker
+in a test image cannot be seen at all. Use a colour.
+
+**The picture is soft, and the lens focus does not fix it.** It is a cheap toy.
+Raising the whole projector about 2 inches (5 cm) off the paper, on a book or a box,
+made the picture much sharper. The toy's own focus control did not help.
+
+**Thin lines at the very edge are unreliable.** A 1-pixel line along the edge of the
+picture was hard or impossible to see, and looks like colour fringing where it shows.
+From a photo of a test picture with steps of 1 to 4 pixels at each edge, the left
+edge appears to lose its first column; the top does not; the right and bottom could
+not be judged. Treat the outer pixel or two as untrustworthy and keep anything that
+matters away from the edge.
+
+**Design for 160 × 128.** That is very few pixels. Bold shapes and thick lines survive;
+fine detail and small text do not. Photos need turning into line art to be traceable.
+
+**A test picture saves an evening.** Ours has: a letter F (catches any flip or
+rotation at a glance), a different colour in each corner (orientation and colour
+order), eight colour bars, a circle (are pixels square?), tick marks every 16 rows,
+and stepped blocks at each edge (is anything cut off?). The code is in
+`Packages/SketcherKit/Sources/SketcherKit/Imaging/TestPattern.swift`.
+
+**Log every byte the projector sends you.** Everything in the reply table above was
+found by writing each notification to a log and reading it afterwards, not by
+guessing. The button messages were a surprise.
+
+**Build a pretend projector first.** Open Sketcher has a software stand-in that
+accepts the same commands and shows the picture row by row. It let nearly everything
+be built and tested before the real toy was switched on, and the first real session
+then mostly confirmed things. It also means the app can be tried by someone who does
+not own the toy.
+
+**On Apple devices** you never see the projector's Bluetooth address. Remember the
+identifier the system gives you for it and ask for that again later. The iOS
+Simulator has no Bluetooth, so real testing needs a real device or a Mac.
+
+**Free the toy when you are done.** Since it takes one connection at a time,
+disconnect when your program goes idle, or the next person cannot use it.
+
+## Still unknown
+
+Good places to start if you want to find something new:
+
+- Which toy button sends which `UserInterrupted` code.
+- Partial-image updates (`0x17`): the exact parameters, and how much faster they are.
+  This would make step-by-step drawings far quicker than a full picture each time.
+- Whether a transfer driven by the `OK` acknowledgements beats fixed pauses.
+- What happens to a transfer abandoned halfway: does the next one just work?
+- Whether the picture stays up after you disconnect.
+- The lowest useful brightness value.
+- The built-in exercises and the SD card's contents and format.
+- Whether the projector ever reports an error, or only goes quiet.
+- Whether other units, or other firmware versions, behave the same.
+
+If you find an answer, an issue or pull request on this repository is welcome.
+
+## Be a good neighbour
+
+The lack of pairing is a known weakness of this toy (CVE-2026-0842): anyone in range
+can put a picture on it. That is also the only reason third-party software can work
+with it at all, and the toy cannot be updated to change it. So: connect only to a
+projector that is yours or that you have been asked to use, never send `0x15`, and
+remember it is a children's toy when choosing what to project.
+
+## Credit
+
+This builds on other people's work. No code from these projects is in Open Sketcher,
+but their notes are why any of this was possible:
+
+- [megakode/smart-sketcher-tools](https://github.com/megakode/smart-sketcher-tools) —
+  the original protocol notes and a Python tool.
+- [AndyLV/iOSApp](https://github.com/AndyLV/iOSApp) — a Swift port.
+- [CodekExplor/-Web-smART-Sketcher-2.0-](https://github.com/CodekExplor/-Web-smART-Sketcher-2.0-)
+  — a Web Bluetooth port.
+- [davidrxchester/smart-sketcher-upload](https://github.com/davidrxchester/smart-sketcher-upload)
+  — the CVE write-up and an upload script.
+
+Open Sketcher is an independent project, not affiliated with or endorsed by the maker
+of the smART Sketcher.
