@@ -55,8 +55,10 @@ struct DrawingCanvasView: View {
             }
         }
         #if canImport(UIKit)
-        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { bottomEdge = $0 }
-        .background { WindowHeightReader { windowHeight = $0 } }
+        // Measured in the window's own coordinates. SwiftUI's "global" space is not
+        // enough: inside a sheet it is the sheet, so a new drawing (shown in a sheet)
+        // thought it was nowhere near the bottom of the window (found on hardware).
+        .background { WindowPlacementReader { bottomEdge = $0; windowHeight = $1 } }
         #else
         .safeAreaInset(edge: .bottom, spacing: 0) { sendBar }
         #endif
@@ -186,9 +188,10 @@ struct DrawingCanvasView: View {
 #if canImport(UIKit)
 import UIKit
 
-/// Reports the height of the window this view is in.
-private struct WindowHeightReader: UIViewRepresentable {
-    let report: (CGFloat) -> Void
+/// Reports where this view's bottom edge sits in its window, and the window's height.
+private struct WindowPlacementReader: UIViewRepresentable {
+    /// The view's bottom edge in the window, and the window's height.
+    let report: (CGFloat, CGFloat) -> Void
 
     func makeUIView(context: Context) -> Probe {
         let view = Probe()
@@ -197,11 +200,14 @@ private struct WindowHeightReader: UIViewRepresentable {
         return view
     }
 
-    func updateUIView(_ view: Probe, context: Context) { view.report = report }
+    func updateUIView(_ view: Probe, context: Context) {
+        view.report = report
+        view.tell()
+    }
 
     final class Probe: UIView {
-        var report: ((CGFloat) -> Void)?
-        private var last: CGFloat = 0
+        var report: ((CGFloat, CGFloat) -> Void)?
+        private var last = CGSize.zero
 
         override func layoutSubviews() {
             super.layoutSubviews()
@@ -211,12 +217,18 @@ private struct WindowHeightReader: UIViewRepresentable {
         override func didMoveToWindow() {
             super.didMoveToWindow()
             tell()
+            // A sheet is still settling into place when this view joins the window.
+            for delay in [0.3, 0.8] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.tell() }
+            }
         }
 
-        private func tell() {
-            guard let height = window?.bounds.height, height != last else { return }
-            last = height
-            DispatchQueue.main.async { [weak self] in self?.report?(height) }
+        func tell() {
+            guard let window else { return }
+            let now = CGSize(width: convert(bounds, to: window).maxY, height: window.bounds.height)
+            guard now != last else { return }
+            last = now
+            DispatchQueue.main.async { [weak self] in self?.report?(now.width, now.height) }
         }
     }
 }
