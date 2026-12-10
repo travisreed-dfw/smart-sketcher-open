@@ -18,10 +18,10 @@ struct WelcomeView: View {
                     .accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: 20) {
                     point("photo.badge.plus", tr("Bring in a picture, type some words or make a drawing."))
-                    point("paperplane", tr("Send it to your smART Sketcher 2.0 projector to trace."))
+                    point("paperplane", tr("Send it to your projector to trace."))
                     point("lock", tr("Everything stays on this device. No account, no tracking."))
                 }
-                Text(tr("Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher."))
+                Text(tr("Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher 2.0."))
                     .font(.footnote)
                     .foregroundStyle(Palette.secondaryText)
                     .multilineTextAlignment(.center)

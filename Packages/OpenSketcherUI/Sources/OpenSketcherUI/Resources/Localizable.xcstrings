@@ -3983,24 +3983,24 @@
         }
       }
     },
-    "Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher.": {
+    "Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher 2.0.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher ist ein unabhängiges Projekt. Es steht in keiner Verbindung zum Hersteller des smART Sketcher und wird von ihm nicht unterstützt."
+            "value": "Open Sketcher ist ein unabhängiges Projekt. Es steht in keiner Verbindung zum Hersteller des smART Sketcher 2.0 und wird von ihm nicht unterstützt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher es un proyecto independiente. No está afiliado al fabricante del smART Sketcher ni cuenta con su respaldo."
+            "value": "Open Sketcher es un proyecto independiente. No está afiliado al fabricante del smART Sketcher 2.0 ni cuenta con su respaldo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Open Sketcher est un projet indépendant. Il n’est ni affilié au fabricant du smART Sketcher ni approuvé par celui-ci."
+            "value": "Open Sketcher est un projet indépendant. Il n’est ni affilié au fabricant du smART Sketcher 2.0 ni approuvé par celui-ci."
           }
         }
       }
@@ -5193,24 +5193,24 @@
         }
       }
     },
-    "Send it to your smART Sketcher 2.0 projector to trace.": {
+    "Send it to your projector to trace.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sende es zum Nachzeichnen an deinen smART Sketcher 2.0 Projektor."
+            "value": "Sende es zum Nachzeichnen an deinen Projektor."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Envíalo a tu proyector smART Sketcher 2.0 para calcarlo."
+            "value": "Envíalo a tu proyector para calcarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Envoyez-le à votre projecteur smART Sketcher 2.0 pour le décalquer."
+            "value": "Envoyez-le à votre projecteur pour le décalquer."
           }
         }
       }
