@@ -31,8 +31,10 @@ Legend used below: **[verified]** = read directly from the reference code,
 - Android, Windows, web.
 - An in-app web browser. Clipart browsing is handed off to the system browser (§6);
   the app itself never embeds or manages third-party web content.
-- Playing the vendor's SD-card drawing lessons (commands exist, content format is
-  undocumented — see §4.5). The app has its own step-by-step sequences instead (§3.5).
+- Reading, copying or bundling the drawings on the toy's cartridges. They are the
+  maker's artwork and the projector does not hand them over. The app can only ask
+  the projector to show them (§3.7); any picture of a lesson in the app is one the
+  user took.
 - Bundled clipart. The app ships with no images of its own.
 - Cloud sync, sharing galleries, user accounts.
 - Firmware modification or anything beyond the documented BLE commands.
@@ -59,8 +61,9 @@ appearance branch to maintain.
 ## 3. User experience
 
 ### 3.1 Navigation
-- **iPhone:** `TabView` — Library · Projector · Settings.
-- **iPad / Mac:** `NavigationSplitView` with the same three items in the sidebar.
+- **iPhone:** `TabView` — Library · Cartridges · Projector · Settings.
+- **iPad / Mac:** `NavigationSplitView` with the same four items in the sidebar.
+  Cartridges (§3.7) is there only while its feature flag is on.
 - **Mac extras:** menu bar commands with keyboard shortcuts (⌘O import, ⌘V paste,
   ⌘↩ send), Settings window via `Settings` scene, drag-and-drop onto the Dock icon.
 
@@ -221,6 +224,38 @@ time, like a drawing lesson.
 - Accessibility is a requirement, not a pass at the end: see §3.6.
 - All strings in a String Catalog from day one (English first).
 - Kid-proofing: destructive actions confirm; purchase UI lives only in Settings.
+
+### 3.7 Cartridges (free) — DRAFT, not yet built
+
+The toy takes cartridges of step-by-step drawing lessons, and the projector can be
+told which lesson and step to show (§4.5; commands in docs/TINKERING.md). This
+screen is a remote control for them. Nothing here is a Pro feature.
+
+- **Folders, one per cartridge.** A cartridge is recognised by the id the projector
+  reports for it (Get SD Id; `00_41` on the owner's). The first time an unknown id is
+  seen while connected, the app offers to add it. The user gives the folder a name and,
+  if they like, a cover photo of the cartridge. *Open: the id has been seen for one
+  cartridge only. Whether two different cartridges always report different ids, and
+  what is reported with no cartridge in, must be checked before this is relied on.*
+- **Inside a folder: a grid of lessons,** numbered, each with its step count. The app
+  learns the number of lessons and steps from the projector itself (lesson numbers
+  wrap at the count; Next Step wraps to step 1 after the last), once per cartridge,
+  and remembers them. Counting a whole cartridge takes several minutes, so it happens
+  lesson by lesson as each is first opened, not all at once.
+- **Covers are the user's own.** A lesson has no picture until the user takes one
+  with the camera (typically of the finished drawing on the paper) and can retake it
+  at any time. They may also name the lesson. The app never reads, bundles or
+  downloads the maker's artwork.
+- **Inside a lesson: a step controller.** Previous, Next and Replay, "Step 4 of 15"
+  as the projector reports it, and a way to jump to a step. Opening a lesson starts
+  it on the projector. The list of steps is numbers only.
+- **Needs a connected projector** with that cartridge in. Without one the folders
+  and covers can still be browsed, and the controls say what is missing.
+- **Stored locally** like everything else: names, covers and counts, keyed by
+  cartridge id. Deleting a folder deletes its photos.
+- **Camera** is asked for only when the user first chooses to take a cover photo.
+  Mac: choose a picture file instead.
+- **Never sends 0x15.** Feature flag: `cartridges`.
 
 ### 3.6 Accessibility
 
@@ -484,7 +519,7 @@ ShareExtension   Receives public.image from the system share sheet, writes into 
 | Key | Where | Why |
 |---|---|---|
 | `NSBluetoothAlwaysUsageDescription` | all | talk to the projector |
-| `NSCameraUsageDescription` | iOS/iPadOS | take a photo to trace |
+| `NSCameraUsageDescription` | iOS/iPadOS | take a photo to trace, or a cover photo for a cartridge or lesson (§3.7) |
 | App Sandbox + `device.bluetooth`, `files.user-selected.read-only` | macOS | Mac App Store |
 | App Group (app + Share extension) | all | shared Library container |
 
@@ -811,6 +846,7 @@ remote kill switch**; that is a direct consequence of the privacy promise. Flags
 | `testPattern` | Send Test Pattern button on the Projector screen | |
 | `autoReconnect` | Reconnect on foreground | |
 | `ackDrivenTransfer` | Faster ack-paced sends | later; default off |
+| `cartridges` | Cartridges tab: remote control for the toy's lessons (§3.7) | not yet built |
 
 Core sending (connect, encode, send) is deliberately not flagged: it is the app.
 Transfer speed (Normal / Careful) is a user setting, not a flag.
