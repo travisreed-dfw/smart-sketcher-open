@@ -234,8 +234,9 @@ screen is a remote control for them. Nothing here is a Pro feature.
 - **Folders, one per cartridge.** A cartridge is recognised by the id the projector
   reports for it (Get SD Id; `00_41` on the owner's). The first time an unknown id is
   seen while connected, the app offers to add it. The user gives the folder a name and,
-  if they like, a cover photo of the cartridge. With no cartridge in, the id is `00_00` (seen on
-  hardware). *Open: the id has been seen for one cartridge only. Whether two different
+  if they like, a cover photo of the cartridge. With no cartridge in, the id is `00_00`, and a
+  cartridge can be swapped with the projector on (both seen on hardware), so the app
+  asks for the id on connecting and whenever this screen is opened. *Open: the id has been seen for one cartridge only. Whether two different
   cartridges always report different ids must be checked before this is relied on.*
 - **Inside a folder: a grid of lessons,** numbered, each with its step count. The app
   learns the number of lessons and steps from the projector itself (lesson numbers
