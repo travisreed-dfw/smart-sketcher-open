@@ -216,10 +216,15 @@ time, like a drawing lesson.
 The target is WCAG 2.2 level AA and Apple's accessibility guidance, on all three
 platforms. Every screen is built to these rules and none ships without them.
 
-- **Contrast.** Text and meaningful icons meet 4.5:1 against their background (3:1 for
-  large text and for control boundaries), in the light theme, the dark theme and with
-  Increase Contrast on. Semantic system colours are used throughout because they adapt
-  to all three; any custom colour is checked by a unit test that computes its ratio.
+- **Contrast.** The app uses Apple's stock system colours as they are (decided by the
+  owner, who prefers the standard look to custom, darker shades). Primary text meets
+  4.5:1 everywhere. Two stock colours fall short of that for body-size text in the
+  light theme, at roughly 3.5:1 on white: the system blue used for links and buttons,
+  and the grey used for supporting text. Both pass the 3:1 threshold for large text and
+  controls, both pass comfortably in the dark theme, and both become high-contrast
+  automatically when the person turns on Increase Contrast. Nothing essential is
+  conveyed only in the grey. No custom colours are used; if one is ever added, a unit
+  test must check its ratio.
 - **Colour is never the only signal.** Status (connected, sending, failed), selection
   and favourites always carry a symbol or text as well as a colour. Differentiate
   Without Colour is honoured.
@@ -548,8 +553,7 @@ Honesty for users:
 - **No accessibility exception (decided).** A user whose whole device is in dark mode
   still sees a light app until they buy Pro; the owner considered and declined an
   exception for light-sensitive users, who can lower the device's brightness. The free
-  light theme therefore has to be excellent on its own: it meets the contrast rules in
-  §3.6 and honours Increase Contrast and Reduce Transparency. The `appearanceLock` flag
+  light theme therefore has to be good on its own: it follows §3.6 and honours Increase Contrast and Reduce Transparency. The `appearanceLock` flag
   remains only as a switch for App Store review trouble, not as a planned change.
 
 ### 7.1 Credits / acknowledgements

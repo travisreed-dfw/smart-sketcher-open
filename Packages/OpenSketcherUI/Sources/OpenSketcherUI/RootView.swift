@@ -53,7 +53,6 @@ public struct RootView: View {
                 split
             }
         }
-        .tint(Palette.accent)
         .preferredColorScheme(app.pro.resolvedAppearance.colorScheme)
         .alert(
             tr("Something Went Wrong"),

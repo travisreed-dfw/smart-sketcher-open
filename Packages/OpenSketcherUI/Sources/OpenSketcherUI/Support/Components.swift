@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// A full-screen "nothing here" message. Built from plain text styles rather than
-/// `ContentUnavailableView` so it scales to every Dynamic Type size, never clips,
-/// and uses the checked palette.
+/// `ContentUnavailableView` so it scales to every Dynamic Type size, and never
+/// clips.
 struct EmptyState<Title: View, Description: View, Actions: View>: View {
     private let title: Title
     private let description: Description
@@ -100,8 +100,7 @@ struct InfoRow: View {
 }
 
 extension View {
-    /// The main button of a screen: white on a fill that passes contrast in both
-    /// appearances, full-size touch target.
+    /// The main button of a screen, with a full-size touch target.
     func primaryButton() -> some View {
         buttonStyle(.borderedProminent)
             .tint(Palette.prominentFill)
