@@ -38,7 +38,7 @@ public struct RenderedImage: Sendable {
 /// Stages: draw the source into a canvas `supersample` times the frame size
 /// (turn, flip, crop, fit/fill, zoom, pan) → brightness/contrast → flatten onto the
 /// background → trace → line thickness → invert → downsample (line-preserving for
-/// pictures and drawings, coverage for text) → RGB565.
+/// pictures, coverage for text and drawings) → RGB565.
 public enum RenderPipeline {
     /// Canvas pixels per projector pixel for a normal render (SPEC §4.6).
     public static let supersample = 4
@@ -47,11 +47,13 @@ public enum RenderPipeline {
 
     static func render(_ source: RenderSource, recipe: EditRecipe = EditRecipe()) throws -> RenderedImage {
         let canvas = try canvas(source, recipe: recipe, scale: supersample)
-        // Pictures and drawings keep their darkest point so thin lines survive; type
-        // keeps the weight its font gave it (SPEC §4.6).
+        // Pictures keep their darkest point so thin lines survive. Type and drawings
+        // keep the weight they were given: the app made their strokes itself, so
+        // none is too thin to survive (SPEC §4.6).
         let small = switch source {
         case .text: Downsample.coverage(canvas, factor: supersample, lightInk: recipe.invert)
-        case .image, .drawing: Downsample.linePreserving(canvas, factor: supersample)
+        case .drawing: Downsample.coverage(canvas, factor: supersample, lightInk: recipe.invert, gain: 1)
+        case .image: Downsample.linePreserving(canvas, factor: supersample)
         }
         guard let frame = Frame(rgba: small.bytes), let preview = canvas.makeCGImage() else {
             throw RenderError.renderFailed

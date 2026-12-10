@@ -70,14 +70,19 @@ enum Downsample {
     /// projector pixel wide is already full ink.
     static let coverageGain = 2
 
-    /// The downsample for text. Each output pixel takes the share of its block that is
+    /// The downsample for text and drawings. Each output pixel takes the share of its block that is
     /// ink, doubled: letters keep the weight the font gave them, dotted fonts keep
     /// their dots, and a hairline still shows as grey instead of vanishing.
     /// `linePreserving` would turn every pixel a stroke touches black, which makes
     /// all type look bold (found on hardware).
     ///
     /// - Parameter lightInk: the picture is inverted, so the ink is the light part.
-    static func coverage(_ source: PixelBuffer, factor: Int, lightInk: Bool = false) -> PixelBuffer {
+    /// - Parameter gain: how much the ink share is multiplied by. Text doubles it so
+    ///   a hairline still shows. Drawings use 1, the plain share: their strokes are
+    ///   already widened to survive, and doubling made them a pixel fatter again.
+    static func coverage(
+        _ source: PixelBuffer, factor: Int, lightInk: Bool = false, gain: Int = coverageGain
+    ) -> PixelBuffer {
         precondition(factor >= 1 && source.width % factor == 0 && source.height % factor == 0)
         guard factor > 1 else { return source }
         let (width, height) = (source.width / factor, source.height / factor)
@@ -101,9 +106,9 @@ enum Downsample {
                             }
                             row += rowBytes
                         }
-                        target[0] = boosted(sumRed, full: full, lightInk: lightInk)
-                        target[1] = boosted(sumGreen, full: full, lightInk: lightInk)
-                        target[2] = boosted(sumBlue, full: full, lightInk: lightInk)
+                        target[0] = boosted(sumRed, full: full, lightInk: lightInk, gain: gain)
+                        target[1] = boosted(sumGreen, full: full, lightInk: lightInk, gain: gain)
+                        target[2] = boosted(sumBlue, full: full, lightInk: lightInk, gain: gain)
                         target += PixelBuffer.bytesPerPixel
                     }
                     block += rowBytes &* factor
@@ -115,8 +120,8 @@ enum Downsample {
 
     /// One channel of one output pixel: `sum` is the block's total, `full` what an
     /// all-white block would total.
-    private static func boosted(_ sum: Int, full: Int, lightInk: Bool) -> UInt8 {
-        let ink = min(full, (lightInk ? sum : full &- sum) &* coverageGain)
+    private static func boosted(_ sum: Int, full: Int, lightInk: Bool, gain: Int) -> UInt8 {
+        let ink = min(full, (lightInk ? sum : full &- sum) &* gain)
         let level = lightInk ? ink : full &- ink
         return UInt8(truncatingIfNeeded: (level &* 255 &+ full / 2) / full)
     }

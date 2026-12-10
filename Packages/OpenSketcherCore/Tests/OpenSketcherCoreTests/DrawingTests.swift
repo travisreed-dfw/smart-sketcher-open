@@ -30,6 +30,18 @@ import Testing
         #expect(floor >= 55, "the floor line should be unbroken, got \(floor) dark pixels of 61")
     }
 
+    @Test func aThinPenLineStaysThinOnTheProjector() async throws {
+        // Found on hardware: a fine pen line came out about three pixels thick,
+        // because the darkest-point downsample blackens every pixel a stroke touches.
+        // A line 1.5 projector pixels wide that does not sit neatly on the pixel grid.
+        let line = TestDrawings.drawing([
+            TestDrawings.line(from: CGPoint(x: 200, y: 418), to: CGPoint(x: 440, y: 418), width: 6),
+        ])
+        let thin = try await frame(DrawingSpec(drawing: line))
+        let rows = (98...112).filter { thin.color(x: 80, y: $0).luma < 100 }.count
+        #expect(rows >= 1 && rows <= 2, "the line is \(rows) pixels thick")
+    }
+
     @Test func thickeningLeavesWideStrokesAlone() throws {
         let drawing = try TestDrawings.house(width: 8).drawing()
         let same = drawing.thickened(minimumWidth: 6)
