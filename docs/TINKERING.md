@@ -80,7 +80,7 @@ and the `0x01` in the seventh byte is a mode. One earlier script uses mode `0x02
 SD card before testing!)". The owner of our projector chose to try it, twice. It
 answered `OK_21` and nothing we could measure changed: the card id, the number of
 lessons (66) and even the current lesson and step were the same afterwards, and
-lessons still started and stepped. To the eye the picture seemed to start over. So on
+lessons still started and stepped. Nothing changed on the paper either. So on
 our unit it did not wipe the card, but what it is for is still [unknown], one unit is
 not many, and the card is a proprietary cartridge that is not easy to copy first.
 Open Sketcher still never sends it and its code cannot construct it.
