@@ -6,8 +6,25 @@ hand. There are two lists:
 1. **M0 confirmation** — done once, the first time the code meets a real projector.
 2. **Per-release checklist** — copied into every release pull request and ticked off.
 
-Nothing on this page has been done yet. Record what you actually saw; an honest "did
-not work" is more useful than a tick.
+Record what you actually saw; an honest "did not work" is more useful than a tick.
+
+## First session: 9 December 2026, Mac app (owner's notes, not the full M0 list)
+
+An informal first run with the Mac app from across a room. The items below were seen;
+everything else on this page is still to do, including any run on iPhone or iPad.
+
+- The projector is found by scanning (advertised as `smART_sketcher2.0`) and connects.
+- Pictures arrive. Orientation is correct for where the person sits to use the toy,
+  and colours look right. The test pattern itself had not been sent.
+- A full picture takes about 10 to 12 seconds, drawn top to bottom, starting about
+  1 second after Send.
+- Clear to white takes about 10 seconds; clear to black about 14 seconds.
+- Brightness has a strong effect, but only on the next picture drawn: the picture
+  already showing keeps its old brightness until it is sent again.
+- The System Version readout showed `UserInterrupted_BR_99`, which does not look like
+  a version. The reply formats for the version and brightness queries are not
+  documented in any write-up; the session now logs the projector's raw replies so the
+  real formats can be read (open question in docs/PROTOCOL.md §5).
 
 ---
 

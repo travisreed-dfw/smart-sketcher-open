@@ -66,6 +66,20 @@ import Testing
         #expect(await real.projector.completedFrameCount == 4)
     }
 
+    @Test func theTestPatternIsSentWhenItsFlagIsOnAndNotWhenOff() async {
+        let memory = FakeProjectorMemory()
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
+        let (on, real, _, _) = makeModel(flags: makeFlags([.testPattern: true]), memory: memory)
+        #expect(on.offersTestPattern)
+        #expect(await on.sendTestPattern())
+        #expect(await real.projector.lastCompleteFrame == TestPattern.frame())
+
+        let (off, otherReal, _, _) = makeModel(flags: makeFlags([.testPattern: false]), memory: memory)
+        #expect(!off.offersTestPattern)
+        #expect(await off.sendTestPattern() == false)
+        #expect(await otherReal.projector.completedFrameCount == 0)
+    }
+
     @Test func demoModeUsesTheVirtualProjectorAndLeavesMemoryAlone() async {
         let (model, real, memory, demo) = makeModel()
         await model.startDemo()

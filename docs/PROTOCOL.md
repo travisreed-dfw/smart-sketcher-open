@@ -128,11 +128,16 @@ Also noted, and not to be ported: that README's brightness example shows command
 writes is correct, because a from-scratch Swift port and a from-scratch JavaScript port
 independently arrived there, and the one disagreeing script carries a symptom (`Done`
 never arrives) consistent with being wrong. Hardware testing is therefore expected to
-be a confirmation step, not a discovery step — but it has not happened yet.
+be a confirmation step, not a discovery step. A first session on 9 December 2026 (see
+docs/HARDWARE_CHECKLIST.md) bore that out for image transfer from macOS.
 
 ## 5. Open questions [unknown]
 
-- The brightness value range (the one parameter still genuinely unknown).
+- The brightness value range (the one parameter still genuinely unknown). Seen on
+  hardware: a new brightness applies to the next picture drawn, not the one showing.
+- The reply formats for Get System Version, Get LCD Version and Get Brightness. No
+  write-up gives them, and the first hardware session showed text
+  (`UserInterrupted_BR_99`) the app took for a version.
 - Whether the device reports failure in any way, or only by silence.
 - What happens if a transfer is abandoned midway (does it need a reset command, or a
   power cycle?).

@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// Owns one connection to one projector: connect, send images, simple queries.
 /// The same session drives a real projector and the virtual one.
@@ -177,6 +178,7 @@ public actor SketcherSession {
         guard state == .connected else {
             throw state.isConnected ? SketcherError.busy : SketcherError.notConnected
         }
+        Self.log.info("Asking command \(command.id)")
         let id = UUID()
         let timer = Task { [weak self] in
             try? await Task.sleep(for: timeout)
@@ -232,7 +234,15 @@ public actor SketcherSession {
         if state == .connected { setState(.disconnected) }
     }
 
+    /// The projector's own status text, kept in the device's local log only. It helps
+    /// when a reply is not what the write-ups led us to expect; it holds no user data.
+    private static let log = Logger(subsystem: "OpenSketcher.SketcherKit", category: "protocol")
+
     private func ingest(_ bytes: [UInt8]) {
+        if case .sending = state {} else {
+            let printable = String(decoding: bytes.prefix(Reply.maxInputLength).map { (0x20...0x7E).contains($0) ? $0 : UInt8(ascii: ".") }, as: UTF8.self)
+            Self.log.info("Projector said (\(bytes.count) bytes): \(printable, privacy: .public)")
+        }
         for reply in Reply.parse(bytes) {
             if case .sending = state {
                 switch reply {

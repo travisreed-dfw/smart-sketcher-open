@@ -96,7 +96,10 @@ Organisation is by **tags**, with a view switch:
 - Live "as projected" preview at the real 160-pixel-wide resolution.
 - Primary button: **Send to Projector**, with determinate progress and Cancel.
 
-**Projector** — the one active projector: connection status, scan/connect/disconnect, brightness slider,
+**Projector** — the one active projector: connection status, scan/connect/disconnect, brightness slider
+(the projector applies a new brightness to the next picture it draws, so the screen says
+to send the picture again), **Send Test Pattern** (colour bars, corner markers and a
+circle, for checking colour, orientation and edges),
 system/LCD version readout (display only — the toy has no firmware-update path),
 "Forget this projector". Empty state explains how to power on the device.
 
@@ -785,6 +788,7 @@ remote kill switch**; that is a direct consequence of the privacy promise. Flags
 | `alternateIcons` | Icon picker | |
 | `demoMode` | Virtual projector | ★ must stay on for App Review |
 | `brightnessControl` | Brightness slider | until the range is known from M0 |
+| `testPattern` | Send Test Pattern button on the Projector screen | |
 | `autoReconnect` | Reconnect on foreground | |
 | `ackDrivenTransfer` | Faster ack-paced sends | later; default off |
 

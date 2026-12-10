@@ -101,15 +101,25 @@ public struct ProjectorView: View {
                     Label(tr("Clear Projector"), systemImage: "rectangle.dashed")
                 }
                 .disabled(model.sendProgress != nil)
+                if model.offersTestPattern {
+                    Button(tr("Send Test Pattern"), systemImage: "rectangle.split.3x1") {
+                        Task { await model.sendTestPattern() }
+                    }
+                    .disabled(model.sendProgress != nil)
+                }
             }
 
             if model.showsBrightness, model.isConnected {
-                Section(tr("Brightness")) {
+                Section {
                     Slider(value: $brightness, in: Self.assumedBrightnessRange) {
                         Text(tr("Brightness"))
                     } onEditingChanged: { editing in
                         if !editing { Task { await model.setBrightness(UInt16(brightness)) } }
                     }
+                } header: {
+                    Text(tr("Brightness"))
+                } footer: {
+                    Text(tr("The picture already on the projector keeps its old brightness. Send it again to see the change.")).footnoteStyle()
                 }
             }
 

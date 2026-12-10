@@ -16,6 +16,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
     case alternateIcons
     case demoMode
     case brightnessControl
+    case testPattern
     case autoReconnect
     case ackDrivenTransfer
 
@@ -39,6 +40,7 @@ public enum FeatureFlag: String, CaseIterable, Sendable, Identifiable {
         case .alternateIcons: "App icon picker"
         case .demoMode: "Virtual projector"
         case .brightnessControl: "Brightness slider"
+        case .testPattern: "Send Test Pattern button"
         case .autoReconnect: "Reconnect on foreground"
         case .ackDrivenTransfer: "Faster ack-paced sends"
         }

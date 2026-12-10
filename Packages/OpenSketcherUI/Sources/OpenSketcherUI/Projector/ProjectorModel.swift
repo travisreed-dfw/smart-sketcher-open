@@ -85,6 +85,7 @@ public final class ProjectorModel {
 
     public var canOfferDemo: Bool { flags[.demoMode] }
     public var showsBrightness: Bool { flags[.brightnessControl] }
+    public var offersTestPattern: Bool { flags[.testPattern] }
 
     private var central: any ProjectorCentral { isDemo ? demoCentral : realCentral }
     private var currentTiming: TransferTiming { isDemo ? Self.demoTiming : timing() }
@@ -233,6 +234,14 @@ public final class ProjectorModel {
 
     public func cancelSend() {
         sendTask?.cancel()
+    }
+
+    /// Sends the built-in test pattern (SPEC §3.1): colour bars, corner markers and a
+    /// circle, for checking colour, orientation and the picture's edges.
+    @discardableResult
+    public func sendTestPattern() async -> Bool {
+        guard offersTestPattern else { return false }
+        return await send(TestPattern.frame())
     }
 
     @discardableResult
