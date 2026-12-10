@@ -12,11 +12,14 @@ final class FontPickerModel {
     }
 
     let app: AppModel
+    /// What the person has typed in the Text tool so far.
+    let sample: String
     var searchText = ""
     @ObservationIgnored private let deviceFamilies: [String]
 
-    init(app: AppModel, deviceFamilies: [String] = FontCatalog.deviceFamilies()) {
+    init(app: AppModel, sample: String = "", deviceFamilies: [String] = FontCatalog.deviceFamilies()) {
         self.app = app
+        self.sample = sample
         self.deviceFamilies = deviceFamilies
         FontCatalog.registerIncluded()
     }
@@ -58,6 +61,15 @@ final class FontPickerModel {
         }
     }
 
+    /// The words each row shows in its font: the person's own text on one line, or
+    /// the font's name while nothing has been typed.
+    func previewText(for font: TextFont) -> String {
+        let words = sample.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return words.isEmpty ? font.title : String(words.prefix(Self.previewLength))
+    }
+
+    static let previewLength = 60
+
     func isFavourite(_ font: TextFont) -> Bool { app.fonts.isFavourite(font) }
 
     func toggleFavourite(_ font: TextFont) {
@@ -66,18 +78,16 @@ final class FontPickerModel {
     }
 }
 
-/// The Text tool's font list (SPEC §3.5): every font shown in its own letters, with
-/// favourites and recently used at the top.
+/// The Text tool's font list (SPEC §3.5): every row shows the person's own text in
+/// that font under the font's name, with favourites and recently used at the top.
 struct FontPickerView: View {
     @Binding var selection: TextFont
-    let sample: String
     @State private var model: FontPickerModel
     @Environment(\.dismiss) private var dismiss
 
     init(app: AppModel, selection: Binding<TextFont>, sample: String) {
         _selection = selection
-        self.sample = sample
-        _model = State(initialValue: FontPickerModel(app: app))
+        _model = State(initialValue: FontPickerModel(app: app, sample: sample))
     }
 
     var body: some View {
@@ -118,17 +128,17 @@ struct FontPickerView: View {
                 dismiss()
             } label: {
                 HStack {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        // The name is always in the system font: decorative faces
+                        // can be hard to read.
                         Text(font.title)
+                            .font(.caption)
+                            .foregroundStyle(Palette.secondaryText)
+                        Text(model.previewText(for: font))
                             .font(font.previewFont)
                             .foregroundStyle(.primary)
-                        // Decorative faces can be hard to read: the name is repeated
-                        // in the system font for every font that is not a style.
-                        if font.style == nil {
-                            Text(font.title)
-                                .font(.caption)
-                                .foregroundStyle(Palette.secondaryText)
-                        }
+                            .lineLimit(1)
+                            .truncationMode(.tail)
                     }
                     Spacer(minLength: 8)
                     if isSelected {
@@ -165,17 +175,17 @@ struct FontPickerView: View {
 }
 
 extension TextFont {
-    /// The font to show this font's name in. Scales with Dynamic Type.
+    /// The font a row's preview text is drawn in. Scales with Dynamic Type.
     var previewFont: Font {
         switch style {
-        case .system: .title3
-        case .rounded: .system(.title3, design: .rounded)
-        case .serif: .system(.title3, design: .serif)
-        case .monospaced: .system(.title3, design: .monospaced)
-        case .handwriting: .custom("Bradley Hand", size: 20, relativeTo: .title3)
-        case .chalkboard: .custom("Chalkboard SE", size: 20, relativeTo: .title3)
-        case .marker: .custom("Marker Felt", size: 20, relativeTo: .title3)
-        case nil: .custom(name, size: 20, relativeTo: .title3)
+        case .system: .title2
+        case .rounded: .system(.title2, design: .rounded)
+        case .serif: .system(.title2, design: .serif)
+        case .monospaced: .system(.title2, design: .monospaced)
+        case .handwriting: .custom("Bradley Hand", size: 24, relativeTo: .title2)
+        case .chalkboard: .custom("Chalkboard SE", size: 24, relativeTo: .title2)
+        case .marker: .custom("Marker Felt", size: 24, relativeTo: .title2)
+        case nil: .custom(name, size: 24, relativeTo: .title2)
         }
     }
 }

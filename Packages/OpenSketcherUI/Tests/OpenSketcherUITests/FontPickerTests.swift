@@ -9,6 +9,21 @@ import Testing
         FontPickerModel(app: app, deviceFamilies: ["Helvetica Neue", "Times New Roman"])
     }
 
+    @Test func rowsPreviewWhatThePersonTyped() throws {
+        let model = FontPickerModel(app: try makeApp(), sample: "  Test for\nthe test gods! ", deviceFamilies: [])
+        #expect(model.previewText(for: .serif) == "Test for the test gods!")
+    }
+
+    @Test func withNothingTypedRowsPreviewTheFontName() throws {
+        let model = FontPickerModel(app: try makeApp(), sample: " \n", deviceFamilies: [])
+        #expect(model.previewText(for: .included("Fredoka")) == "Fredoka")
+    }
+
+    @Test func aLongTextIsCutShortInThePreview() throws {
+        let model = FontPickerModel(app: try makeApp(), sample: String(repeating: "word ", count: 50), deviceFamilies: [])
+        #expect(model.previewText(for: .serif).count == FontPickerModel.previewLength)
+    }
+
     @Test func aNewInstallListsStylesIncludedFontsAndDeviceFonts() throws {
         let model = makeModel(try makeApp())
         let ids = model.groups.map(\.id)

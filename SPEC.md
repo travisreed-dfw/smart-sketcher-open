@@ -158,8 +158,9 @@ Data, app version.
 
 **Text tool** — type letters, a name or a short phrase and project it for tracing.
 - Size, weight, alignment, multi-line.
-- **Fonts** come from three places, chosen in one searchable list where every font is
-  shown in its own letters:
+- **Fonts** come from three places, chosen in one searchable list. Each row shows the
+  font's name and, beneath it, the text the person has typed so far drawn in that font
+  (the font's name again while nothing has been typed):
   1. **Styles:** seven built-in styles drawn with system fonts (Standard, Rounded,
      Serif, Typewriter, Handwriting, Chalkboard, Marker).
   2. **Included fonts:** open-licensed fonts that ship with the app, grouped by what
