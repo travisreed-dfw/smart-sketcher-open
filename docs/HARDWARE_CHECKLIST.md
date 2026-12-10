@@ -202,6 +202,8 @@ Projector: ______  Devices and OS versions: ____________
       went black until a restart, iPadOS 27.2. The app now has its own camera screen.)
 - [ ] The camera preview is upright in every orientation, the photo comes out the
       right way up, and Switch Camera works.
+- [ ] The camera shows a square picture, and the photo kept is that same square
+      (nothing extra at the edges, nothing cut off), in the Library and as a cover.
 - [ ] "Count Steps in Every Lesson" finishes, and Stop stops it.
 - [ ] Take the cartridge out, then Check Projector: the lesson controls are disabled
       and the screen says why. Put it back: they work again.

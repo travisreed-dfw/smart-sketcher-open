@@ -79,6 +79,11 @@ the Projector screen and says so there. Context menu: Send, Edit, Rename, Tagsâ€
 Favourite, Duplicate, Delete. Rename changes only the name shown in the app; an empty
 name is refused.
 
+The camera is the app's own screen (iOS/iPadOS): a square live picture, a shutter and
+a button to switch between the front and back cameras. It takes square photos: the
+middle of what the camera sees, exactly as shown. A square photo is fitted to the
+projector's picture like any other image and can be cropped in the editor.
+
 Organisation is by **tags**, with a view switch:
 - **Grid view** (default): one flat grid, newest first, with filters for All /
   Favourites and search by name or tag.
@@ -252,7 +257,8 @@ been tried on hardware.
   measures all the rest in one go (a few seconds a lesson, with progress and Stop).
 - **Covers are the user's own.** A lesson has no picture until the user takes one
   with the camera (typically of the finished drawing on the paper) and can retake or
-  remove it at any time. They may also name the lesson. The app never reads, bundles
+  remove it at any time. Covers are shown square, as the camera takes them (Â§3.2); a
+  chosen picture of another shape fills the square. They may also name the lesson. The app never reads, bundles
   or downloads the maker's artwork.
 - **Inside a lesson: a step controller.** Previous, Replay and Next, "Step 4 of 15"
   as the projector reports it, and a numbered grid to jump to a step (the app steps

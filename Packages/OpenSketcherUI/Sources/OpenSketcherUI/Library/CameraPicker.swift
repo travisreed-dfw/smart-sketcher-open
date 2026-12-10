@@ -1,10 +1,12 @@
 #if os(iOS)
 @preconcurrency import AVFoundation
+import OpenSketcherCore
 import SwiftUI
 import UIKit
 
-/// The camera (SPEC §3.2): a live preview, a shutter, and a button to switch between
-/// the front and back cameras. The system asks for permission on first use.
+/// The camera (SPEC §3.2): a square live preview, a shutter, and a button to switch
+/// between the front and back cameras. The photo handed on is the square that was
+/// shown. The system asks for permission on first use.
 ///
 /// This is the app's own capture screen, not `UIImagePickerController`. On an iPad
 /// (iPadOS 27.2) taking a photo with that picker left every camera on the device
@@ -24,7 +26,8 @@ struct CameraPicker: View {
                 ProgressView().tint(.white).accessibilityLabel(tr("Starting the camera"))
             case .running:
                 CameraPreview(capture: camera.capture, device: camera.capture.device)
-                    .ignoresSafeArea()
+                    .aspectRatio(1, contentMode: .fit)
+                    .clipped()
                     .accessibilityHidden(true)
             case .denied:
                 message(tr("Open Sketcher is not allowed to use the camera. You can allow it in Settings, under Privacy & Security, Camera."))
@@ -121,7 +124,8 @@ private final class CameraModel {
         guard status == .running, !isBusy else { return nil }
         isBusy = true
         defer { isBusy = false }
-        return await capture.photo()
+        guard let photo = await capture.photo() else { return nil }
+        return await Task.detached(priority: .userInitiated) { ImageImporter.centredSquare(photo) }.value
     }
 
     func stop() { capture.stop() }
@@ -178,7 +182,7 @@ private final class CameraCapture: NSObject, AVCapturePhotoCaptureDelegate, @unc
         }
     }
 
-    /// One photo as JPEG, the right way up. Nil if it could not be taken.
+    /// One whole photo as JPEG, the right way up. Nil if it could not be taken.
     func photo() async -> Data? {
         await withCheckedContinuation { done in
             queue.async { [self] in
@@ -214,7 +218,7 @@ private struct CameraPreview: UIViewRepresentable {
     func makeUIView(context: Context) -> PreviewView {
         let view = PreviewView()
         view.previewLayer.session = capture.session
-        view.previewLayer.videoGravity = .resizeAspect
+        view.previewLayer.videoGravity = .resizeAspectFill
         view.device = device
         return view
     }

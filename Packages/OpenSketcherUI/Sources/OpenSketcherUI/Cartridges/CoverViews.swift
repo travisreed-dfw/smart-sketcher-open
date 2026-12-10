@@ -3,6 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// A photo the user took as a cover, or a placeholder until they take one.
+/// Square, like the camera's photos; a picture of another shape fills the square.
 /// Decorative: the row or tile around it carries the label.
 struct CoverImage<Placeholder: View>: View {
     let url: URL?
@@ -21,7 +22,7 @@ struct CoverImage<Placeholder: View>: View {
                 placeholder
             }
         }
-        .aspectRatio(4 / 3, contentMode: .fit)
+        .aspectRatio(1, contentMode: .fit)
         .clipShape(.rect(cornerRadius: 10))
         .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(.separator) }
         .accessibilityHidden(true)

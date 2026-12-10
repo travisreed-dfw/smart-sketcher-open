@@ -89,6 +89,26 @@ public enum ImageImporter {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options)
     }
 
+    /// The middle of a photo as a square JPEG, upright: the whole short side, with
+    /// the long side trimmed equally at both ends. This is what the app's camera
+    /// hands on (SPEC §3.2). Nil when the bytes are not a picture.
+    public static func centredSquare(_ photo: Data) -> Data? {
+        guard let source = CGImageSourceCreateWithData(photo as CFData, nil),
+              let upright = downscaled(source, maxDimension: maxSquareSourceDimension)
+        else { return nil }
+        let side = min(upright.width, upright.height)
+        let area = CGRect(x: (upright.width - side) / 2, y: (upright.height - side) / 2, width: side, height: side)
+        let output = NSMutableData()
+        guard let square = upright.cropping(to: area),
+              let destination = CGImageDestinationCreateWithData(output, UTType.jpeg.identifier as CFString, 1, nil)
+        else { return nil }
+        CGImageDestinationAddImage(destination, square, [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary)
+        return CGImageDestinationFinalize(destination) ? output as Data : nil
+    }
+
+    /// A 4:3 photo this long still leaves a square larger than `maxStoredDimension`.
+    static let maxSquareSourceDimension = 4096
+
     public static func pngData(_ image: CGImage) -> Data? {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil)

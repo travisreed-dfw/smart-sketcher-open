@@ -78,6 +78,52 @@ import UniformTypeIdentifiers
         #expect(prepared.pixelWidth == 60 && prepared.pixelHeight == 100)
     }
 
+    private func pixels(of png: Data) throws -> PixelBuffer {
+        let source = try #require(CGImageSourceCreateWithData(png as CFData, nil))
+        let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        return try #require(PixelBuffer(cgImage: image))
+    }
+
+    @Test func aWidePhotoIsCutToItsMiddleSquare() throws {
+        // Left third red, middle third green, right third blue: only green survives.
+        let wide = TestImages.image(width: 180, height: 60) { x, _ in
+            x < 60 ? TestImages.red : x < 120 ? TestImages.green : TestImages.blue
+        }
+        let data = try #require(ImageImporter.centredSquare(TestImages.encoded(wide)))
+        let square = try ImageImporter.prepare(data)
+        #expect(square.pixelWidth == 60 && square.pixelHeight == 60)
+        let pixels = try pixels(of: square.png)
+        for x in [4, 30, 55] {
+            #expect(pixels.color(x: x, y: 30).isClose(to: TestImages.green, tolerance: 40))
+        }
+    }
+
+    @Test func aTallPhotoIsCutToItsMiddleSquare() throws {
+        let tall = TestImages.image(width: 60, height: 180) { _, y in
+            y < 60 ? TestImages.red : y < 120 ? TestImages.green : TestImages.blue
+        }
+        let data = try #require(ImageImporter.centredSquare(TestImages.encoded(tall, as: .jpeg)))
+        let square = try ImageImporter.prepare(data)
+        #expect(square.pixelWidth == 60 && square.pixelHeight == 60)
+        let pixels = try pixels(of: square.png)
+        #expect(pixels.color(x: 30, y: 6).isClose(to: TestImages.green, tolerance: 40))
+        #expect(pixels.color(x: 30, y: 54).isClose(to: TestImages.green, tolerance: 40))
+    }
+
+    @Test func aSquareIsCutFromThePhotoAsItIsSeenNotAsItIsStored() throws {
+        // Orientation 6: stored 100 x 60 on its side, seen as 60 x 100.
+        let data = NSMutableData()
+        let destination = try #require(CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, picture, [kCGImagePropertyOrientation: 6] as CFDictionary)
+        #expect(CGImageDestinationFinalize(destination))
+        let square = try ImageImporter.prepare(try #require(ImageImporter.centredSquare(data as Data)))
+        #expect(square.pixelWidth == 60 && square.pixelHeight == 60)
+    }
+
+    @Test func noSquareFromBytesThatAreNotAPicture() {
+        #expect(ImageImporter.centredSquare(Data("not a picture".utf8)) == nil)
+    }
+
     @Test func refusesEmptyData() {
         #expect(throws: ImportError.empty) { try ImageImporter.prepare(Data()) }
     }
