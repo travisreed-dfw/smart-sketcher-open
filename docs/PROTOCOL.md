@@ -164,7 +164,15 @@ Seen on hardware, 9 December 2026 **[verified, one projector]**:
   long that takes has not been timed. No reset command is known. The app therefore
   writes nothing for a few seconds (4, a guess) after a picture is
   cut short.
-- The exercise / SD-card content format.
+- The exercise / SD-card content format. The lessons themselves can be driven without
+  it: seen on hardware (9 December 2026), Exercise (0x02) starts lesson N and answers
+  `OK_02_<lesson>_<step>`; Next (0x05), Previous (0x06) and Replay (0x07) answer the
+  same way; Where Am I (0x0C) reports lesson and step; Get SD Id (0x08) answers
+  `OK_08_00_41`; Get Animation Speed (0x0B) answers `OK_11_00`. Lesson numbers wrap
+  at 66 on our card. Details in TINKERING.md.
+- Reset SD Card (0x15) was sent twice, at the owner's choice, from a tool outside the
+  app. It answered `OK_21`; card id, lesson count and current position were
+  unchanged. Its purpose is still unknown. The app still never sends it.
 - Whether the toy advertises while connected, and whether the image persists after
   disconnect.
 - Whether projected pixels are square.

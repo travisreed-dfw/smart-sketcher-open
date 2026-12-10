@@ -30,7 +30,7 @@ buttons and an SD card of built-in drawings, neither of which you need.
 | What | Value | |
 |---|---|---|
 | Advertised name | `smART_sketcher2.0` | [seen] |
-| Service | `0000FFE0-0000-1000-8000-00805F9B34FB` | [others] |
+| Service | `0000FFE0-0000-1000-8000-00805F9B34FB` (the only one) | [seen] |
 | Characteristic | `0000FFE3-0000-1000-8000-00805F9B34FB` | [seen] working |
 | Pairing / bonding | none | [seen] |
 
@@ -44,8 +44,8 @@ buttons and an SD card of built-in drawings, neither of which you need.
 - **Characteristic discovery.** One earlier Swift port reported that the firmware may
   not answer a generic "list all characteristics" request, and asks for `FFE3` by
   UUID first. Open Sketcher does the same, with the generic request as a fallback,
-  and it works. Which of the two requests succeeded was not recorded, so whether the
-  precaution is needed is [unknown].
+  and it works. A plain "list everything" request from a Mac also worked: it found
+  `FFE0` and, in it, `FFE3` (read, write without response, notify). [seen]
 - **Write type.** Write without response, if the characteristic offers it.
 - **Range** is good: it worked from across a room. [seen]
 
@@ -61,18 +61,50 @@ six parameter bytes. Unused bytes are zero.
 | `0x0F` | Set Brightness | `0F 00 00 00 00 00 LL HH` (value, low byte first) | [seen] |
 | `0x10` | Get Brightness | `10 00 00 00 00 00 00 00` | [seen] |
 | `0x20` | Get Display (LCD) Version | `20 00 00 00 00 00 00 00` | [seen] |
+| `0x02` | Start built-in lesson N | `02 00 00 00 00 00 LL HH` (lesson number, low byte first) | [seen] |
+| `0x05` | Next Step | `05 00 00 00 00 00 00 00` | [seen] |
+| `0x06` | Previous Step | `06 00 00 00 00 00 00 00` | [seen] |
+| `0x07` | Replay Steps | `07 00 00 00 00 00 00 00` | [seen] |
+| `0x08` | Get SD Id | `08 00 00 00 00 00 00 00` | [seen] |
+| `0x0B` | Get Animation Speed | `0B 00 00 00 00 00 00 00` | [seen] |
+| `0x0C` | Where Am I | `0C 00 00 00 00 00 00 00` | [seen] |
+| `0x0A` | Animation Speed Toggle | — | [others] |
 | `0x17` | Send Partial Image (x, y, width, height) | parameters not worked out by us | [others] |
-| `0x02`, `0x05`–`0x07`, `0x0A`–`0x0C` | Built-in exercises, step navigation, animation speed | — | [others] |
-| `0x08` | SD card id | — | [others] |
-| `0x15` | **Reset SD card. Do not send.** | — | [others] |
+| `0x15` | Reset SD Card. See below before sending. | `15 00 00 00 00 00 00 00` | [seen] |
 
 In Send Image, `0x50` is 80, the packet size the maker's own app is reported to use,
 and the `0x01` in the seventh byte is a mode. One earlier script uses mode `0x02` with
 120 rows and has trouble finishing; mode `0x01` with 128 rows works. [seen]
 
-**About `0x15`:** it is described as wiping or resetting the SD card that holds the
-toy's built-in drawings. Nobody has documented a way to put them back. Open Sketcher's
-code cannot even construct that command.
+**About `0x15`:** the earlier notes list it as "Reset SD Card (not tested! clone your
+SD card before testing!)". The owner of our projector chose to try it, twice. It
+answered `OK_21` and nothing we could measure changed: the card id, the number of
+lessons (66) and even the current lesson and step were the same afterwards, and
+lessons still started and stepped. To the eye the picture seemed to start over. So on
+our unit it did not wipe the card, but what it is for is still [unknown], one unit is
+not many, and the card is a proprietary cartridge that is not easy to copy first.
+Open Sketcher still never sends it and its code cannot construct it.
+
+## The built-in lessons
+
+The cartridge in the projector holds step-by-step drawing lessons, and the projector
+can be told to show them. All of this is [seen], from a Mac, on our one unit:
+
+| You send | It says | Meaning |
+|---|---|---|
+| Start lesson 1 | `OK_02_01_01_00_00_00` | Lesson 1, step 1 |
+| Next Step | `OK_05_01_02_00_00_00` | Lesson 1, step 2 |
+| Previous Step | `OK_06_01_01_00_00_00` | Back a step |
+| Replay Steps | `OK_07_01_02_00_00_00` | Lesson and step unchanged |
+| Where Am I | `OK_12_01_02_00_00_00` | Current lesson and step (`00_00` before any lesson) |
+| Get SD Id | `OK_08_00_41_00_00_00` | Matches the `SD_1_00_41` in the status line |
+| Get Animation Speed | `OK_11_00_00_00_00_00` | Speed 0 on our unit |
+
+- **Lesson numbers wrap around.** Our card has 66: asking for 100 gave lesson 34, 999
+  gave 9, and 0 gave 66.
+- Replies to these take about half a second, longer than the questions.
+- You do not need to know the card's file format: the projector reads its own card.
+- How many steps a lesson has, and what Next Step says at the end, is [unknown].
 
 ## What the projector says back
 
@@ -127,7 +159,7 @@ libraries split a long write for you; Apple's CoreBluetooth does not, and the da
 lost. Cut each row into packets of at most 80 bytes, or fewer if your link's maximum
 write length is smaller (20 on the smallest links). The projector treats what arrives
 as one stream of bytes, so where you cut does not matter. [seen] with rows cut into
-packets; the write length our devices negotiated was not recorded.
+packets. A Mac negotiated a maximum write length of 381 bytes.
 
 **Pacing.** We pause a fixed time between rows and do not wait for each `OK`. The
 earlier projects found the acknowledgements unreliable; on our projector they did
@@ -216,7 +248,8 @@ Good places to start if you want to find something new:
   the lesson above), and whether disconnecting shortens it.
 - Whether the picture stays up after you disconnect.
 - The lowest useful brightness value.
-- The built-in exercises and the SD card's contents and format.
+- What Reset SD Card (`0x15`) is actually for, and what Animation Speed Toggle does.
+- How many steps each built-in lesson has. The cartridge's contents and format.
 - Whether the projector ever reports an error, or only goes quiet.
 - Whether other units, or other firmware versions, behave the same.
 

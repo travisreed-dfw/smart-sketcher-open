@@ -405,7 +405,10 @@ row numbers, a circle) on a real projector. The M0 checklist, in order:
   long that takes has not been timed. No reset command is known. The app therefore
   writes nothing for a few seconds (4, a guess) after a picture is
   cut short.
-- Exercise/SD-card content format.
+- Exercise/SD-card content format. (Seen on hardware, 9 December 2026: the lesson
+  commands work without it. See docs/TINKERING.md, "The built-in lessons". Reset SD
+  Card was tried by the owner from outside the app and changed nothing measurable;
+  the app still never sends it.)
 
 ### 4.6 Image-prep reference for the Editor
 The CodekExplor web port already solved a problem specific to this toy: downscaling

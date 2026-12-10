@@ -59,6 +59,11 @@ everything else on this page is still to do, including any run on iPhone or iPad
 - A drawing made with a fine pen projected with lines about three pixels thick, for
   the same reason type had looked bold. Drawings now shrink the way text does; not
   yet confirmed on hardware.
+- Probed from the Mac with a throwaway tool outside the repository: the built-in
+  lesson commands work (start lesson, next, previous, replay, where am I), the card
+  holds 66 lessons, and Reset SD Card (sent twice at the owner's choice) answered
+  `OK_21` and changed nothing measurable. Service FFE0 is the only service; the Mac's
+  maximum write length was 381.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version
