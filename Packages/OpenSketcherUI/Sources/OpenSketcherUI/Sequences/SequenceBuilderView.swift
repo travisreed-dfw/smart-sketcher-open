@@ -33,7 +33,7 @@ struct SequenceBuilderView: View {
             Section {
                 if model.steps.isEmpty {
                     Text(tr("No steps yet. Add pictures, text or drawings from your Library."))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Palette.secondaryText)
                 }
                 ForEach(Array(model.steps.enumerated()), id: \.offset) { position, item in
                     stepRow(position: position, item: item)
@@ -74,7 +74,7 @@ struct SequenceBuilderView: View {
         HStack(spacing: 12) {
             Thumbnail(app: app, item: item).frame(width: 64)
             VStack(alignment: .leading, spacing: 2) {
-                Text(tr("Step %@", "\(position + 1)")).font(.subheadline).foregroundStyle(.secondary)
+                Text(tr("Step %@", "\(position + 1)")).font(.subheadline).foregroundStyle(Palette.secondaryText)
                 Text(item.name)
             }
             Spacer(minLength: 0)
@@ -118,7 +118,7 @@ struct StepPickerSheet: View {
         NavigationStack {
             Group {
                 if items.isEmpty {
-                    ContentUnavailableView(
+                    EmptyState(
                         tr("Nothing to Add"), systemImage: "photo.on.rectangle",
                         description: Text(tr("Add pictures, text or drawings to your Library first."))
                     )

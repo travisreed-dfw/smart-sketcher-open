@@ -4,10 +4,28 @@
     "error.generic" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Etwas ist schiefgegangen. Bitte versuche es erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Something went wrong. Please try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algo ha salido mal. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une erreur s’est produite. Veuillez réessayer."
           }
         }
       }
@@ -15,10 +33,28 @@
     "error.import.decodeFailed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Bild konnte nicht geöffnet werden. Möglicherweise ist es beschädigt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That image couldn’t be opened. It may be damaged."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo abrir esa imagen. Puede que esté dañada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d’ouvrir cette image. Elle est peut-être endommagée."
           }
         }
       }
@@ -26,10 +62,28 @@
     "error.import.dimensionsTooLarge" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Bild hat zu viele Pixel, um es sicher zu öffnen. Versuche es mit einer kleineren Version."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That image has too many pixels to open safely. Try a smaller version."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esa imagen tiene demasiados píxeles para abrirla de forma segura. Prueba con una versión más pequeña."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette image contient trop de pixels pour être ouverte en toute sécurité. Essayez une version plus petite."
           }
         }
       }
@@ -37,10 +91,28 @@
     "error.import.empty" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Datei ist leer."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That file is empty."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ese archivo está vacío."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce fichier est vide."
           }
         }
       }
@@ -48,10 +120,28 @@
     "error.import.fileTooLarge" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Datei ist zu groß. Bilder dürfen bis zu %lld MB groß sein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That file is too big. Images can be up to %lld MB."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ese archivo es demasiado grande. Las imágenes pueden ocupar hasta %lld MB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce fichier est trop volumineux. Les images peuvent peser jusqu’à %lld Mo."
           }
         }
       }
@@ -59,10 +149,28 @@
     "error.import.pdf" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDFs können nicht importiert werden. Sichere die Seite zuerst als Bild und importiere dann dieses."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "PDFs can’t be imported. Save the page as an image first, then import that."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los PDF no se pueden importar. Primero guarda la página como imagen y luego impórtala."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les PDF ne peuvent pas être importés. Enregistrez d’abord la page comme image, puis importez-la."
           }
         }
       }
@@ -70,10 +178,28 @@
     "error.import.svgInvalid" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese SVG-Datei konnte nicht gelesen werden. Möglicherweise ist sie beschädigt oder verwendet nicht unterstützte Funktionen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That SVG couldn’t be read. It may be damaged or use features that aren’t supported."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo leer ese SVG. Puede que esté dañado o que use funciones no compatibles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de lire ce SVG. Il est peut-être endommagé ou utilise des fonctions non prises en charge."
           }
         }
       }
@@ -81,10 +207,28 @@
     "error.import.svgRenderFailed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese SVG-Datei konnte nicht gezeichnet werden. Sichere sie als PNG und importiere dann diese Datei."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That SVG couldn’t be drawn. Try saving it as a PNG and importing that."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo dibujar ese SVG. Prueba a guardarlo como PNG e importar ese archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de dessiner ce SVG. Essayez de l’enregistrer au format PNG, puis d’importer ce fichier."
           }
         }
       }
@@ -92,10 +236,28 @@
     "error.import.svgTooLarge" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese SVG-Datei ist zu groß. SVG-Dateien dürfen bis zu %lld MB groß sein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That SVG is too big. SVG files can be up to %lld MB."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ese SVG es demasiado grande. Los archivos SVG pueden ocupar hasta %lld MB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce SVG est trop volumineux. Les fichiers SVG peuvent peser jusqu’à %lld Mo."
           }
         }
       }
@@ -103,10 +265,28 @@
     "error.import.unsupported" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Datei ist kein Bild, das Open Sketcher lesen kann."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That file isn’t an image Open Sketcher can read."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ese archivo no es una imagen que Open Sketcher pueda leer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce fichier n’est pas une image qu’Open Sketcher peut lire."
           }
         }
       }
@@ -114,10 +294,28 @@
     "error.inbox.empty" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Es gab nichts zu teilen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "There was nothing to share."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No había nada que compartir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il n’y avait rien à partager."
           }
         }
       }
@@ -125,10 +323,28 @@
     "error.library.duplicateTag" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du hast bereits einen Tag mit diesem Namen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "You already have a tag with that name."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya tienes una etiqueta con ese nombre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez déjà un tag portant ce nom."
           }
         }
       }
@@ -136,10 +352,28 @@
     "error.library.emptyName" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bitte gib einen Namen ein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Please enter a name."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Introduce un nombre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veuillez saisir un nom."
           }
         }
       }
@@ -147,10 +381,28 @@
     "error.library.featureUnavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Funktion ist in dieser Version nicht verfügbar."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That feature isn’t available in this version."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esa función no está disponible en esta versión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette fonctionnalité n’est pas disponible dans cette version."
           }
         }
       }
@@ -158,10 +410,28 @@
     "error.library.nothingToBuildUp" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für „Schritt für Schritt“ wird eine Zeichnung mit mindestens einem Strich benötigt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Step-by-step needs a drawing with at least one stroke."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para el paso a paso hace falta un dibujo con al menos un trazo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le pas-à-pas nécessite un dessin comportant au moins un trait."
           }
         }
       }
@@ -169,10 +439,28 @@
     "error.library.stepOutOfRange" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diesen Schritt gibt es nicht mehr."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That step no longer exists."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ese paso ya no existe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette étape n’existe plus."
           }
         }
       }
@@ -180,10 +468,28 @@
     "error.purchase.failed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Kauf wurde nicht abgeschlossen. Dir wurde nichts berechnet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The purchase didn’t go through. You have not been charged."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La compra no se ha completado. No se te ha cobrado nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’achat n’a pas abouti. Vous n’avez pas été débité."
           }
         }
       }
@@ -191,10 +497,28 @@
     "error.purchase.restoreFailed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Käufe konnten nicht wiederhergestellt werden. Prüfe, ob du im App Store angemeldet bist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Purchases couldn’t be restored. Check that you’re signed in to the App Store."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudieron restaurar las compras. Comprueba que hayas iniciado sesión en el App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de restaurer les achats. Vérifiez que vous êtes connecté à l’App Store."
           }
         }
       }
@@ -202,10 +526,28 @@
     "error.purchase.unavailable" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher Pro ist derzeit nicht verfügbar. Bitte versuche es später erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open Sketcher Pro isn’t available right now. Please try again later."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher Pro no está disponible en este momento. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open Sketcher Pro n’est pas disponible pour le moment. Veuillez réessayer plus tard."
           }
         }
       }
@@ -213,10 +555,28 @@
     "error.purchase.unverified" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der App Store konnte diesen Kauf nicht bestätigen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The App Store couldn’t confirm that purchase."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El App Store no pudo confirmar esa compra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’App Store n’a pas pu confirmer cet achat."
           }
         }
       }
@@ -224,10 +584,28 @@
     "error.render.failed" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Bild konnte nicht vorbereitet werden. Bitte versuche es erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The picture couldn’t be prepared. Please try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo preparar la imagen. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de préparer l’image. Veuillez réessayer."
           }
         }
       }
@@ -235,10 +613,28 @@
     "error.render.invalidDrawing" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Zeichnung konnte nicht geöffnet werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This drawing couldn’t be opened."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo abrir este dibujo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d’ouvrir ce dessin."
           }
         }
       }
@@ -246,10 +642,28 @@
     "error.render.missingContent" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Bild dieses Objekts fehlt. Es kann daher weder angezeigt noch gesendet werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This item’s picture is missing, so it can’t be shown or sent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Falta la imagen de este ítem, así que no se puede mostrar ni enviar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’image de cet élément est manquante : il ne peut être ni affiché ni envoyé."
           }
         }
       }
@@ -257,10 +671,28 @@
     "name.buildUpSequence" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – Schritt für Schritt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ – step by step"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – paso a paso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – pas à pas"
           }
         }
       }
@@ -268,10 +700,28 @@
     "name.buildUpStep" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – Schritt %lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ – step %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – paso %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ – étape %lld"
           }
         }
       }
@@ -279,10 +729,28 @@
     "name.copy" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ Kopie"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ copy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ copia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ copie"
           }
         }
       }
@@ -290,10 +758,28 @@
     "name.drawing" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeichnung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drawing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dibujo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dessin"
           }
         }
       }
@@ -301,9 +787,27 @@
     "name.image" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bild"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
+            "value" : "Image"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
             "value" : "Image"
           }
         }
@@ -312,10 +816,28 @@
     "name.sequence" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sequenz"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sequence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Secuencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Séquence"
           }
         }
       }
@@ -323,10 +845,28 @@
     "name.text" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Text"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Texte"
           }
         }
       }

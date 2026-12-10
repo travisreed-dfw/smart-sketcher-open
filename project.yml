@@ -118,6 +118,20 @@ targets:
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
 
+  # End-to-end walk through demo mode on iOS, with the accessibility audit.
+  OpenSketcherUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: OpenSketcher
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).opensketcher.uitests
+        TEST_TARGET_NAME: OpenSketcher
+
 schemes:
   OpenSketcher:
     build:
@@ -130,6 +144,8 @@ schemes:
       storeKitConfiguration: App/Store.storekit
     test:
       config: Debug
+      targets:
+        - OpenSketcherUITests
     profile:
       config: Release
     analyze:

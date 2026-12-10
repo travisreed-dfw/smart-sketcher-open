@@ -50,31 +50,32 @@ struct LibraryView: View {
 
     var body: some View {
         let items = model.items
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 20) {
-                if showsCollections, model.offersSequences {
-                    NavigationLink(value: Route.sequences) {
-                        Label(tr("Sequences"), systemImage: "list.number")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 6)
-                    }
-                    .buttonStyle(.bordered)
-                }
-                if layout == .albums {
-                    albums
-                } else {
-                    LazyVGrid(columns: columns, spacing: 20) {
-                        ForEach(items, id: \.id) { item in
-                            cell(item)
-                        }
-                    }
-                }
-            }
-            .padding()
-        }
-        .overlay {
+        Group {
             if items.isEmpty, layout == .grid {
                 emptyState
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 20) {
+                        if showsCollections, model.offersSequences {
+                            NavigationLink(value: Route.sequences) {
+                                Label(tr("Sequences"), systemImage: "list.number")
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.vertical, 6)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                        if layout == .albums {
+                            albums
+                        } else {
+                            LazyVGrid(columns: columns, spacing: 20) {
+                                ForEach(items, id: \.id) { item in
+                                    cell(item)
+                                }
+                            }
+                        }
+                    }
+                    .padding()
+                }
             }
         }
         .overlay(alignment: .bottom) {
@@ -136,9 +137,9 @@ struct LibraryView: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .newText:
-                NavigationStack { TextToolView(app: app, item: nil) }
+                NavigationStack { TextToolView(app: app, item: nil).toolbar { closeButton } }
             case .newDrawing:
-                NavigationStack { DrawingCanvasView(app: app, item: nil) }
+                NavigationStack { DrawingCanvasView(app: app, item: nil).toolbar { closeButton } }
             case .tags(let ids):
                 TagsSheet(app: app, items: ids.compactMap(app.library.item(id:)))
             case .camera:
@@ -172,6 +173,12 @@ struct LibraryView: View {
             Button(tr("Cancel"), role: .cancel) {}
         } message: {
             Text(tr("This opens a website in your browser. Pictures there belong to their creators and are generally for personal use. Save one, then add it here from Photos or Files, or share it to Open Sketcher."))
+        }
+    }
+
+    private var closeButton: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(tr("Close")) { sheet = nil }
         }
     }
 
@@ -255,7 +262,7 @@ struct LibraryView: View {
     // MARK: Empty
 
     private var emptyState: some View {
-        ContentUnavailableView {
+        EmptyState {
             Label(
                 model.searchText.isEmpty ? tr("Nothing Here Yet") : tr("No Results"),
                 systemImage: model.searchText.isEmpty ? "photo.on.rectangle.angled" : "magnifyingglass"
@@ -266,10 +273,8 @@ struct LibraryView: View {
                 : tr("Try a different name or tag."))
         } actions: {
             if model.searchText.isEmpty, !model.favouritesOnly, model.scope != .favourites {
-                VStack(spacing: 10) {
-                    addActions
-                }
-                .buttonStyle(.bordered)
+                addActions
+                    .buttonStyle(WideButtonStyle())
             }
         }
     }
@@ -412,11 +417,11 @@ private struct AlbumCell: View {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.background.secondary)
                     .aspectRatio(RenderPipeline.frameAspect, contentMode: .fit)
-                    .overlay { Image(systemName: "tag").font(.title).foregroundStyle(.secondary) }
+                    .overlay { Image(systemName: "tag").font(.title).foregroundStyle(Palette.secondaryText) }
                     .accessibilityHidden(true)
             }
             Text(name).font(.subheadline.weight(.semibold)).lineLimit(2)
-            Text(tr("Items: %@", "\(items.count)")).font(.footnote).foregroundStyle(.secondary)
+            Text(tr("Items: %@", "\(items.count)")).font(.footnote).foregroundStyle(Palette.secondaryText)
         }
         .contentShape(.rect)
         .accessibilityElement(children: .ignore)

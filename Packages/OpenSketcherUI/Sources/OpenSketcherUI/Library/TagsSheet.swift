@@ -34,7 +34,7 @@ struct TagsSheet: View {
                             row(tag)
                         }
                     } footer: {
-                        Text(tr("Tags show up as albums. Deleting a tag keeps its items."))
+                        Text(tr("Tags show up as albums. Deleting a tag keeps its items.")).footnoteStyle()
                     }
                 }
             }
@@ -82,7 +82,7 @@ struct TagsSheet: View {
                 if applied {
                     Image(systemName: "checkmark")
                         .fontWeight(.semibold)
-                        .foregroundStyle(.tint)
+                        .foregroundStyle(Palette.accent)
                         .accessibilityHidden(true)
                 }
             }

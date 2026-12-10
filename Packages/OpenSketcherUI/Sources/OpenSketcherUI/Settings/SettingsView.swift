@@ -81,10 +81,10 @@ public struct SettingsView: View {
                             .foregroundStyle(.primary)
                         Spacer()
                         if isActive {
-                            Text(tr("Active")).foregroundStyle(.secondary)
+                            Text(tr("Active")).foregroundStyle(Palette.secondaryText)
                             Image(systemName: "checkmark")
                                 .fontWeight(.semibold)
-                                .foregroundStyle(.tint)
+                                .foregroundStyle(Palette.accent)
                                 .accessibilityHidden(true)
                         }
                     }
@@ -109,7 +109,7 @@ public struct SettingsView: View {
         } header: {
             Text(tr("Projectors"))
         } footer: {
-            Text(tr("The app sends to one projector at a time. Forgetting a projector only removes it from this list."))
+            Text(tr("The app sends to one projector at a time. Forgetting a projector only removes it from this list.")).footnoteStyle()
         }
     }
 
@@ -140,7 +140,7 @@ public struct SettingsView: View {
         } header: {
             Text(tr("Sending"))
         } footer: {
-            Text(tr("Careful is slower but can help if pictures arrive scrambled or transfers stall."))
+            Text(tr("Careful is slower but can help if pictures arrive scrambled or transfers stall.")).footnoteStyle()
         }
     }
 
@@ -177,7 +177,7 @@ public struct SettingsView: View {
                 }
                 .accessibilityHint(tr("Opens a website in your browser"))
             }
-            LabeledContent(tr("Version"), value: Self.version)
+            InfoRow(tr("Version"), value: Self.version)
                 .contentShape(.rect)
                 .onTapGesture {
                     // The hidden Developer screen (SPEC §11.3); never in App Store builds.
@@ -206,7 +206,7 @@ public struct SettingsView: View {
         Section {
             Button(tr("Delete All Data"), role: .destructive) { isConfirmingDelete = true }
         } footer: {
-            Text(tr("Everything is stored only on this device. Deleting the app also deletes it."))
+            Text(tr("Everything is stored only on this device. Deleting the app also deletes it.")).footnoteStyle()
         }
     }
 }
@@ -231,11 +231,11 @@ struct AppearanceSection: View {
             }
         } else if app.pro.showsProOffer, app.flags[.appearanceLock] {
             Section {
-                LabeledContent(tr("Appearance"), value: tr("Light"))
+                InfoRow(tr("Appearance"), value: tr("Light"))
             } header: {
                 Text(tr("Appearance"))
             } footer: {
-                Text(tr("Pro adds Dark and Match Device."))
+                Text(tr("Pro adds Dark and Match Device.")).footnoteStyle()
             }
         }
     }
@@ -298,7 +298,6 @@ struct IconPickerSection: View {
             }
         }
         .buttonStyle(.plain)
-        .disabled(!app.pro.canChooseIcon)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(tr("%@ icon", "\(title)"))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)

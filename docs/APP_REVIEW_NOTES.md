@@ -15,10 +15,10 @@ have, so the app includes a demo mode that makes every screen usable without it.
 **How to review without the projector**
 
 1. Open the app and go to **Projector**.
-2. Tap **Try without a projector**. This connects the app to an on-screen virtual
+2. Tap **Try Without a Projector**. This connects the app to an on-screen virtual
    projector.
-3. Go to **Library**, tap **Add**, and import a photo (or create a text item or a
-   drawing).
+3. Go to **Library**, tap **Add** (the + button), and choose **Photos**, **New Text**
+   or **New Drawing**.
 4. Open the item and tap **Send to Projector**. The transfer runs exactly as it would
    to the real device, with progress and Cancel, and the virtual projector shows the
    image the hardware would receive, at its real resolution (160 × 128).
@@ -74,7 +74,7 @@ https://github.com/travisreed-dfw/smart-sketcher-open
 - [ ] `demoMode` feature flag is on in the Release configuration.
 - [ ] Bundle id prefix changed from the `com.example` placeholder
       (`Config/Base.xcconfig`); App Group registered.
-- [ ] Icon artwork approved by the owner (`Design/AppIcons`).
+- [x] Icon artwork approved by the owner (`Design/AppIcons`).
 - [ ] "Open Sketcher" reserved as the app name in App Store Connect.
 - [ ] `pro.lifetime` created in App Store Connect: non-consumable, $4.99, Family
       Sharing on, submitted with the build.
@@ -88,5 +88,7 @@ https://github.com/travisreed-dfw/smart-sketcher-open
       "not affiliated with or endorsed by Flycatcher" line.
 - [ ] Spanish, French and German text reviewed, or still described as AI-drafted in the
       README.
+- [ ] Manual accessibility pass (SPEC §3.6): VoiceOver, largest text size, Increase
+      Contrast, keyboard only, on iPhone, iPad and Mac.
 - [ ] Per-release hardware checklist (docs/HARDWARE_CHECKLIST.md) ticked off in the
       release pull request.

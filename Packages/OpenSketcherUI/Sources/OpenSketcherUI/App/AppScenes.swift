@@ -84,6 +84,7 @@ public struct SettingsWindow: View {
             SettingsView(app: app)
         }
         .frame(minWidth: 520, minHeight: 560)
+        .tint(Palette.accent)
         .preferredColorScheme(app.pro.resolvedAppearance.colorScheme)
     }
 }

@@ -154,7 +154,7 @@ struct EditorView: View {
         } header: {
             Text(tr("Position")).accessibilityAddTraits(.isHeader)
         } footer: {
-            Text(tr("You can also drag the preview to move the picture and pinch to zoom."))
+            Text(tr("You can also drag the preview to move the picture and pinch to zoom.")).footnoteStyle()
         }
     }
 
@@ -197,12 +197,12 @@ struct EditorView: View {
                 value: model.binding(\.lineThickness),
                 in: EditRecipe.lineThicknessRange
             ) {
-                LabeledContent(tr("Line Thickness"), value: model.recipe.lineThickness.formatted(.number.sign(strategy: .always(includingZero: false))))
+                InfoRow(tr("Line Thickness"), value: model.recipe.lineThickness.formatted(.number.sign(strategy: .always(includingZero: false))))
             }
         } header: {
             Text(tr("Trace")).accessibilityAddTraits(.isHeader)
         } footer: {
-            Text(tr("Trace Mode turns a photo into line art that is easier to trace."))
+            Text(tr("Trace Mode turns a photo into line art that is easier to trace.")).footnoteStyle()
         }
     }
 

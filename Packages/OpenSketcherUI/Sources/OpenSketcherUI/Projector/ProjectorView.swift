@@ -43,17 +43,18 @@ public struct ProjectorView: View {
     // MARK: No projector yet
 
     private var emptyState: some View {
-        ContentUnavailableView {
+        EmptyState {
             Label(tr("No Projector Yet"), systemImage: "videoprojector")
         } description: {
             Text(tr("Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings."))
         } actions: {
             Button(tr("Find My Projector")) { isFindingProjector = true }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
             if model.canOfferDemo {
                 Button(tr("Try Without a Projector")) {
                     Task { await model.startDemo() }
                 }
+                .secondaryButton()
             }
         }
     }
@@ -70,13 +71,13 @@ public struct ProjectorView: View {
                 } header: {
                     Text(tr("Virtual Projector"))
                 } footer: {
-                    Text(tr("This is a stand-in for a real projector. Anything you send appears here."))
+                    Text(tr("This is a stand-in for a real projector. Anything you send appears here.")).footnoteStyle()
                 }
             }
 
             Section {
-                LabeledContent(tr("Name"), value: model.activeProjector?.name ?? "")
-                LabeledContent(tr("Status")) { statusLabel }
+                InfoRow(tr("Name"), value: model.activeProjector?.name ?? "")
+                InfoRow(tr("Status"), value: status.text, systemImage: status.symbol)
                 if let progress = model.sendProgress {
                     ProgressView(value: progress) { Text(tr("Sending…")) }
                     Button(tr("Cancel"), role: .cancel) { model.cancelSend() }
@@ -93,9 +94,12 @@ public struct ProjectorView: View {
                     Task { await model.resend() }
                 }
                 .disabled(model.lastSentFrame == nil || model.sendProgress != nil)
-                Menu(tr("Clear Projector"), systemImage: "rectangle.dashed") {
+                Menu {
                     Button(tr("White")) { Task { await model.clear(to: .white) } }
                     Button(tr("Black")) { Task { await model.clear(to: .black) } }
+                } label: {
+                    Label(tr("Clear Projector"), systemImage: "rectangle.dashed")
+                        .foregroundStyle(Palette.accent)
                 }
                 .disabled(model.sendProgress != nil)
             }
@@ -113,10 +117,10 @@ public struct ProjectorView: View {
             if model.systemVersion != nil || model.lcdVersion != nil {
                 Section(tr("About This Projector")) {
                     if let version = model.systemVersion {
-                        LabeledContent(tr("System Version"), value: version)
+                        InfoRow(tr("System Version"), value: version)
                     }
                     if let version = model.lcdVersion {
-                        LabeledContent(tr("Display Version"), value: version)
+                        InfoRow(tr("Display Version"), value: version)
                     }
                 }
             }
@@ -129,7 +133,7 @@ public struct ProjectorView: View {
                 }
             } footer: {
                 if !model.isDemo {
-                    Text(tr("The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done."))
+                    Text(tr("The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done.")).footnoteStyle()
                 }
             }
         }
@@ -139,13 +143,14 @@ public struct ProjectorView: View {
         }
     }
 
-    @ViewBuilder private var statusLabel: some View {
+    /// Status is words and a symbol, never colour alone (SPEC §3.6).
+    private var status: (text: String, symbol: String) {
         switch model.connection {
-        case .disconnected: Text(tr("Not Connected"))
-        case .connecting: Text(tr("Connecting…"))
-        case .connected: Text(tr("Connected"))
-        case .sending: Text(tr("Sending…"))
-        case .failed: Text(tr("Couldn't Connect"))
+        case .disconnected: (tr("Not Connected"), "circle")
+        case .connecting: (tr("Connecting…"), "circle.dotted")
+        case .connected: (tr("Connected"), "checkmark.circle.fill")
+        case .sending: (tr("Sending…"), "arrow.up.circle")
+        case .failed: (tr("Couldn't Connect"), "exclamationmark.triangle.fill")
         }
     }
 }
@@ -179,7 +184,7 @@ struct FindProjectorSheet: View {
                 Section {
                     EmptyView()
                 } footer: {
-                    Text(tr("Not showing up? Make sure the projector is switched on, and close any other app that's connected to it."))
+                    Text(tr("Not showing up? Make sure the projector is switched on, and close any other app that's connected to it.")).footnoteStyle()
                 }
             }
             .navigationTitle(tr("Find My Projector"))

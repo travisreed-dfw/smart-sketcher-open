@@ -1,11 +1,138 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "A Swift/CoreBluetooth port that showed the protocol works through CoreBluetooth and surfaced a characteristic-discovery quirk specific to this device.": {},
-    "A Web Bluetooth port whose image-preparation approach informed our editor.": {},
-    "A one-time purchase that adds dark mode, a choice of app icons and a Pro badge. Everything that sends pictures to your projector is free, and always will be.": {},
-    "A sequence is a set of pictures you step through one at a time, like a drawing lesson.": {},
-    "About": {},
+    "%@ icon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Symbol „%@“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Icono %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Icône %@"
+          }
+        }
+      }
+    },
+    "A Swift/CoreBluetooth port that showed the protocol works through CoreBluetooth and surfaced a characteristic-discovery quirk specific to this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eine Swift/CoreBluetooth-Portierung, die gezeigt hat, dass das Protokoll über CoreBluetooth funktioniert, und eine Eigenheit dieses Geräts bei der Erkennung von Characteristics aufgedeckt hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una adaptación a Swift/CoreBluetooth que demostró que el protocolo funciona con CoreBluetooth y sacó a la luz una peculiaridad de este dispositivo al detectar características."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un portage Swift/CoreBluetooth qui a montré que le protocole fonctionne avec CoreBluetooth et a révélé une particularité de cet appareil lors de la découverte des caractéristiques."
+          }
+        }
+      }
+    },
+    "A Web Bluetooth port whose image-preparation approach informed our editor.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eine Web Bluetooth-Portierung, deren Ansatz zur Bildaufbereitung unseren Editor geprägt hat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una adaptación a Web Bluetooth cuya forma de preparar las imágenes inspiró nuestro editor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un portage Web Bluetooth dont la méthode de préparation des images a inspiré notre éditeur."
+          }
+        }
+      }
+    },
+    "A one-time purchase that adds dark mode, a choice of app icons and a Pro badge. Everything that sends pictures to your projector is free, and always will be.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ein einmaliger Kauf, der den Dunkelmodus, eine Auswahl an App-Symbolen und ein Pro-Abzeichen hinzufügt. Alles, was Bilder an deinen Projektor sendet, ist kostenlos und bleibt es auch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una compra única que añade el modo oscuro, varios iconos de la app para elegir y una insignia Pro. Todo lo que sirve para enviar imágenes a tu proyector es gratis y siempre lo será."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un achat unique qui ajoute le mode sombre, un choix d’icônes d’app et un badge Pro. Tout ce qui sert à envoyer des images à votre projecteur est gratuit et le restera toujours."
+          }
+        }
+      }
+    },
+    "A sequence is a set of pictures you step through one at a time, like a drawing lesson.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eine Sequenz ist eine Reihe von Bildern, die du nacheinander durchgehst – wie eine Zeichenstunde."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una secuencia es un conjunto de imágenes que recorres una a una, como una clase de dibujo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Une séquence est une série d’images que vous parcourez une par une, comme une leçon de dessin."
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Info"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acerca de"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "À propos"
+          }
+        }
+      }
+    },
     "About This Projector": {
       "localizations": {
         "de": {
@@ -28,28 +155,534 @@
         }
       }
     },
-    "Active": {},
-    "Add": {},
-    "Add Another Projector": {},
-    "Add Steps": {},
-    "Add a picture, type some words or make a drawing, then send it to your projector.": {},
-    "Add pictures, text or drawings to your Library first.": {},
-    "Add some steps to this sequence first.": {},
-    "Add to Favourites": {},
-    "Adding…": {},
-    "Adds a picture, text, drawing or sequence": {},
-    "Adds this tag": {},
-    "Adjust": {},
-    "Albums": {},
-    "Alignment": {},
-    "All Items": {},
-    "All data deleted.": {},
-    "Always Dark": {},
-    "Always Light": {},
-    "App Icon": {},
-    "Appearance": {},
-    "Back": {},
-    "Background Colour": {},
+    "Active": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aktiv"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Activo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Actif"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter"
+          }
+        }
+      }
+    },
+    "Add Another Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weiteren Projektor hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir otro proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter un autre projecteur"
+          }
+        }
+      }
+    },
+    "Add Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter des étapes"
+          }
+        }
+      }
+    },
+    "Add a picture, type some words or make a drawing, then send it to your projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Füge ein Bild hinzu, schreibe ein paar Wörter oder male eine Zeichnung und sende sie an deinen Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añade una imagen, escribe unas palabras o haz un dibujo y envíalo a tu proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoutez une image, écrivez quelques mots ou faites un dessin, puis envoyez-le à votre projecteur."
+          }
+        }
+      }
+    },
+    "Add pictures, text or drawings to your Library first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Füge zuerst Bilder, Text oder Zeichnungen zu deiner Bibliothek hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primero añade imágenes, texto o dibujos a tu biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoutez d’abord des images, du texte ou des dessins à votre bibliothèque."
+          }
+        }
+      }
+    },
+    "Add some steps to this sequence first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Füge dieser Sequenz zuerst ein paar Schritte hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primero añade algunos pasos a esta secuencia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoutez d’abord quelques étapes à cette séquence."
+          }
+        }
+      }
+    },
+    "Add to Favourites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu Favoriten hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir a favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter aux favoris"
+          }
+        }
+      }
+    },
+    "Added to your Library: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zur Bibliothek hinzugefügt: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadidos a tu biblioteca: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoutés à votre bibliothèque : %@"
+          }
+        }
+      }
+    },
+    "Adding…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hinzufügen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadiendo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajout…"
+          }
+        }
+      }
+    },
+    "Adds a picture, text, drawing or sequence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fügt ein Bild, einen Text, eine Zeichnung oder eine Sequenz hinzu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añade una imagen, un texto, un dibujo o una secuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoute une image, du texte, un dessin ou une séquence"
+          }
+        }
+      }
+    },
+    "Adds this tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fügt diesen Tag hinzu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añade esta etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajoute ce tag"
+          }
+        }
+      }
+    },
+    "Adjust": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anpassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajustar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajuster"
+          }
+        }
+      }
+    },
+    "Album %@, items: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Album %@, Objekte: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Álbum %@, ítems: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Album %@, éléments : %@"
+          }
+        }
+      }
+    },
+    "Albums": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Álbumes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Albums"
+          }
+        }
+      }
+    },
+    "Alignment": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ausrichtung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alineación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alignement"
+          }
+        }
+      }
+    },
+    "All Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle Objekte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos los ítems"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tous les éléments"
+          }
+        }
+      }
+    },
+    "All data deleted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle Daten wurden gelöscht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se han eliminado todos los datos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toutes les données ont été supprimées."
+          }
+        }
+      }
+    },
+    "Always Dark": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Immer dunkel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siempre oscuro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toujours sombre"
+          }
+        }
+      }
+    },
+    "Always Light": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Immer hell"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siempre claro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toujours clair"
+          }
+        }
+      }
+    },
+    "App Icon": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "App-Symbol"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Icono de la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Icône de l’app"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erscheinungsbild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aspecto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apparence"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zurück"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Atrás"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "Background Colour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hintergrundfarbe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Color de fondo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couleur d’arrière-plan"
+          }
+        }
+      }
+    },
     "Black": {
       "localizations": {
         "de": {
@@ -94,8 +727,50 @@
         }
       }
     },
-    "Bluetooth is used only to find your projector and send pictures to it.": {},
-    "Bold": {},
+    "Bluetooth is used only to find your projector and send pictures to it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bluetooth wird nur verwendet, um deinen Projektor zu finden und Bilder an ihn zu senden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bluetooth solo se usa para encontrar tu proyector y enviarle imágenes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le Bluetooth sert uniquement à trouver votre projecteur et à lui envoyer des images."
+          }
+        }
+      }
+    },
+    "Bold": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Negrita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gras"
+          }
+        }
+      }
+    },
     "Brightness": {
       "localizations": {
         "de": {
@@ -118,9 +793,72 @@
         }
       }
     },
-    "Bring in a picture, type some words or make a drawing.": {},
-    "Bubblegum": {},
-    "Camera": {},
+    "Bring in a picture, type some words or make a drawing.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hol dir ein Bild, schreibe ein paar Wörter oder male eine Zeichnung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trae una imagen, escribe unas palabras o haz un dibujo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Importez une image, écrivez quelques mots ou faites un dessin."
+          }
+        }
+      }
+    },
+    "Bubblegum": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaugummi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chicle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chewing-gum"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kamera"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cámara"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Appareil photo"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "de": {
@@ -143,11 +881,116 @@
         }
       }
     },
-    "Cancel sending": {},
-    "Careful": {},
-    "Careful is slower but can help if pictures arrive scrambled or transfers stall.": {},
-    "Centre": {},
-    "Chalkboard": {},
+    "Cancel sending": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Senden abbrechen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancelar envío"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Annuler l’envoi"
+          }
+        }
+      }
+    },
+    "Careful": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vorsichtig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuidadosa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prudente"
+          }
+        }
+      }
+    },
+    "Careful is slower but can help if pictures arrive scrambled or transfers stall.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "„Vorsichtig“ ist langsamer, kann aber helfen, wenn Bilder durcheinander ankommen oder Übertragungen ins Stocken geraten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuidadosa es más lenta, pero puede ayudar si las imágenes llegan revueltas o las transferencias se detienen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prudente est plus lente, mais peut aider si les images arrivent brouillées ou si les transferts s’interrompent."
+          }
+        }
+      }
+    },
+    "Centre": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zentriert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Centro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Centre"
+          }
+        }
+      }
+    },
+    "Chalkboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kreidetafel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pizarra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tableau noir"
+          }
+        }
+      }
+    },
     "Changes apply to this device only and are not available in App Store builds.": {
       "localizations": {
         "de": {
@@ -170,9 +1013,72 @@
         }
       }
     },
-    "Choose a projector first. Open the Projector tab to find yours, or try the app without one.": {},
-    "Chosen": {},
-    "Clear Drawing": {},
+    "Choose a projector first. Open the Projector tab to find yours, or try the app without one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle zuerst einen Projektor. Öffne den Tab „Projektor“, um deinen zu finden, oder probiere die App ohne Projektor aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Primero elige un proyector. Abre la pestaña Proyector para encontrar el tuyo o prueba la app sin proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez d’abord un projecteur. Ouvrez l’onglet Projecteur pour trouver le vôtre, ou essayez l’app sans projecteur."
+          }
+        }
+      }
+    },
+    "Chosen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ausgewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elegido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisi"
+          }
+        }
+      }
+    },
+    "Clear Drawing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichnung löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Borrar dibujo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Effacer le dessin"
+          }
+        }
+      }
+    },
     "Clear Projector": {
       "localizations": {
         "de": {
@@ -195,7 +1101,50 @@
         }
       }
     },
-    "Clear the whole drawing?": {},
+    "Clear the whole drawing?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die ganze Zeichnung löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Borrar todo el dibujo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Effacer tout le dessin ?"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schließen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fermer"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "de": {
@@ -284,7 +1233,28 @@
         }
       }
     },
-    "Contrast": {},
+    "Contrast": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kontrast"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contraste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contraste"
+          }
+        }
+      }
+    },
     "Couldn't Connect": {
       "localizations": {
         "de": {
@@ -351,15 +1321,270 @@
         }
       }
     },
-    "Default": {},
-    "Delete": {},
-    "Delete All Data": {},
-    "Delete Sequence": {},
-    "Delete Tag": {},
-    "Delete everything in your Library? Pictures, text, drawings, sequences and tags are removed from this device. This can't be undone.": {},
-    "Delete this sequence?": {},
-    "Delete this tag? Its items stay in your Library.": {},
-    "Detail": {},
+    "Default": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Standard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Por omisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Par défaut"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete %@ items? This can't be undone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ Objekte löschen? Dies kann nicht widerrufen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar %@ ítems? Esta acción no se puede deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer %@ éléments ? Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "Delete All Data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle Daten löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar todos los datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer toutes les données"
+          }
+        }
+      }
+    },
+    "Delete Sequence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sequenz löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar secuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer la séquence"
+          }
+        }
+      }
+    },
+    "Delete Tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tag löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminar etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer le tag"
+          }
+        }
+      }
+    },
+    "Delete everything in your Library? Pictures, text, drawings, sequences and tags are removed from this device. This can't be undone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles in deiner Bibliothek löschen? Bilder, Texte, Zeichnungen, Sequenzen und Tags werden von diesem Gerät entfernt. Dies kann nicht rückgängig gemacht werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar todo lo que hay en tu biblioteca? Las imágenes, los textos, los dibujos, las secuencias y las etiquetas se eliminarán de este dispositivo. Esta acción no se puede deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer tout le contenu de votre bibliothèque ? Les images, textes, dessins, séquences et tags seront supprimés de cet appareil. Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "Delete this sequence?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Sequenz löschen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar esta secuencia?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer cette séquence ?"
+          }
+        }
+      }
+    },
+    "Delete this tag? Its items stay in your Library.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diesen Tag löschen? Seine Objekte bleiben in deiner Bibliothek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar esta etiqueta? Sus ítems seguirán en tu biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer ce tag ? Ses éléments restent dans votre bibliothèque."
+          }
+        }
+      }
+    },
+    "Delete “%@”? This can't be undone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "„%@“ löschen? Dies kann nicht widerrufen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Eliminar “%@”? Esta acción no se puede deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimer « %@ » ? Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "Deleted: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gelöscht: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eliminados: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Supprimés : %@"
+          }
+        }
+      }
+    },
+    "Detail": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Details"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Detalle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Détail"
+          }
+        }
+      }
+    },
     "Disconnect": {
       "localizations": {
         "de": {
@@ -404,14 +1629,182 @@
         }
       }
     },
-    "Done": {},
-    "Draw with a finger or Apple Pencil. To make something without drawing, use the Text tool.": {},
-    "Drawing": {},
-    "Drawing canvas": {},
-    "Drawing cleared": {},
-    "Drawings can be edited on iPhone and iPad. On the Mac you can view, tag and send them.": {},
-    "Duplicate": {},
-    "Edit": {},
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fertig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Draw with a finger or Apple Pencil. To make something without drawing, use the Text tool.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichne mit dem Finger oder dem Apple Pencil. Wenn du etwas ohne Zeichnen erstellen möchtest, verwende das Textwerkzeug."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dibuja con el dedo o con el Apple Pencil. Para crear algo sin dibujar, usa la herramienta Texto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dessinez avec le doigt ou l’Apple Pencil. Pour créer quelque chose sans dessiner, utilisez l’outil Texte."
+          }
+        }
+      }
+    },
+    "Drawing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichnung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dibujo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dessin"
+          }
+        }
+      }
+    },
+    "Drawing canvas": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichenfläche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lienzo de dibujo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zone de dessin"
+          }
+        }
+      }
+    },
+    "Drawing cleared": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichnung gelöscht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dibujo borrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dessin effacé"
+          }
+        }
+      }
+    },
+    "Drawings can be edited on iPhone and iPad. On the Mac you can view, tag and send them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeichnungen können auf dem iPhone und iPad bearbeitet werden. Auf dem Mac kannst du sie ansehen, mit Tags versehen und senden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los dibujos se pueden editar en el iPhone y el iPad. En el Mac puedes verlos, etiquetarlos y enviarlos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les dessins peuvent être modifiés sur iPhone et iPad. Sur Mac, vous pouvez les afficher, leur ajouter des tags et les envoyer."
+          }
+        }
+      }
+    },
+    "Duplicate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Duplizieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Duplicar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dupliquer"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bearbeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Editar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Modifier"
+          }
+        }
+      }
+    },
     "End Demo": {
       "localizations": {
         "de": {
@@ -478,11 +1871,116 @@
         }
       }
     },
-    "Everything is stored only on this device. Deleting the app also deletes it.": {},
-    "Everything stays on this device. No account, no tracking.": {},
-    "Favourite": {},
-    "Favourites": {},
-    "Favourites Only": {},
+    "Everything is stored only on this device. Deleting the app also deletes it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles wird nur auf diesem Gerät gespeichert. Wenn du die App löschst, wird auch alles andere gelöscht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todo se guarda únicamente en este dispositivo. Si eliminas la app, también se elimina."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout est stocké uniquement sur cet appareil. Supprimer l’app supprime aussi ces données."
+          }
+        }
+      }
+    },
+    "Everything stays on this device. No account, no tracking.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles bleibt auf diesem Gerät. Kein Account, kein Tracking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todo se queda en este dispositivo. Sin cuenta y sin rastreo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout reste sur cet appareil. Pas de compte, pas de suivi."
+          }
+        }
+      }
+    },
+    "Favourite": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favori"
+          }
+        }
+      }
+    },
+    "Favourites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favoriten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favoris"
+          }
+        }
+      }
+    },
+    "Favourites Only": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nur Favoriten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Solo favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favoris uniquement"
+          }
+        }
+      }
+    },
     "Feature Flags": {
       "localizations": {
         "de": {
@@ -505,11 +2003,116 @@
         }
       }
     },
-    "Files": {},
-    "Fill": {},
-    "Fill the Frame": {},
-    "Filled": {},
-    "Find Clipart Online": {},
+    "Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Archivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fichiers"
+          }
+        }
+      }
+    },
+    "Fill": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Füllen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rellenar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Remplir"
+          }
+        }
+      }
+    },
+    "Fill the Frame": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rahmen füllen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rellenar el marco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Remplir le cadre"
+          }
+        }
+      }
+    },
+    "Filled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gefüllt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rellenas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pleines"
+          }
+        }
+      }
+    },
+    "Find Clipart Online": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cliparts online suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar dibujos en internet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trouver des cliparts en ligne"
+          }
+        }
+      }
+    },
     "Find My Projector": {
       "localizations": {
         "de": {
@@ -554,32 +2157,622 @@
         }
       }
     },
-    "Finding Clipart": {},
-    "Fit": {},
-    "Fit Whole Picture": {},
-    "Fit shows the whole picture. Fill covers the whole frame and crops what overhangs.": {},
-    "Flip Horizontally": {},
-    "Flip Vertically": {},
-    "Font": {},
-    "Forget": {},
-    "Forget This Projector": {},
-    "Get Pro": {},
-    "Get Started": {},
-    "Goes back to the first step and sends it to the projector.": {},
-    "Gold": {},
-    "Grape": {},
-    "Grid": {},
-    "Handwriting": {},
-    "Heavy": {},
-    "Image": {},
-    "Includes Family Sharing": {},
-    "Invert Colours": {},
-    "Left": {},
-    "Letters": {},
-    "Library": {},
-    "Licence": {},
-    "Light": {},
-    "Line Thickness": {},
+    "Finding Clipart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cliparts suchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar dibujos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trouver des cliparts"
+          }
+        }
+      }
+    },
+    "Fit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einpassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encajar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adapter"
+          }
+        }
+      }
+    },
+    "Fit Whole Picture": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ganzes Bild einpassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encajar toda la imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adapter l’image entière"
+          }
+        }
+      }
+    },
+    "Fit shows the whole picture. Fill covers the whole frame and crops what overhangs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "„Einpassen“ zeigt das ganze Bild. „Füllen“ bedeckt den ganzen Rahmen und schneidet ab, was übersteht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encajar muestra la imagen entera. Rellenar cubre todo el marco y recorta lo que sobresale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adapter affiche l’image entière. Remplir couvre tout le cadre et rogne ce qui dépasse."
+          }
+        }
+      }
+    },
+    "Flip Horizontally": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Horizontal spiegeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voltear horizontalmente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retourner horizontalement"
+          }
+        }
+      }
+    },
+    "Flip Vertically": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vertikal spiegeln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voltear verticalmente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retourner verticalement"
+          }
+        }
+      }
+    },
+    "Font": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schrift"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tipo de letra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Police"
+          }
+        }
+      }
+    },
+    "Forget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ignorieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Omitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oublier"
+          }
+        }
+      }
+    },
+    "Forget This Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diesen Projektor ignorieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Omitir este proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oublier ce projecteur"
+          }
+        }
+      }
+    },
+    "Get Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro holen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obtener Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obtenir Pro"
+          }
+        }
+      }
+    },
+    "Get Pro for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro für %@ kaufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obtener Pro por %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Obtenir Pro pour %@"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los geht’s"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Commencer"
+          }
+        }
+      }
+    },
+    "Goes back to the first step and sends it to the projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geht zum ersten Schritt zurück und sendet ihn an den Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vuelve al primer paso y lo envía al proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revient à la première étape et l’envoie au projecteur."
+          }
+        }
+      }
+    },
+    "Gold": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gold"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Or"
+          }
+        }
+      }
+    },
+    "Grape": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Traube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Uva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Raisin"
+          }
+        }
+      }
+    },
+    "Grid": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Raster"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cuadrícula"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grille"
+          }
+        }
+      }
+    },
+    "Handwriting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Handschrift"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Manuscrita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Manuscrite"
+          }
+        }
+      }
+    },
+    "Heavy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Extrafett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gruesa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Très gras"
+          }
+        }
+      }
+    },
+    "Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bild"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Image"
+          }
+        }
+      }
+    },
+    "Includes Family Sharing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inklusive Familienfreigabe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Incluye En familia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inclut le Partage familial"
+          }
+        }
+      }
+    },
+    "Invert Colours": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Farben umkehren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Invertir colores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inverser les couleurs"
+          }
+        }
+      }
+    },
+    "Items: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Objekte: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ítems: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Éléments : %@"
+          }
+        }
+      }
+    },
+    "Left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Links"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Izquierda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gauche"
+          }
+        }
+      }
+    },
+    "Letters": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buchstaben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lettres"
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bibliothek"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bibliothèque"
+          }
+        }
+      }
+    },
+    "Licence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lizenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Licencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Licence"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hell"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Claro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clair"
+          }
+        }
+      }
+    },
+    "Line Thickness": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Linienstärke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grosor de línea"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Épaisseur du trait"
+          }
+        }
+      }
+    },
     "Looking for projectors…": {
       "localizations": {
         "de": {
@@ -602,20 +2795,358 @@
         }
       }
     },
-    "Make Steps": {},
-    "Makes this the projector the app sends to": {},
-    "Manage Tags": {},
-    "Marker": {},
-    "Match Device": {},
-    "Medium": {},
-    "Midnight": {},
-    "Mint": {},
-    "Move Down": {},
-    "Move Left": {},
-    "Move Left or Right": {},
-    "Move Right": {},
-    "Move Up": {},
-    "Move Up or Down": {},
+    "Made a sequence with %@ steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sequenz mit %@ Schritten erstellt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se creó una secuencia de %@ pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Séquence de %@ étapes créée"
+          }
+        }
+      }
+    },
+    "Make Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte erstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Crear pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Créer des étapes"
+          }
+        }
+      }
+    },
+    "Makes this the projector the app sends to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Legt diesen Projektor als Ziel der App fest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hace que la app envíe a este proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fait de ce projecteur celui auquel l’app envoie"
+          }
+        }
+      }
+    },
+    "Manage Tags": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags verwalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gestionar etiquetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gérer les tags"
+          }
+        }
+      }
+    },
+    "Marker": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Filzstift"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rotulador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Feutre"
+          }
+        }
+      }
+    },
+    "Match Device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wie Gerät"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Igual que el dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comme l’appareil"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Medium"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Media"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyen"
+          }
+        }
+      }
+    },
+    "Midnight": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mitternacht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Medianoche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Minuit"
+          }
+        }
+      }
+    },
+    "Mint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Minze"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Menta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Menthe"
+          }
+        }
+      }
+    },
+    "Move Down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach unten bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover abajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers le bas"
+          }
+        }
+      }
+    },
+    "Move Left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach links bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover a la izquierda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers la gauche"
+          }
+        }
+      }
+    },
+    "Move Left or Right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach links oder rechts bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover a la izquierda o a la derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers la gauche ou la droite"
+          }
+        }
+      }
+    },
+    "Move Right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach rechts bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover a la derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers la droite"
+          }
+        }
+      }
+    },
+    "Move Up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach oben bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover arriba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers le haut"
+          }
+        }
+      }
+    },
+    "Move Up or Down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach oben oder unten bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mover arriba o abajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacer vers le haut ou le bas"
+          }
+        }
+      }
+    },
+    "Moved to step %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu Schritt %@ bewegt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Movido al paso %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déplacé à l’étape %@"
+          }
+        }
+      }
+    },
     "Name": {
       "localizations": {
         "de": {
@@ -638,14 +3169,182 @@
         }
       }
     },
-    "Needs Pro": {},
-    "New Drawing": {},
-    "New Pictures": {},
-    "New Sequence": {},
-    "New Tag": {},
-    "New Text": {},
-    "Next": {},
-    "No Longer Here": {},
+    "Needs Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erfordert Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Requiere Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nécessite Pro"
+          }
+        }
+      }
+    },
+    "New Drawing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neue Zeichnung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nuevo dibujo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouveau dessin"
+          }
+        }
+      }
+    },
+    "New Pictures": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neue Bilder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imágenes nuevas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouvelles images"
+          }
+        }
+      }
+    },
+    "New Sequence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neue Sequenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nueva secuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouvelle séquence"
+          }
+        }
+      }
+    },
+    "New Tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neuer Tag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nueva etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouveau tag"
+          }
+        }
+      }
+    },
+    "New Text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neuer Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nuevo texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouveau texte"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weiter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siguiente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suivant"
+          }
+        }
+      }
+    },
+    "No Longer Here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht mehr vorhanden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ya no está aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Élément introuvable"
+          }
+        }
+      }
+    },
     "No Projector Yet": {
       "localizations": {
         "de": {
@@ -668,12 +3367,138 @@
         }
       }
     },
-    "No Results": {},
-    "No Sequences Yet": {},
-    "No Steps": {},
-    "No data is collected. There are no analytics, no ads and no accounts.": {},
-    "No steps yet. Add pictures, text or drawings from your Library.": {},
-    "Normal": {},
+    "No Results": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Ergebnisse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin resultados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun résultat"
+          }
+        }
+      }
+    },
+    "No Sequences Yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noch keine Sequenzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no hay secuencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas encore de séquence"
+          }
+        }
+      }
+    },
+    "No Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Schritte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune étape"
+          }
+        }
+      }
+    },
+    "No data is collected. There are no analytics, no ads and no accounts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es werden keine Daten erfasst. Es gibt keine Analyse, keine Werbung und keine Accounts."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se recopila ningún dato. No hay analíticas, anuncios ni cuentas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune donnée n’est collectée. Pas de statistiques, pas de publicité, pas de compte."
+          }
+        }
+      }
+    },
+    "No steps yet. Add pictures, text or drawings from your Library.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noch keine Schritte. Füge Bilder, Text oder Zeichnungen aus deiner Bibliothek hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no hay pasos. Añade imágenes, texto o dibujos de tu biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas encore d’étape. Ajoutez des images, du texte ou des dessins de votre bibliothèque."
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normale"
+          }
+        }
+      }
+    },
     "Not Connected": {
       "localizations": {
         "de": {
@@ -696,8 +3521,50 @@
         }
       }
     },
-    "Not chosen": {},
-    "Not sent yet": {},
+    "Not chosen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht ausgewählt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No elegido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non choisi"
+          }
+        }
+      }
+    },
+    "Not sent yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noch nicht gesendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no enviado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas encore envoyé"
+          }
+        }
+      }
+    },
     "Not showing up? Make sure the projector is switched on, and close any other app that's connected to it.": {
       "localizations": {
         "de": {
@@ -720,8 +3587,50 @@
         }
       }
     },
-    "Nothing Here Yet": {},
-    "Nothing to Add": {},
+    "Nothing Here Yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noch nichts hier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aún no hay nada aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien ici pour l’instant"
+          }
+        }
+      }
+    },
+    "Nothing to Add": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nichts zum Hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nada que añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien à ajouter"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "de": {
@@ -744,14 +3653,182 @@
         }
       }
     },
-    "On the projector": {},
-    "Open Browser": {},
-    "Open Sketcher": {},
-    "Open Sketcher Pro": {},
-    "Open Sketcher Source Code": {},
-    "Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher.": {},
-    "Open Sketcher is an independent, from-scratch Swift app, but it stands on reverse-engineering and prior work generously shared by others. Our thanks to:": {},
-    "Open Sketcher is open source under the MIT Licence. It includes no third-party code.": {},
+    "On the projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf dem Projektor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En el proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur le projecteur"
+          }
+        }
+      }
+    },
+    "Open Browser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Browser öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abrir navegador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvrir le navigateur"
+          }
+        }
+      }
+    },
+    "Open Sketcher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher"
+          }
+        }
+      }
+    },
+    "Open Sketcher Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher Pro"
+          }
+        }
+      }
+    },
+    "Open Sketcher Source Code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quellcode von Open Sketcher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Código fuente de Open Sketcher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Code source d’Open Sketcher"
+          }
+        }
+      }
+    },
+    "Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher ist ein unabhängiges Projekt. Es steht in keiner Verbindung zum Hersteller des smART Sketcher und wird von ihm nicht unterstützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher es un proyecto independiente. No está afiliado al fabricante del smART Sketcher ni cuenta con su respaldo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher est un projet indépendant. Il n’est ni affilié au fabricant du smART Sketcher ni approuvé par celui-ci."
+          }
+        }
+      }
+    },
+    "Open Sketcher is an independent, from-scratch Swift app, but it stands on reverse-engineering and prior work generously shared by others. Our thanks to:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher ist eine unabhängige, von Grund auf neu in Swift geschriebene App. Sie baut aber auf Reverse Engineering und Vorarbeiten auf, die andere großzügig geteilt haben. Unser Dank gilt:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher es una app independiente escrita desde cero en Swift, pero se apoya en la ingeniería inversa y el trabajo previo que otras personas compartieron generosamente. Nuestro agradecimiento a:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher est une app indépendante écrite de zéro en Swift, mais elle s’appuie sur la rétro-ingénierie et les travaux généreusement partagés par d’autres. Nos remerciements à :"
+          }
+        }
+      }
+    },
+    "Open Sketcher is open source under the MIT Licence. It includes no third-party code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher ist Open Source unter der MIT-Lizenz. Die App enthält keinen Code von Drittanbietern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher es de código abierto bajo la licencia MIT. No incluye código de terceros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Sketcher est open source sous licence MIT. Elle ne contient aucun code tiers."
+          }
+        }
+      }
+    },
     "Open Sketcher isn't allowed to use Bluetooth. Allow it in Settings, then try again.": {
       "localizations": {
         "de": {
@@ -774,22 +3851,358 @@
         }
       }
     },
-    "Opens a website in your browser": {},
-    "Opens this item": {},
-    "Outline": {},
-    "Outline letters are easier to trace.": {},
-    "Paper": {},
-    "Paste": {},
-    "Photos": {},
-    "Placement": {},
-    "Play": {},
-    "Position": {},
-    "Preview as projected": {},
-    "Preview unavailable": {},
-    "Privacy": {},
-    "Pro": {},
-    "Pro adds Dark and Match Device.": {},
-    "Pro lets you choose any of these.": {},
+    "Opens a website in your browser": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffnet eine Website in deinem Browser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre un sitio web en tu navegador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre un site web dans votre navigateur"
+          }
+        }
+      }
+    },
+    "Opens this item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Öffnet dieses Objekt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abre este ítem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ouvre cet élément"
+          }
+        }
+      }
+    },
+    "Outline": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Umriss"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contorno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contour"
+          }
+        }
+      }
+    },
+    "Outline letters are easier to trace.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Umrissbuchstaben lassen sich leichter nachzeichnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Las letras de contorno son más fáciles de calcar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les lettres en contour sont plus faciles à décalquer."
+          }
+        }
+      }
+    },
+    "Paper": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Papier"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Papel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Papier"
+          }
+        }
+      }
+    },
+    "Paste": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einsetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pegar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coller"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fotos"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Placement": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Platzierung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Colocación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cadrage"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abspielen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reproducir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lire"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Position"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Posición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Preview as projected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vorschau der Projektion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vista previa de la proyección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aperçu de la projection"
+          }
+        }
+      }
+    },
+    "Preview unavailable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vorschau nicht verfügbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vista previa no disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aperçu indisponible"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Datenschutz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Confidentialité"
+          }
+        }
+      }
+    },
+    "Pro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro"
+          }
+        }
+      }
+    },
+    "Pro adds Dark and Match Device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro fügt „Dunkel“ und „Wie Gerät“ hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro añade Oscuro e Igual que el dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro ajoute Sombre et Comme l’appareil."
+          }
+        }
+      }
+    },
+    "Pro lets you choose any of these.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mit Pro kannst du jedes davon auswählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Con Pro puedes elegir cualquiera de estos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pro vous permet de choisir n’importe laquelle."
+          }
+        }
+      }
+    },
     "Projector": {
       "localizations": {
         "de": {
@@ -834,18 +4247,270 @@
         }
       }
     },
-    "Projectors": {},
-    "Read the Full Privacy Policy": {},
-    "Redo": {},
-    "Regular": {},
-    "Remove Step": {},
-    "Remove from Favourites": {},
-    "Removes this tag": {},
-    "Rename": {},
-    "Rename Projector": {},
-    "Rename Tag": {},
-    "Report a Problem": {},
-    "Reset Adjustments": {},
+    "Projectors": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektoren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Proyectores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projecteurs"
+          }
+        }
+      }
+    },
+    "Read the Full Privacy Policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vollständige Datenschutzrichtlinie lesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leer la política de privacidad completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lire la politique de confidentialité complète"
+          }
+        }
+      }
+    },
+    "Redo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wiederholen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rehacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rétablir"
+          }
+        }
+      }
+    },
+    "Regular": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Remove Step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritt entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar paso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer l’étape"
+          }
+        }
+      }
+    },
+    "Remove from Favourites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aus Favoriten entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quitar de favoritos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer des favoris"
+          }
+        }
+      }
+    },
+    "Removes this tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entfernt diesen Tag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quita esta etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retire ce tag"
+          }
+        }
+      }
+    },
+    "Rename": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer"
+          }
+        }
+      }
+    },
+    "Rename Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Projektor umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer le projecteur"
+          }
+        }
+      }
+    },
+    "Rename Tag": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tag umbenennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renombrar etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renommer le tag"
+          }
+        }
+      }
+    },
+    "Report a Problem": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Problem melden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Informar de un problema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Signaler un problème"
+          }
+        }
+      }
+    },
+    "Reset Adjustments": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anpassungen zurücksetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restablecer ajustes de imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Réinitialiser les ajustements"
+          }
+        }
+      }
+    },
     "Reset All to Defaults": {
       "localizations": {
         "de": {
@@ -868,19 +4533,292 @@
         }
       }
     },
-    "Reset Position": {},
-    "Restart": {},
-    "Restore Purchases": {},
-    "Right": {},
-    "Rotate Left": {},
-    "Rotate Right": {},
-    "Rounded": {},
-    "Save": {},
-    "Saved to your Library": {},
-    "Search names and tags": {},
-    "Select": {},
-    "Selects this item": {},
-    "Semibold": {},
+    "Reset Position": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Position zurücksetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restablecer posición"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Réinitialiser la position"
+          }
+        }
+      }
+    },
+    "Restart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Von vorn"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Volver a empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recommencer"
+          }
+        }
+      }
+    },
+    "Restore Purchases": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Käufe wiederherstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurar compras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restaurer les achats"
+          }
+        }
+      }
+    },
+    "Right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rechts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Droite"
+          }
+        }
+      }
+    },
+    "Rotate Left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach links drehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Girar a la izquierda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faire pivoter vers la gauche"
+          }
+        }
+      }
+    },
+    "Rotate Right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nach rechts drehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Girar a la derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faire pivoter vers la droite"
+          }
+        }
+      }
+    },
+    "Rounded": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abgerundet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Redondeada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Arrondie"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sichern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Saved to your Library": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In deiner Bibliothek gesichert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guardado en tu biblioteca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enregistré dans votre bibliothèque"
+          }
+        }
+      }
+    },
+    "Search names and tags": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Namen und Tags durchsuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar nombres y etiquetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rechercher des noms et des tags"
+          }
+        }
+      }
+    },
+    "Select": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auswählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seleccionar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sélectionner"
+          }
+        }
+      }
+    },
+    "Selects this item": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wählt dieses Objekt aus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Selecciona este ítem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sélectionne cet élément"
+          }
+        }
+      }
+    },
+    "Semibold": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Halbfett"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seminegrita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demi-gras"
+          }
+        }
+      }
+    },
     "Send Last Image Again": {
       "localizations": {
         "de": {
@@ -903,12 +4841,138 @@
         }
       }
     },
-    "Send This Step": {},
-    "Send This Step Again": {},
-    "Send it to your smART Sketcher 2.0 projector to trace.": {},
-    "Send to Projector": {},
-    "Sending": {},
-    "Sending to projector": {},
+    "Send This Step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diesen Schritt senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar este paso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoyer cette étape"
+          }
+        }
+      }
+    },
+    "Send This Step Again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diesen Schritt erneut senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar este paso de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renvoyer cette étape"
+          }
+        }
+      }
+    },
+    "Send it to your smART Sketcher 2.0 projector to trace.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sende es zum Nachzeichnen an deinen smART Sketcher 2.0 Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envíalo a tu proyector smART Sketcher 2.0 para calcarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoyez-le à votre projecteur smART Sketcher 2.0 pour le décalquer."
+          }
+        }
+      }
+    },
+    "Send to Projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "An Projektor senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviar al proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoyer au projecteur"
+          }
+        }
+      }
+    },
+    "Sending": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Senden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envío"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoi"
+          }
+        }
+      }
+    },
+    "Sending to projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wird an den Projektor gesendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviando al proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoi au projecteur"
+          }
+        }
+      }
+    },
     "Sending…": {
       "localizations": {
         "de": {
@@ -931,19 +4995,314 @@
         }
       }
     },
-    "Sent to projector": {},
-    "Sequence Name": {},
-    "Sequences": {},
-    "Serif": {},
-    "Settings": {},
-    "Share as Image": {},
-    "Shared with you by a family member": {},
-    "Shows the next step and sends it to the projector.": {},
-    "Shows the previous step and sends it to the projector.": {},
-    "Size": {},
-    "Something Went Wrong": {},
-    "Source Code": {},
-    "Standard": {},
+    "Sent to projector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "An den Projektor gesendet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enviado al proyector"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoyé au projecteur"
+          }
+        }
+      }
+    },
+    "Sequence Name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Name der Sequenz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nombre de la secuencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nom de la séquence"
+          }
+        }
+      }
+    },
+    "Sequences": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sequenzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Secuencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Séquences"
+          }
+        }
+      }
+    },
+    "Serif": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Serifen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Con serifa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Avec empattements"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einstellungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajustes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Share as Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Als Bild teilen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartir como imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Partager comme image"
+          }
+        }
+      }
+    },
+    "Shared pictures added to your Library: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geteilte Bilder zur Bibliothek hinzugefügt: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imágenes compartidas añadidas a tu biblioteca: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Images partagées ajoutées à votre bibliothèque : %@"
+          }
+        }
+      }
+    },
+    "Shared with you by a family member": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Von einem Familienmitglied mit dir geteilt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compartido contigo por un miembro de tu familia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Partagé avec vous par un membre de votre famille"
+          }
+        }
+      }
+    },
+    "Shows the next step and sends it to the projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeigt den nächsten Schritt und sendet ihn an den Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Muestra el paso siguiente y lo envía al proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Affiche l’étape suivante et l’envoie au projecteur."
+          }
+        }
+      }
+    },
+    "Shows the previous step and sends it to the projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zeigt den vorherigen Schritt und sendet ihn an den Projektor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Muestra el paso anterior y lo envía al proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Affiche l’étape précédente et l’envoie au projecteur."
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Größe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tamaño"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Taille"
+          }
+        }
+      }
+    },
+    "Something Went Wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etwas ist schiefgegangen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo ha salido mal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Une erreur s’est produite"
+          }
+        }
+      }
+    },
+    "Source Code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quellcode"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Código fuente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Code source"
+          }
+        }
+      }
+    },
+    "Standard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Standard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estándar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Standard"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "de": {
@@ -966,10 +5325,248 @@
         }
       }
     },
-    "Steps": {},
-    "Steps through the sequence on the projector.": {},
-    "Style": {},
-    "Sunset": {},
+    "Step %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritt %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Paso %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étape %@"
+          }
+        }
+      }
+    },
+    "Step %@ of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritt %@ von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Paso %@ de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étape %@ sur %@"
+          }
+        }
+      }
+    },
+    "Step %@ of %@: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritt %@ von %@: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Paso %@ de %@: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étape %@ sur %@ : %@"
+          }
+        }
+      }
+    },
+    "Step %@ options": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Optionen für Schritt %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opciones del paso %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Options de l’étape %@"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étapes"
+          }
+        }
+      }
+    },
+    "Steps added: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte hinzugefügt: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pasos añadidos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étapes ajoutées : %@"
+          }
+        }
+      }
+    },
+    "Steps through the sequence on the projector.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geht die Sequenz Schritt für Schritt auf dem Projektor durch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recorre la secuencia paso a paso en el proyector."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parcourt la séquence étape par étape sur le projecteur."
+          }
+        }
+      }
+    },
+    "Steps: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schritte: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pasos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Étapes : %@"
+          }
+        }
+      }
+    },
+    "Strokes: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Striche: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trazos: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Traits : %@"
+          }
+        }
+      }
+    },
+    "Style": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Estilo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Style"
+          }
+        }
+      }
+    },
+    "Sunset": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sonnenuntergang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Atardecer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coucher de soleil"
+          }
+        }
+      }
+    },
     "Switch on your smART Sketcher 2.0 projector and keep it nearby. You don't need to pair it in Bluetooth settings.": {
       "localizations": {
         "de": {
@@ -1014,21 +5611,358 @@
         }
       }
     },
-    "Tags": {},
-    "Tags for Selected Items": {},
-    "Tags show up as albums. Deleting a tag keeps its items.": {},
-    "Tags…": {},
-    "Text": {},
-    "Text to project": {},
-    "Thank you for supporting the app.": {},
-    "Thanks & Credits": {},
-    "The CVE-2026-0842 writeup and a second reference implementation of the image upload.": {},
-    "The app makes no network requests of its own. The only network traffic is Apple's App Store, for the optional Pro purchase.": {},
-    "The app sends to one projector at a time. Forgetting a projector only removes it from this list.": {},
-    "The first step shows your first strokes. Each step after that adds more, in the order you drew them.": {},
-    "The name is only used in this app.": {},
-    "The original BLE protocol specification and reference Python tool. The foundation everything here builds on.": {},
-    "The pictures in it stay in your Library.": {},
+    "Tags": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etiquetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags"
+          }
+        }
+      }
+    },
+    "Tags for Selected Items": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags für ausgewählte Objekte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etiquetas de los ítems seleccionados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags des éléments sélectionnés"
+          }
+        }
+      }
+    },
+    "Tags show up as albums. Deleting a tag keeps its items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags werden als Alben angezeigt. Wenn du einen Tag löschst, bleiben seine Objekte erhalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Las etiquetas aparecen como álbumes. Al eliminar una etiqueta, sus ítems se conservan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les tags apparaissent sous forme d’albums. Supprimer un tag conserve ses éléments."
+          }
+        }
+      }
+    },
+    "Tags: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etiquetas: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags : %@"
+          }
+        }
+      }
+    },
+    "Tags…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etiquetas…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tags…"
+          }
+        }
+      }
+    },
+    "Text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Text"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texte"
+          }
+        }
+      }
+    },
+    "Text to project": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Text zum Projizieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texto para proyectar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texte à projeter"
+          }
+        }
+      }
+    },
+    "Thank you for supporting the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danke, dass du die App unterstützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gracias por apoyar la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Merci de soutenir l’app."
+          }
+        }
+      }
+    },
+    "Thanks & Credits": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dank und Mitwirkende"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agradecimientos y créditos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Remerciements et crédits"
+          }
+        }
+      }
+    },
+    "The CVE-2026-0842 writeup and a second reference implementation of the image upload.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Bericht zu CVE-2026-0842 und eine zweite Referenzimplementierung der Bildübertragung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El informe sobre CVE-2026-0842 y una segunda implementación de referencia del envío de imágenes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’analyse de la CVE-2026-0842 et une deuxième implémentation de référence de l’envoi d’images."
+          }
+        }
+      }
+    },
+    "The app makes no network requests of its own. The only network traffic is Apple's App Store, for the optional Pro purchase.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die App stellt selbst keine Netzwerkanfragen. Der einzige Netzwerkverkehr ist der zum App Store von Apple für den optionalen Pro-Kauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La app no hace ninguna petición de red por su cuenta. El único tráfico de red es el del App Store de Apple, para la compra opcional de Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’app n’effectue aucune requête réseau d’elle-même. Le seul trafic réseau est celui de l’App Store d’Apple, pour l’achat facultatif de Pro."
+          }
+        }
+      }
+    },
+    "The app sends to one projector at a time. Forgetting a projector only removes it from this list.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die App sendet jeweils nur an einen Projektor. Wenn du einen Projektor ignorierst, wird er nur aus dieser Liste entfernt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La app envía a un solo proyector a la vez. Omitir un proyector solo lo quita de esta lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’app envoie à un seul projecteur à la fois. Oublier un projecteur le retire seulement de cette liste."
+          }
+        }
+      }
+    },
+    "The first step shows your first strokes. Each step after that adds more, in the order you drew them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der erste Schritt zeigt deine ersten Striche. Jeder weitere Schritt fügt mehr hinzu – in der Reihenfolge, in der du sie gezeichnet hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El primer paso muestra tus primeros trazos. Cada paso siguiente añade más, en el orden en que los dibujaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La première étape montre vos premiers traits. Chaque étape suivante en ajoute d’autres, dans l’ordre où vous les avez tracés."
+          }
+        }
+      }
+    },
+    "The name is only used in this app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Name wird nur in dieser App verwendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El nombre solo se usa en esta app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le nom n’est utilisé que dans cette app."
+          }
+        }
+      }
+    },
+    "The original BLE protocol specification and reference Python tool. The foundation everything here builds on.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die ursprüngliche Spezifikation des BLE-Protokolls und das Python-Referenzwerkzeug. Das Fundament, auf dem hier alles aufbaut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La especificación original del protocolo BLE y la herramienta de referencia en Python. La base sobre la que se construye todo lo demás."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La spécification d’origine du protocole BLE et l’outil de référence en Python. La base sur laquelle tout repose ici."
+          }
+        }
+      }
+    },
+    "The pictures in it stay in your Library.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die enthaltenen Bilder bleiben in deiner Bibliothek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Las imágenes que contiene seguirán en tu biblioteca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les images qu’elle contient restent dans votre bibliothèque."
+          }
+        }
+      }
+    },
     "The projector accepts images from any nearby device without pairing, and talks to one device at a time. Switch it off when you're done.": {
       "localizations": {
         "de": {
@@ -1139,8 +6073,50 @@
         }
       }
     },
-    "The text doesn't fit and will be cut off. Make it smaller or shorter.": {},
-    "The text is too small to read on the projector. Make it bigger.": {},
+    "The text doesn't fit and will be cut off. Make it smaller or shorter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Text passt nicht und wird abgeschnitten. Mach ihn kleiner oder kürzer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El texto no cabe y se cortará. Hazlo más pequeño o más corto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le texte ne tient pas et sera coupé. Réduisez sa taille ou raccourcissez-le."
+          }
+        }
+      }
+    },
+    "The text is too small to read on the projector. Make it bigger.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Text ist zu klein, um ihn auf dem Projektor zu lesen. Mach ihn größer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El texto es demasiado pequeño para leerse en el proyector. Hazlo más grande."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le texte est trop petit pour être lu sur le projecteur. Agrandissez-le."
+          }
+        }
+      }
+    },
     "The transfer stalled. Try again, or switch to Careful speed in Settings.": {
       "localizations": {
         "de": {
@@ -1163,8 +6139,50 @@
         }
       }
     },
-    "There's no picture on the clipboard to paste.": {},
-    "These were our inspiration and jumping-off point. Open Sketcher is not affiliated with any of them, and no code from them is copied into this app.": {},
+    "There's no picture on the clipboard to paste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In der Zwischenablage ist kein Bild zum Einsetzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ninguna imagen en el portapapeles para pegar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il n’y a aucune image à coller dans le presse-papiers."
+          }
+        }
+      }
+    },
+    "These were our inspiration and jumping-off point. Open Sketcher is not affiliated with any of them, and no code from them is copied into this app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sie waren unsere Inspiration und unser Ausgangspunkt. Open Sketcher steht mit keinem von ihnen in Verbindung, und es wurde kein Code daraus in diese App kopiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fueron nuestra inspiración y nuestro punto de partida. Open Sketcher no está afiliado a ninguno de ellos y esta app no contiene código copiado de sus proyectos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ils ont été notre inspiration et notre point de départ. Open Sketcher n’est affilié à aucun d’entre eux, et aucun code n’en a été copié dans cette app."
+          }
+        }
+      }
+    },
     "This device doesn't support the kind of Bluetooth the projector uses.": {
       "localizations": {
         "de": {
@@ -1209,12 +6227,138 @@
         }
       }
     },
-    "This item was deleted.": {},
-    "This opens a website in your browser. Pictures there belong to their creators and are generally for personal use. Save one, then add it here from Photos or Files, or share it to Open Sketcher.": {},
-    "Trace": {},
-    "Trace Mode": {},
-    "Trace Mode turns a photo into line art that is easier to trace.": {},
-    "Transfer Speed": {},
+    "This item was deleted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Objekt wurde gelöscht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este ítem se ha eliminado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet élément a été supprimé."
+          }
+        }
+      }
+    },
+    "This opens a website in your browser. Pictures there belong to their creators and are generally for personal use. Save one, then add it here from Photos or Files, or share it to Open Sketcher.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dies öffnet eine Website in deinem Browser. Die Bilder dort gehören ihren Urhebern und sind in der Regel für den privaten Gebrauch gedacht. Sichere eines und füge es dann hier aus „Fotos“ oder „Dateien“ hinzu oder teile es mit Open Sketcher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esto abre un sitio web en tu navegador. Las imágenes que hay allí pertenecen a sus autores y, por lo general, son para uso personal. Guarda una y añádela aquí desde Fotos o Archivos, o compártela con Open Sketcher."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ceci ouvre un site web dans votre navigateur. Les images qui s’y trouvent appartiennent à leurs auteurs et sont généralement réservées à un usage personnel. Enregistrez-en une, puis ajoutez-la ici depuis Photos ou Fichiers, ou partagez-la avec Open Sketcher."
+          }
+        }
+      }
+    },
+    "Trace": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nachzeichnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Décalque"
+          }
+        }
+      }
+    },
+    "Trace Mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nachzeichenmodus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Modo calco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mode décalque"
+          }
+        }
+      }
+    },
+    "Trace Mode turns a photo into line art that is easier to trace.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Nachzeichenmodus verwandelt ein Foto in eine Strichzeichnung, die sich leichter nachzeichnen lässt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El modo calco convierte una foto en un dibujo de líneas más fácil de calcar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le mode décalque transforme une photo en dessin au trait, plus facile à décalquer."
+          }
+        }
+      }
+    },
+    "Transfer Speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Übertragungsgeschwindigkeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Velocidad de transferencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vitesse de transfert"
+          }
+        }
+      }
+    },
     "Try Without a Projector": {
       "localizations": {
         "de": {
@@ -1237,15 +6381,204 @@
         }
       }
     },
-    "Try a different name or tag.": {},
-    "Turns this drawing into a step-by-step sequence, in the order you drew it.": {},
-    "Type here": {},
-    "Typewriter": {},
-    "Undo": {},
-    "Untagged": {},
-    "Use the Position controls below to move and zoom the picture.": {},
-    "Version": {},
-    "View": {},
+    "Try a different name or tag.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versuche es mit einem anderen Namen oder Tag."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prueba con otro nombre o etiqueta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Essayez un autre nom ou un autre tag."
+          }
+        }
+      }
+    },
+    "Turns this drawing into a step-by-step sequence, in the order you drew it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verwandelt diese Zeichnung in eine Schritt-für-Schritt-Sequenz – in der Reihenfolge, in der du sie gezeichnet hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Convierte este dibujo en una secuencia paso a paso, en el orden en que lo dibujaste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Transforme ce dessin en séquence étape par étape, dans l’ordre où vous l’avez tracé."
+          }
+        }
+      }
+    },
+    "Type here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hier tippen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escribe aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Écrivez ici"
+          }
+        }
+      }
+    },
+    "Typewriter": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schreibmaschine"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Máquina de escribir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Machine à écrire"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Widerrufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Untagged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ohne Tag"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin etiqueta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sans tag"
+          }
+        }
+      }
+    },
+    "Use the Position controls below to move and zoom the picture.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verwende die Steuerelemente unter „Position“, um das Bild zu bewegen und zu zoomen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Usa los controles de Posición de abajo para mover y ampliar la imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utilisez les commandes Position ci-dessous pour déplacer et agrandir l’image."
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Darstellung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Visualización"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Présentation"
+          }
+        }
+      }
+    },
     "Virtual Projector": {
       "localizations": {
         "de": {
@@ -1268,9 +6601,94 @@
         }
       }
     },
-    "Waiting for approval": {},
-    "Weight": {},
-    "Welcome to Open Sketcher": {},
+    "Waiting for approval": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Warten auf Genehmigung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esperando aprobación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En attente d’approbation"
+          }
+        }
+      }
+    },
+    "Warning: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Warnung: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aviso: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Attention : %@"
+          }
+        }
+      }
+    },
+    "Weight": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schriftstärke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Grosor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Graisse"
+          }
+        }
+      }
+    },
+    "Welcome to Open Sketcher": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Willkommen bei Open Sketcher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Te damos la bienvenida a Open Sketcher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bienvenue dans Open Sketcher"
+          }
+        }
+      }
+    },
     "White": {
       "localizations": {
         "de": {
@@ -1293,14 +6711,182 @@
         }
       }
     },
-    "You can also drag the preview to move the picture and pinch to zoom.": {},
-    "Your Library couldn't be opened, so anything you add now won't be kept. Restart the app, and if this keeps happening, report a problem from Settings.": {},
-    "Your pictures, text and drawings stay on this device.": {},
-    "Zoom": {},
-    "Zoom In": {},
-    "Zoom Out": {},
-    "smART Sketcher® is a trademark of its respective owner. Open Sketcher is an independent project and is not affiliated with or endorsed by them.": {},
-    "“Find Clipart Online” opens your own browser. The app never loads web pages itself.": {}
+    "You can also drag the preview to move the picture and pinch to zoom.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Du kannst auch die Vorschau ziehen, um das Bild zu bewegen, und zum Zoomen die Finger auf- und zuziehen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "También puedes arrastrar la vista previa para mover la imagen y pellizcar para ampliarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vous pouvez aussi faire glisser l’aperçu pour déplacer l’image et pincer pour zoomer."
+          }
+        }
+      }
+    },
+    "Your Library couldn't be opened, so anything you add now won't be kept. Restart the app, and if this keeps happening, report a problem from Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deine Bibliothek konnte nicht geöffnet werden. Alles, was du jetzt hinzufügst, wird nicht behalten. Starte die App neu. Wenn das weiterhin passiert, melde in den Einstellungen ein Problem."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo abrir tu biblioteca, así que lo que añadas ahora no se guardará. Reinicia la app y, si sigue pasando, informa de un problema desde Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre bibliothèque n’a pas pu être ouverte : ce que vous ajoutez maintenant ne sera pas conservé. Redémarrez l’app et, si le problème persiste, signalez-le depuis Réglages."
+          }
+        }
+      }
+    },
+    "Your pictures, text and drawings stay on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deine Bilder, Texte und Zeichnungen bleiben auf diesem Gerät."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tus imágenes, textos y dibujos se quedan en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vos images, textes et dessins restent sur cet appareil."
+          }
+        }
+      }
+    },
+    "Zoom": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoom"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoom"
+          }
+        }
+      }
+    },
+    "Zoom In": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einzoomen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acercar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoom avant"
+          }
+        }
+      }
+    },
+    "Zoom Out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auszoomen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alejar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoom arrière"
+          }
+        }
+      }
+    },
+    "smART Sketcher® is a trademark of its respective owner. Open Sketcher is an independent project and is not affiliated with or endorsed by them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "smART Sketcher® ist eine Marke des jeweiligen Inhabers. Open Sketcher ist ein unabhängiges Projekt, steht in keiner Verbindung zu ihm und wird von ihm nicht unterstützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "smART Sketcher® es una marca comercial de su respectivo propietario. Open Sketcher es un proyecto independiente, no está afiliado a él ni cuenta con su respaldo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "smART Sketcher® est une marque de son propriétaire respectif. Open Sketcher est un projet indépendant, qui n’est ni affilié à celui-ci ni approuvé par lui."
+          }
+        }
+      }
+    },
+    "“Find Clipart Online” opens your own browser. The app never loads web pages itself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "„Cliparts online suchen“ öffnet deinen eigenen Browser. Die App lädt selbst nie Webseiten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«Buscar dibujos en internet» abre tu propio navegador. La app nunca carga páginas web por sí misma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "« Trouver des cliparts en ligne » ouvre votre propre navigateur. L’app ne charge jamais de pages web elle-même."
+          }
+        }
+      }
+    }
   },
   "version": "1.0"
 }

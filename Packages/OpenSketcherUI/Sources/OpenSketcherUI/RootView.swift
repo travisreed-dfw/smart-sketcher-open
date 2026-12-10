@@ -53,6 +53,7 @@ public struct RootView: View {
                 split
             }
         }
+        .tint(Palette.accent)
         .preferredColorScheme(app.pro.resolvedAppearance.colorScheme)
         .alert(
             tr("Something Went Wrong"),
@@ -223,7 +224,7 @@ extension View {
 /// Shown if something was deleted while a link to it was still on screen.
 private struct MissingView: View {
     var body: some View {
-        ContentUnavailableView(
+        EmptyState(
             tr("No Longer Here"), systemImage: "questionmark.folder",
             description: Text(tr("This item was deleted."))
         )

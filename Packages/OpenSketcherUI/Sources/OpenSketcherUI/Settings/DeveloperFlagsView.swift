@@ -22,13 +22,13 @@ struct DeveloperFlagsView: View {
                     Toggle(isOn: binding(for: flag)) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: flag.rawValue).font(.body.monospaced())
-                            Text(verbatim: detail(for: flag)).font(.caption).foregroundStyle(.secondary)
+                            Text(verbatim: detail(for: flag)).font(.caption).foregroundStyle(Palette.secondaryText)
                         }
                     }
                     .disabled(flags.forcing != nil)
                 }
             } footer: {
-                Text(tr("Changes apply to this device only and are not available in App Store builds."))
+                Text(tr("Changes apply to this device only and are not available in App Store builds.")).footnoteStyle()
             }
             Section {
                 Button(tr("Reset All to Defaults"), role: .destructive) { flags.clearAllOverrides() }

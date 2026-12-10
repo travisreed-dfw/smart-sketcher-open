@@ -68,3 +68,10 @@ icons:
 
 clean:
 	rm -rf $(PROJECT) $(DERIVED_DATA)
+
+# End-to-end walk through demo mode with the system accessibility audit.
+# SIMULATOR may be any installed iOS simulator name.
+SIMULATOR ?= iPhone 17
+ui-test: project
+	xcodebuild -project OpenSketcher.xcodeproj -scheme OpenSketcher \
+		-destination 'platform=iOS Simulator,name=$(SIMULATOR)' test

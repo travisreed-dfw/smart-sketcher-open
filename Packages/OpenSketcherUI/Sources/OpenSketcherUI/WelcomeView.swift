@@ -10,7 +10,7 @@ struct WelcomeView: View {
                 Image(systemName: "videoprojector")
                     .font(.system(.largeTitle, weight: .semibold))
                     .imageScale(.large)
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(Palette.accent)
                     .accessibilityHidden(true)
                 Text(tr("Welcome to Open Sketcher"))
                     .font(.largeTitle.bold())
@@ -23,12 +23,12 @@ struct WelcomeView: View {
                 }
                 Text(tr("Open Sketcher is an independent project. It is not affiliated with or endorsed by the maker of the smART Sketcher."))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
                     .multilineTextAlignment(.center)
                 Button(action: done) {
                     Text(tr("Get Started")).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
             }
@@ -43,7 +43,7 @@ struct WelcomeView: View {
         Label {
             Text(text)
         } icon: {
-            Image(systemName: symbol).foregroundStyle(.tint)
+            Image(systemName: symbol).foregroundStyle(Palette.accent)
         }
         .font(.body)
     }

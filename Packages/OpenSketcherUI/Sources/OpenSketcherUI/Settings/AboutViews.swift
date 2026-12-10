@@ -69,7 +69,7 @@ struct CreditsView: View {
                     Link(destination: credit.url) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(credit.name).font(.headline)
-                            Text(credit.text).font(.subheadline).foregroundStyle(.secondary)
+                            Text(credit.text).font(.subheadline).foregroundStyle(Palette.secondaryText)
                         }
                         .multilineTextAlignment(.leading)
                     }
@@ -113,7 +113,7 @@ struct LicenceView: View {
                 DEALINGS IN THE SOFTWARE.
                 """)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.secondaryText)
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)

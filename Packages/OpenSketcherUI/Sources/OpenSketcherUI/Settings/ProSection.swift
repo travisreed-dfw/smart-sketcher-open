@@ -18,10 +18,10 @@ struct ProSection: View {
                             ? tr("Shared with you by a family member")
                             : tr("Thank you for supporting the app."))
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Palette.secondaryText)
                     }
                 } icon: {
-                    Image(systemName: "checkmark.seal.fill").foregroundStyle(.tint)
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Palette.accent)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -31,7 +31,7 @@ struct ProSection: View {
                     Text(tr("Open Sketcher Pro")).font(.headline)
                     Text(tr("A one-time purchase that adds dark mode, a choice of app icons and a Pro badge. Everything that sends pictures to your projector is free, and always will be."))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Palette.secondaryText)
                     Label(tr("Includes Family Sharing"), systemImage: "person.2")
                         .font(.subheadline)
                 }
@@ -69,7 +69,7 @@ struct ProSection: View {
                 if let error = entitlements.lastError {
                     Label(UserMessage.text(for: error), systemImage: "exclamationmark.triangle")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Palette.secondaryText)
                 }
             } header: {
                 Text(tr("Pro"))

@@ -33,7 +33,7 @@ struct DrawingCanvasView: View {
             if !DrawingModel.canEdit {
                 Text(tr("Drawings can be edited on iPhone and iPad. On the Mac you can view, tag and send them."))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
                     .padding(.bottom, 8)
@@ -119,10 +119,10 @@ struct DrawingCanvasView: View {
             Form {
                 Section {
                     Stepper(value: $model.stepCount, in: model.stepCountRange) {
-                        LabeledContent(tr("Steps"), value: model.stepCount.formatted())
+                        InfoRow(tr("Steps"), value: model.stepCount.formatted())
                     }
                 } footer: {
-                    Text(tr("The first step shows your first strokes. Each step after that adds more, in the order you drew them."))
+                    Text(tr("The first step shows your first strokes. Each step after that adds more, in the order you drew them.")).footnoteStyle()
                 }
             }
             .formStyle(.grouped)

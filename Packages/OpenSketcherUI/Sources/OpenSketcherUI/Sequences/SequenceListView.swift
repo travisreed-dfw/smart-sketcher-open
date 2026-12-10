@@ -21,13 +21,13 @@ struct SequenceListView: View {
     private var content: some View {
         Group {
             if sequences.isEmpty {
-                ContentUnavailableView {
+                EmptyState {
                     Label(tr("No Sequences Yet"), systemImage: "list.number")
                 } description: {
                     Text(tr("A sequence is a set of pictures you step through one at a time, like a drawing lesson."))
                 } actions: {
                     Button(tr("New Sequence")) { create() }
-                        .buttonStyle(.borderedProminent)
+                        .primaryButton()
                 }
             } else {
                 List {
@@ -77,13 +77,13 @@ struct SequenceListView: View {
             } else {
                 Image(systemName: "list.number")
                     .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
                     .frame(width: 64)
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(sequence.name)
-                Text(tr("Steps: %@", "\(sequence.stepCount)")).font(.subheadline).foregroundStyle(.secondary)
+                Text(tr("Steps: %@", "\(sequence.stepCount)")).font(.subheadline).foregroundStyle(Palette.secondaryText)
             }
         }
         .accessibilityElement(children: .combine)

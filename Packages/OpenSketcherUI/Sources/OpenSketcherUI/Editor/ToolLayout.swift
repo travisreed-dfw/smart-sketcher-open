@@ -57,11 +57,11 @@ struct LabelledSlider: View {
                 HStack {
                     Text(title)
                     Spacer()
-                    Text(format(value)).foregroundStyle(.secondary).monospacedDigit()
+                    Text(format(value)).foregroundStyle(Palette.secondaryText).monospacedDigit()
                 }
                 VStack(alignment: .leading) {
                     Text(title)
-                    Text(format(value)).foregroundStyle(.secondary).monospacedDigit()
+                    Text(format(value)).foregroundStyle(Palette.secondaryText).monospacedDigit()
                 }
             }
             .accessibilityHidden(true)

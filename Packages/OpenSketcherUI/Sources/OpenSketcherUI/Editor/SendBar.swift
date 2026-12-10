@@ -25,7 +25,7 @@ struct SendBar: View {
                     Label(title, systemImage: "paperplane.fill")
                         .frame(maxWidth: .infinity, minHeight: 28)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 .controlSize(.large)
                 .keyboardShortcut(.return, modifiers: .command)
                 .disabled(isDisabled)

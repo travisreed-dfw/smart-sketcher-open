@@ -19,7 +19,7 @@ struct Thumbnail: View {
             } else {
                 Image(systemName: LibraryModel.kindSymbol(item.kind))
                     .font(.title)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.secondaryText)
             }
         }
         .aspectRatio(RenderPipeline.frameAspect, contentMode: .fit)

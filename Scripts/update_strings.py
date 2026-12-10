@@ -21,8 +21,9 @@ CATALOG = SOURCES / "Resources/Localizable.xcstrings"
 TRANSLATIONS = ROOT / "Scripts/translations"
 LANGUAGES = ["es", "fr", "de"]
 
-# tr("…") with a plain string literal (escaped quotes allowed, no interpolation).
-PATTERN = re.compile(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
+# tr("…") or tr("… %@ …", value): a plain string literal first (escaped quotes
+# allowed, no interpolation); inserted values are %@ placeholders.
+PATTERN = re.compile(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*[,)]')
 
 
 def unescape(literal: str) -> str:

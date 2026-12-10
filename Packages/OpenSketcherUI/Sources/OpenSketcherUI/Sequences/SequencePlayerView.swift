@@ -22,7 +22,7 @@ struct SequencePlayerView: View {
     private var content: some View {
         Group {
             if model.isEmpty {
-                ContentUnavailableView(
+                EmptyState(
                     tr("No Steps"), systemImage: "list.number",
                     description: Text(tr("Add some steps to this sequence first."))
                 )
@@ -37,7 +37,7 @@ struct SequencePlayerView: View {
                         )
                         .frame(maxHeight: typeSize.isAccessibilitySize ? 240 : 420)
                         if let item = model.player.currentItem {
-                            Text(item.name).foregroundStyle(.secondary)
+                            Text(item.name).foregroundStyle(Palette.secondaryText)
                         }
                         status
                         controls
@@ -71,7 +71,7 @@ struct SequencePlayerView: View {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Palette.secondaryText)
     }
 
     private var controls: some View {
@@ -90,7 +90,7 @@ struct SequencePlayerView: View {
                     Label(tr("Next"), systemImage: "chevron.forward")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .primaryButton()
                 .disabled(!model.canGoNext)
                 .keyboardShortcut(.rightArrow, modifiers: [])
                 .accessibilityHint(tr("Shows the next step and sends it to the projector."))

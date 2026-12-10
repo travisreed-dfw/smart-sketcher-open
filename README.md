@@ -89,6 +89,7 @@ project. Other useful targets:
 
 ```sh
 make test         # swift test in each package: default flags, all on, all off
+make ui-test      # walks the app in demo mode on an iOS Simulator, with an accessibility audit
 make build-mac    # unsigned macOS build of the app and Share extension
 make build-ios    # unsigned iOS Simulator build
 make lint         # SwiftLint and SwiftFormat checks (brew install swiftlint swiftformat)
