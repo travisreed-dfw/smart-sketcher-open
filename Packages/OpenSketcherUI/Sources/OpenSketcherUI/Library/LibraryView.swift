@@ -23,6 +23,7 @@ struct LibraryView: View {
     let showsCollections: Bool
     @State private var model: LibraryModel
     @State private var sheet: Sheet?
+    @State private var isDrawing = false
     @State private var pushed: Route?
     @State private var photoPicks: [PhotosPickerItem] = []
     @State private var isPickingPhotos = false
@@ -138,7 +139,23 @@ struct LibraryView: View {
         #endif
         // The app is moving to the Projector screen; a sheet must not stay on top.
         // Creation tools save before they send, so nothing is lost.
-        .onChange(of: app.projectorPrompts) { sheet = nil }
+        .onChange(of: app.projectorPrompts) { sheet = nil; isDrawing = false }
+        #if os(iOS)
+        // A new drawing takes the whole window, like a saved one. In a sheet, Send
+        // ended up under the system tool palette on an iPad in landscape, and the
+        // sheet's place in the window could not be measured reliably (found on
+        // hardware, twice).
+        .fullScreenCover(isPresented: $isDrawing) {
+            NavigationStack {
+                DrawingCanvasView(app: app, item: nil)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(tr("Close")) { isDrawing = false }
+                        }
+                    }
+            }
+        }
+        #endif
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .newText:
@@ -381,7 +398,13 @@ struct LibraryView: View {
             }
         }
         if model.offersDrawing, DrawingAvailability.canCreate {
-            Button { sheet = .newDrawing } label: {
+            Button {
+                #if os(iOS)
+                isDrawing = true
+                #else
+                sheet = .newDrawing
+                #endif
+            } label: {
                 Label(tr("New Drawing"), systemImage: "scribble.variable")
             }
         }

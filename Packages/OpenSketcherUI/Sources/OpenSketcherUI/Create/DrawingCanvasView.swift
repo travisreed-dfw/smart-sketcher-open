@@ -13,7 +13,9 @@ struct DrawingCanvasView: View {
     #if canImport(UIKit)
     @State private var canvas = CanvasController()
     /// Where this screen's bottom edge is in its window, and how tall the window is.
-    @State private var bottomEdge: CGFloat = 0
+    @State private var globalBottom: CGFloat = 0
+    @State private var windowBottom: CGFloat = 0
+    private var bottomEdge: CGFloat { max(globalBottom, windowBottom) }
     @State private var windowHeight: CGFloat = 0
     #endif
 
@@ -55,10 +57,11 @@ struct DrawingCanvasView: View {
             }
         }
         #if canImport(UIKit)
-        // Measured in the window's own coordinates. SwiftUI's "global" space is not
-        // enough: inside a sheet it is the sheet, so a new drawing (shown in a sheet)
-        // thought it was nowhere near the bottom of the window (found on hardware).
-        .background { WindowPlacementReader { bottomEdge = $0; windowHeight = $1 } }
+        // Two readings of where the bottom edge is, and the lower one wins: SwiftUI's
+        // global space (seen working when the screen fills the window) and the
+        // window's own coordinates.
+        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { globalBottom = $0 }
+        .background { WindowPlacementReader { windowBottom = $0; windowHeight = $1 } }
         #else
         .safeAreaInset(edge: .bottom, spacing: 0) { sendBar }
         #endif
