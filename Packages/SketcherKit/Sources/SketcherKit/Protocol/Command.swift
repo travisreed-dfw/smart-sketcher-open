@@ -6,6 +6,16 @@ public enum Command: Equatable, Sendable {
     case getBrightness
     case getSystemVersion
     case getLCDVersion
+    /// Show a lesson from the cartridge in the projector, at its first step. Numbers
+    /// wrap at the cartridge's lesson count; 0 gives the last lesson (seen on hardware).
+    case startLesson(UInt16)
+    case nextStep
+    case previousStep
+    case replaySteps
+    /// Which cartridge is in the projector.
+    case getCartridgeID
+    /// The lesson and step the projector is on.
+    case getLessonPosition
 
     /// Command id of the destructive SD-card reset. Never encoded by this type.
     public static let forbiddenResetID: UInt16 = 0x15
@@ -13,6 +23,12 @@ public enum Command: Equatable, Sendable {
     public var id: UInt16 {
         switch self {
         case .sendImage: 0x01
+        case .startLesson: 0x02
+        case .nextStep: 0x05
+        case .previousStep: 0x06
+        case .replaySteps: 0x07
+        case .getCartridgeID: 0x08
+        case .getLessonPosition: 0x0C
         case .getSystemVersion: 0x09
         case .setBrightness: 0x0F
         case .getBrightness: 0x10
@@ -32,7 +48,11 @@ public enum Command: Equatable, Sendable {
         case let .setBrightness(value):
             frame[6] = UInt8(value & 0xFF)
             frame[7] = UInt8(value >> 8)
-        case .getBrightness, .getSystemVersion, .getLCDVersion:
+        case let .startLesson(number):
+            frame[6] = UInt8(number & 0xFF)
+            frame[7] = UInt8(number >> 8)
+        case .getBrightness, .getSystemVersion, .getLCDVersion, .nextStep, .previousStep, .replaySteps,
+             .getCartridgeID, .getLessonPosition:
             break
         }
         return frame

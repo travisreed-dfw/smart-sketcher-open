@@ -196,6 +196,34 @@ public actor SketcherSession {
         return version
     }
 
+    // MARK: Cartridge lessons
+
+    /// Which cartridge is in the projector; `.none` when the slot is empty.
+    public func cartridgeID(timing: TransferTiming = .normal) async throws -> CartridgeID {
+        let fields = try await lessonFields(.getCartridgeID, timing: timing)
+        return CartridgeID(first: fields[0], second: fields[1])
+    }
+
+    /// Sends one of the lesson commands (`startLesson`, `nextStep`, `previousStep`,
+    /// `replaySteps`, `getLessonPosition`) and returns where the projector says it
+    /// now is. Next from the last step wraps to step 1, and Previous from step 1 to
+    /// the last step (both seen on hardware).
+    public func lesson(_ command: Command, timing: TransferTiming = .normal) async throws -> LessonPosition {
+        let fields = try await lessonFields(command, timing: timing)
+        return LessonPosition(lesson: fields[0], step: fields[1])
+    }
+
+    /// The first two fields of a lesson command's acknowledgement. These take longer
+    /// than other answers (up to about 2.5 seconds seen), so they get twice the wait.
+    private func lessonFields(_ command: Command, timing: TransferTiming) async throws -> [Int] {
+        let id = Int(command.id)
+        let reply = try await sendCommand(command, awaiting: { reply in
+            if case let .ok(command, _) = reply { command == id } else { false }
+        }, timeout: timing.replyTimeout * 2)
+        guard case let .ok(_, fields) = reply, fields.count >= 2 else { throw SketcherError.timedOut }
+        return fields
+    }
+
     /// `[7, 79, 2, 0, 0]` reads as "7.79.2": the fields joined with dots, without the
     /// zeros that pad the end. Nil when there is nothing to show.
     static func versionText(_ fields: [Int]) -> String? {

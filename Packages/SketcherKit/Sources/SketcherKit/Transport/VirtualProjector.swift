@@ -32,6 +32,8 @@ public actor VirtualProjector: SketcherTransport {
         /// even across a disconnect (seen on hardware; the real figure is not known).
         public var forgetsUnfinishedPictureAfter: Duration = Behaviour.defaultForgetsUnfinishedPictureAfter
         public static let defaultForgetsUnfinishedPictureAfter: Duration = .milliseconds(100)
+        /// The cartridge in the slot, if any.
+        public var cartridge: VirtualCartridge? = .demo
         public init() {}
     }
 
@@ -52,6 +54,9 @@ public actor VirtualProjector: SketcherTransport {
     public private(set) var brightness: UInt16 = 50
     public private(set) var connectCount = 0
 
+    /// Where the projector is in a lesson; 0 and 0 before any lesson is started.
+    public private(set) var lessonPosition = LessonPosition(lesson: 0, step: 0)
+
     private var incoming: [UInt8]?
     private var lastImageByteAt: ContinuousClock.Instant = .now
     private var pendingRowAck = false
@@ -64,6 +69,9 @@ public actor VirtualProjector: SketcherTransport {
     }
 
     public func setBehaviour(_ behaviour: Behaviour) { self.behaviour = behaviour }
+
+    /// Swaps the cartridge, or takes it out. Works while connected, like the real one.
+    public func insert(_ cartridge: VirtualCartridge?) { behaviour.cartridge = cartridge }
 
     /// The display now, then every change (once per received row).
     public func displayUpdates() -> AsyncStream<Frame> {
@@ -143,6 +151,27 @@ public actor VirtualProjector: SketcherTransport {
             acknowledge(Self.versionReply(id, behaviour.systemVersion))
         case Command.getLCDVersion.id:
             acknowledge(Self.versionReply(id, behaviour.lcdVersion))
+        case Command.getCartridgeID.id:
+            let cartridge = behaviour.cartridge?.id ?? .none
+            acknowledge(Self.versionReply(id, [cartridge.first, cartridge.second, 0, 0, 0]))
+        case Command.startLesson(0).id:
+            let asked = Int(UInt16(bytes[6]) | (UInt16(bytes[7]) << 8))
+            if let count = behaviour.cartridge?.steps.count, count > 0 {
+                // Numbers wrap at the lesson count, and 0 is the last lesson.
+                lessonPosition = LessonPosition(lesson: (asked + count - 1) % count + 1, step: 1)
+            } else {
+                // With no cartridge the real projector still acknowledges.
+                lessonPosition = LessonPosition(lesson: asked, step: 1)
+            }
+            acknowledgeLesson(id)
+        case Command.nextStep.id:
+            moveStep(by: 1)
+            acknowledgeLesson(id)
+        case Command.previousStep.id:
+            moveStep(by: -1)
+            acknowledgeLesson(id)
+        case Command.replaySteps.id, Command.getLessonPosition.id:
+            acknowledgeLesson(id)
         default:
             break // unknown commands are ignored
         }
@@ -187,6 +216,19 @@ public actor VirtualProjector: SketcherTransport {
             incoming = nil
             acknowledge("Done")
         }
+    }
+
+    /// Steps wrap in both directions. With no cartridge a lesson has one step.
+    private func moveStep(by change: Int) {
+        guard lessonPosition.lesson > 0 else { return }
+        let steps = behaviour.cartridge?.steps
+        let count = steps.flatMap { $0.indices.contains(lessonPosition.lesson - 1) ? $0[lessonPosition.lesson - 1] : nil } ?? 1
+        let step = (lessonPosition.step - 1 + change + count) % count + 1
+        lessonPosition = LessonPosition(lesson: lessonPosition.lesson, step: step)
+    }
+
+    private func acknowledgeLesson(_ id: UInt16) {
+        acknowledge(Self.versionReply(id, [lessonPosition.lesson, lessonPosition.step, 0, 0, 0]))
     }
 
     private func acknowledgeRow() {
