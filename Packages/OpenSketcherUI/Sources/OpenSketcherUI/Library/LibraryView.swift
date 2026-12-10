@@ -138,8 +138,10 @@ struct LibraryView: View {
             switch sheet {
             case .newText:
                 NavigationStack { TextToolView(app: app, item: nil).toolbar { closeButton } }
+                    .creationSheetSize()
             case .newDrawing:
                 NavigationStack { DrawingCanvasView(app: app, item: nil).toolbar { closeButton } }
+                    .creationSheetSize()
             case .tags(let ids):
                 TagsSheet(app: app, items: ids.compactMap(app.library.item(id:)))
             case .camera:

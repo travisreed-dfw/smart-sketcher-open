@@ -137,3 +137,16 @@ struct WideButtonStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.6 : (isEnabled ? 1 : 0.5))
     }
 }
+
+extension View {
+    /// A Mac sheet takes the size of its content, and a list pushed inside it (the
+    /// font list, say) has no size of its own, so the sheet would collapse to a
+    /// sliver. This keeps the sheet a steady, roomy size. iOS sheets size themselves.
+    func creationSheetSize() -> some View {
+        #if os(macOS)
+        frame(minWidth: 520, idealWidth: 560, minHeight: 600, idealHeight: 640)
+        #else
+        self
+        #endif
+    }
+}
