@@ -61,7 +61,7 @@ public final class AppModel {
     /// fallback if the on-disk Library cannot be opened.
     public static func inMemory(
         flags: FeatureFlags, proStore: any ProStore, defaults: UserDefaults,
-        alternateIconNames: [String] = []
+        alternateIconNames: [String] = [], central: any ProjectorCentral = DemoCentral()
     ) throws -> AppModel {
         let files = LibraryFiles(
             root: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
@@ -69,7 +69,7 @@ public final class AppModel {
         return assemble(
             flags: flags, defaults: defaults, proStore: proStore,
             container: try LibraryStore.makeContainer(files: files, inMemory: true), files: files,
-            central: DemoCentral(), alternateIconNames: alternateIconNames
+            central: central, alternateIconNames: alternateIconNames
         )
     }
 
@@ -96,9 +96,10 @@ public final class AppModel {
 
     // MARK: Launch and scene changes
 
+    /// Leaves Bluetooth alone: touching it makes the system ask for permission, and
+    /// that waits until the user looks for a projector (SPEC §3.4).
     public func start() {
         entitlements.start()
-        projector.observeBluetooth()
     }
 
     /// Brings in anything the Share extension left for us (SPEC §6).

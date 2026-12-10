@@ -27,9 +27,20 @@ struct DrawingCanvasView: View {
 
     private var content: some View {
         VStack(spacing: 0) {
+            #if canImport(UIKit)
+            // Send sits right under the canvas, not at the bottom of the screen: the
+            // system tool palette rests along the bottom and would cover it (seen on
+            // an iPad mini).
+            drawingArea
+                .padding()
+                .layoutPriority(1)
+            sendBar
+            Spacer(minLength: 0)
+            #else
             drawingArea
                 .padding()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            #endif
             if !DrawingModel.canEdit {
                 Text(tr("Drawings can be edited on iPhone and iPad. On the Mac you can view, tag and send them."))
                     .font(.footnote)
@@ -39,9 +50,9 @@ struct DrawingCanvasView: View {
                     .padding(.bottom, 8)
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            SendBar(app: app, isDisabled: model.isEmpty) { await model.send() }
-        }
+        #if !canImport(UIKit)
+        .safeAreaInset(edge: .bottom, spacing: 0) { sendBar }
+        #endif
         .navigationTitle(model.item?.name ?? tr("New Drawing"))
         #if !os(macOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -57,6 +68,10 @@ struct DrawingCanvasView: View {
         }
         .task { await model.load() }
         .onDisappear { Task { _ = await model.save() } }
+    }
+
+    private var sendBar: some View {
+        SendBar(app: app, isDisabled: model.isEmpty) { await model.send() }
     }
 
     @ViewBuilder private var drawingArea: some View {

@@ -39,6 +39,11 @@ everything else on this page is still to do, including any run on iPhone or iPad
   the left the comparison line is visible but the thinnest step is not, which
   suggests the first column is lost (or masked by the toy's optics); the right and
   bottom are too blurred in the photo to count. To be confirmed by eye.
+- Same evening, iPad mini (A20 Pro, iPadOS 27.2): finds the projector, connects, reads
+  the versions (7.79.2 / 0.5) and sends the test pattern. A finger drawing on the
+  PencilKit canvas works. Two faults found and fixed: the Bluetooth permission prompt
+  appeared at launch instead of when looking for a projector, and the system tool
+  palette covered the Send button.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version

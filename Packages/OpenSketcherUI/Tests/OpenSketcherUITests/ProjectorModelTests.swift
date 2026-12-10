@@ -1,6 +1,7 @@
 import Foundation
 import OpenSketcherCore
 import SketcherKit
+import Synchronization
 import Testing
 @testable import OpenSketcherUI
 
@@ -160,6 +161,23 @@ import Testing
         #expect(await otherReal.projector.brightness == 50)
     }
 
+    @Test func launchingDoesNotTouchBluetoothButLookingForAProjectorDoes() throws {
+        // Touching Bluetooth is what makes the system ask for permission (SPEC §3.4).
+        let central = CountingCentral()
+        let name = "ui-tests-launch-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        let app = try AppModel.inMemory(
+            flags: makeFlags(), proStore: FakeProStore(), defaults: defaults, central: central
+        )
+        app.start()
+        #expect(central.touches == 0)
+
+        app.projector.startScan()
+        #expect(central.touches > 0)
+        app.projector.stopScan()
+    }
+
     @Test func everyErrorHasAMessage() {
         let all: [SketcherError] = [
             .bluetoothOff, .bluetoothUnauthorized, .bluetoothUnsupported, .projectorNotFound,
@@ -167,5 +185,28 @@ import Testing
             .timedOut, .busy,
         ]
         for error in all { #expect(!error.userMessage.isEmpty) }
+    }
+}
+
+/// Counts every use of Bluetooth, standing in for the real central.
+private final class CountingCentral: ProjectorCentral {
+    private let inner = DemoCentral()
+    private let count = Mutex(0)
+
+    var touches: Int { count.withLock { $0 } }
+
+    func stateUpdates() -> AsyncStream<CentralState> {
+        count.withLock { $0 += 1 }
+        return inner.stateUpdates()
+    }
+
+    func scan() -> AsyncStream<DiscoveredProjector> {
+        count.withLock { $0 += 1 }
+        return inner.scan()
+    }
+
+    func transport(for id: ProjectorID) -> any SketcherTransport {
+        count.withLock { $0 += 1 }
+        return inner.transport(for: id)
     }
 }
