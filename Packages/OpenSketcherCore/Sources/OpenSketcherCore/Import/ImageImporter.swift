@@ -1,0 +1,88 @@
+import CoreGraphics
+import Foundation
+import ImageIO
+import UniformTypeIdentifiers
+
+/// The decoding half of the one import path (SPEC §11.1): validate, cap, downscale,
+/// re-encode. Pure and thread-safe; `LibraryStore.importImage` is the only caller
+/// that stores the result. Decoding goes through ImageIO only (SPEC §8).
+public enum ImageImporter {
+    /// The same cap the Share extension applies before depositing.
+    public static let maxByteCount = SharedInbox.maxByteCount
+    /// The longest side, in pixels, an incoming image may have.
+    public static let maxPixelDimension = 16_384
+    /// The most pixels an incoming image may have in total.
+    public static let maxPixelCount = 100_000_000
+    /// Stored originals are downscaled to this on the long side.
+    public static let maxStoredDimension = 2048
+
+    /// What the bytes claim to be, judged from the bytes themselves.
+    public enum Format: Equatable, Sendable {
+        case raster, svg, pdf
+    }
+
+    /// An image ready to store.
+    public struct Prepared: Sendable {
+        /// PNG, at most `maxStoredDimension` on the long side, upright.
+        public let png: Data
+        public let pixelWidth: Int
+        public let pixelHeight: Int
+    }
+
+    public static func format(of data: Data) -> Format {
+        if data.starts(with: Array("%PDF".utf8)) { return .pdf }
+        return SVGDocument.looksLikeSVG(data) ? .svg : .raster
+    }
+
+    /// Validates and normalises raster image data. Throws `ImportError`.
+    public static func prepare(_ data: Data) throws -> Prepared {
+        guard !data.isEmpty else { throw ImportError.empty }
+        guard data.count <= maxByteCount else { throw ImportError.fileTooLarge }
+        guard format(of: data) != .pdf else { throw ImportError.pdfNotSupported }
+
+        let options = [kCGImageSourceShouldCache: false] as CFDictionary
+        guard let source = CGImageSourceCreateWithData(data as CFData, options),
+              let type = CGImageSourceGetType(source), CGImageSourceGetCount(source) > 0
+        else { throw ImportError.unsupportedFormat }
+        if let kind = UTType(type as String), kind.conforms(to: .pdf) { throw ImportError.pdfNotSupported }
+
+        // Read the size from the header before decoding any pixels.
+        guard let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, options) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int, width > 0, height > 0
+        else { throw ImportError.decodeFailed }
+        guard max(width, height) <= maxPixelDimension, width * height <= maxPixelCount else {
+            throw ImportError.dimensionsTooLarge
+        }
+
+        // First frame only (GIF), EXIF rotation applied, never larger than the cap.
+        guard let image = downscaled(source, maxDimension: maxStoredDimension),
+              let png = pngData(image)
+        else { throw ImportError.decodeFailed }
+        return Prepared(png: png, pixelWidth: image.width, pixelHeight: image.height)
+    }
+
+    private static func downscaled(_ source: CGImageSource, maxDimension: Int) -> CGImage? {
+        let options = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxDimension,
+            kCGImageSourceShouldCacheImmediately: true,
+        ] as CFDictionary
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options)
+    }
+
+    public static func pngData(_ image: CGImage) -> Data? {
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil)
+        else { return nil }
+        CGImageDestinationAddImage(destination, image, nil)
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
+    }
+
+    /// Decodes a file this package stored earlier.
+    static func decodeStored(_ url: URL) -> CGImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(source, 0, nil)
+    }
+}

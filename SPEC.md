@@ -128,15 +128,20 @@ Data, app version.
   not supported and not planned.
 - **SVG import (v1):** an SVG is rasterised once at import to a 2048 px PNG and from
   then on behaves like any other image. ImageIO does not decode SVG, so the plan is:
-  1. **Preferred:** render in an offscreen `WKWebView` with JavaScript disabled and a
-     content rule list blocking every remote load, then snapshot. No dependency, and
-     WebKit handles the whole SVG feature set. It loads only the local file, so the
+  1. **iOS and iPadOS:** render in an offscreen `WKWebView` with JavaScript disabled
+     and every remote load blocked, then snapshot. It loads only the local data, so the
      "no network requests" promise holds.
-  2. **Fallback** if that proves unreliable (or needs a network entitlement on the Mac
-     sandbox): a small MIT-licensed pure-Swift SVG renderer, which would be the
-     project's single third-party dependency and is recorded as such in §2.
-  The choice is settled by a spike in M2. Either way SVGs are treated as untrusted:
-  no scripts run, no external references are fetched, and file size is capped.
+  2. **macOS:** render with AppKit's built-in SVG support (`NSImage`). The spike found
+     that a `WKWebView` in the Mac App Sandbox cannot start its content process without
+     the `network.client` entitlement, even for local data, and the app does not take
+     that entitlement. AppKit's renderer needs no entitlement and no dependency; it
+     covers a subset of SVG (shapes, paths, gradients, CSS classes, text, transforms,
+     opacity verified; filters not verified).
+  A third-party renderer remains the fallback if either proves inadequate. SVGs are
+  treated as untrusted on both: no scripts run, no external references are fetched
+  (tested against a local listener), entity declarations are refused, the file must be
+  well-formed with an `<svg>` root, and size is capped at 5 MB. Transparency is
+  flattened to white at import.
 - **Storage:** originals are downscaled on import to at most 2048 px on the long side
   and stored with a thumbnail; edits are a saved recipe applied to the original, so
   they can always be undone. Undo/redo inside the Editor.

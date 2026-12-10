@@ -41,7 +41,7 @@ import Testing
 
     @Test func sendConnectsOnDemandToTheRememberedProjector() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: DemoCentral.projectorID, name: "Mine"))
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
         let (model, real, _, _) = makeModel(memory: memory)
         #expect(await model.send(.black))
         #expect(await real.projector.lastCompleteFrame == .black)
@@ -55,7 +55,7 @@ import Testing
 
     @Test func resendAndClear() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: DemoCentral.projectorID, name: "Mine"))
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
         let (model, real, _, _) = makeModel(memory: memory)
         #expect(await model.resend() == false) // nothing sent yet
         await model.send(TestPattern.frame())
@@ -70,7 +70,7 @@ import Testing
         let (model, real, memory, demo) = makeModel()
         await model.startDemo()
         #expect(model.isDemo)
-        #expect(model.activeProjector?.id == DemoCentral.projectorID)
+        #expect(model.activeProjector?.id == DemoCentral.projectorID.rawValue)
         #expect(await eventually { model.connection == .connected })
 
         let pattern = TestPattern.frame()
@@ -95,7 +95,7 @@ import Testing
 
     @Test func backgroundingFreesTheProjectorAndForegroundingReconnects() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: DemoCentral.projectorID, name: "Mine"))
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
         let (model, real, _, _) = makeModel(memory: memory)
         await model.connect()
         #expect(await eventually { model.connection == .connected })
@@ -110,7 +110,7 @@ import Testing
 
     @Test func noReconnectWhenAutoReconnectIsOff() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: DemoCentral.projectorID, name: "Mine"))
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
         let (model, _, _, _) = makeModel(flags: makeFlags([.autoReconnect: false]), memory: memory)
         await model.connect()
         await model.appDidEnterBackground()
@@ -121,7 +121,7 @@ import Testing
 
     @Test func aFailedConnectionSurfacesAnError() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: ProjectorID(UUID()), name: "Gone"))
+        memory.activate(id: UUID(), name: "Gone")
         let (model, _, _, _) = makeModel(memory: memory)
         await model.connect()
         #expect(model.lastError == .projectorNotFound)
@@ -130,7 +130,7 @@ import Testing
 
     @Test func brightnessFollowsItsFlag() async {
         let memory = FakeProjectorMemory()
-        memory.activate(RememberedProjector(id: DemoCentral.projectorID, name: "Mine"))
+        memory.activate(id: DemoCentral.projectorID.rawValue, name: "Mine")
         let (on, real, _, _) = makeModel(flags: makeFlags([.brightnessControl: true]), memory: memory)
         await on.connect()
         #expect(on.showsBrightness)

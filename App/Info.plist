@@ -65,5 +65,24 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 #endif
+#ifndef OPEN_SKETCHER_IOS
+	<!-- Mac: dropping an image on the Dock icon, or "Open With", imports it (SPEC §3.1). -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.image</string>
+				<string>public.svg-image</string>
+			</array>
+		</dict>
+	</array>
+#endif
 </dict>
 </plist>

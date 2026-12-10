@@ -3,22 +3,17 @@ import Observation
 import OpenSketcherCore
 import SketcherKit
 
-/// A projector the user has picked before.
-public struct RememberedProjector: Hashable, Sendable, Identifiable {
-    public let id: ProjectorID
-    public var name: String
-    public init(id: ProjectorID, name: String) {
-        self.id = id
-        self.name = name
-    }
-}
-
 /// Where the active projector is remembered between launches.
 @MainActor
 public protocol ProjectorMemory: AnyObject {
     var activeProjector: RememberedProjector? { get }
     /// Remembers a projector (adding it if new) and makes it the active one.
-    func activate(_ projector: RememberedProjector)
+    func activate(id: UUID, name: String)
+}
+
+extension ProjectorRegistry: ProjectorMemory {
+    public var activeProjector: RememberedProjector? { active }
+    public func activate(id: UUID, name: String) { remember(id: id, name: name) }
 }
 
 /// Everything the Projector screen and the Send button need: scanning, the one
@@ -78,7 +73,7 @@ public final class ProjectorModel {
     // MARK: Derived state
 
     public var activeProjector: RememberedProjector? {
-        isDemo ? RememberedProjector(id: demoCentral.discovered.id, name: demoCentral.discovered.name)
+        isDemo ? RememberedProjector(id: demoCentral.discovered.id.rawValue, name: demoCentral.discovered.name)
             : memory.activeProjector
     }
 
@@ -132,7 +127,7 @@ public final class ProjectorModel {
     public func select(_ projector: DiscoveredProjector) async {
         stopScan()
         if !isDemo {
-            memory.activate(RememberedProjector(id: projector.id, name: projector.name))
+            memory.activate(id: projector.id.rawValue, name: projector.name)
         }
         await disconnect()
         await connect()
@@ -165,7 +160,7 @@ public final class ProjectorModel {
 
     public func connect() async {
         guard let projector = activeProjector else { return }
-        let session = session(for: projector.id)
+        let session = session(for: ProjectorID(projector.id))
         do {
             try await session.connect()
             lastError = nil
@@ -215,7 +210,7 @@ public final class ProjectorModel {
             lastError = .projectorNotFound
             return false
         }
-        let session = session(for: projector.id)
+        let session = session(for: ProjectorID(projector.id))
         let timing = currentTiming
         let task = Task {
             try await session.connect()

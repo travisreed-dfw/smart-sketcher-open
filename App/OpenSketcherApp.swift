@@ -1,3 +1,4 @@
+import OpenSketcherCore
 import OpenSketcherUI
 import SwiftUI
 
@@ -8,18 +9,30 @@ import SwiftUI
 struct OpenSketcherApp: App {
     // MARK: Composition root
 
-    // Create the app's long-lived objects here (feature flags, Library,
-    // entitlements, session) and inject them into `RootView`. Build the flags
-    // with `FeatureFlags(configuration: .current)`; see BuildConfiguration+Current.swift.
+    @State private var app = AppModel.launch(configuration: .current, alternateIconNames: Self.alternateIconNames)
+
+    /// Alternate icons are an iOS and iPadOS feature (SPEC §7); the names match
+    /// `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES` in project.yml.
+    private static var alternateIconNames: [String] {
+        #if os(iOS)
+        IconNames.alternates
+        #else
+        []
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(app: app)
+        }
+        .commands {
+            AppCommands(app: app)
         }
 
-        // MARK: macOS Settings scene
-
-        // Add the macOS `Settings { … }` scene here, inside `#if os(macOS)`
-        // (SPEC §3.1), along with menu-bar `.commands`.
+        #if os(macOS)
+        Settings {
+            SettingsWindow(app: app)
+        }
+        #endif
     }
 }

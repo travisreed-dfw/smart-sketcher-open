@@ -14,7 +14,8 @@ let package = Package(
     targets: [
         .target(
             name: "OpenSketcherCore",
-            dependencies: ["SketcherKit"]
+            dependencies: ["SketcherKit"],
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "OpenSketcherCoreTests",
