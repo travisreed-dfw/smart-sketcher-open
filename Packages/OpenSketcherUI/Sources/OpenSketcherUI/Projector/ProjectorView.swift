@@ -99,7 +99,6 @@ public struct ProjectorView: View {
                     Button(tr("Black")) { Task { await model.clear(to: .black) } }
                 } label: {
                     Label(tr("Clear Projector"), systemImage: "rectangle.dashed")
-                        .foregroundStyle(Palette.accent)
                 }
                 .disabled(model.sendProgress != nil)
             }
