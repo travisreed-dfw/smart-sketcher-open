@@ -53,7 +53,8 @@ public final class ProjectorModel {
 
     /// Fast enough to feel live, slow enough to watch the image build up.
     static let demoTiming = TransferTiming(
-        commandSettle: .zero, rowDelay: .milliseconds(8), replyTimeout: .seconds(1)
+        commandSettle: .zero, rowDelay: .milliseconds(8), replyTimeout: .seconds(1),
+        abandonedPictureWait: VirtualProjector.Behaviour.defaultForgetsUnfinishedPictureAfter + .milliseconds(50)
     )
 
     public init(

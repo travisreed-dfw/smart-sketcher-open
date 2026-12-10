@@ -27,6 +27,11 @@ public actor VirtualProjector: SketcherTransport {
         /// Status text sent unasked, as a real projector does on connecting
         /// (seen: `UserInterrupted_BR_99OK_SD_1_00_41`). Sent before the first answer.
         public var greeting: String?
+        /// How long after the last pixel the projector gives up on an unfinished
+        /// picture. Until then, whatever is written is taken as the missing pixels,
+        /// even across a disconnect (seen on hardware; the real figure is not known).
+        public var forgetsUnfinishedPictureAfter: Duration = Behaviour.defaultForgetsUnfinishedPictureAfter
+        public static let defaultForgetsUnfinishedPictureAfter: Duration = .milliseconds(100)
         public init() {}
     }
 
@@ -48,6 +53,7 @@ public actor VirtualProjector: SketcherTransport {
     public private(set) var connectCount = 0
 
     private var incoming: [UInt8]?
+    private var lastImageByteAt: ContinuousClock.Instant = .now
     private var pendingRowAck = false
     private var displayContinuations: [UUID: AsyncStream<Frame>.Continuation] = [:]
 
@@ -83,10 +89,10 @@ public actor VirtualProjector: SketcherTransport {
         connectCount += 1
     }
 
-    /// Disconnecting does not make the projector forget a half-received picture: it
-    /// goes on waiting for the rest, and takes whatever is written next as pixels
-    /// (seen on hardware: a new picture sent after a cancelled one started drawing
-    /// where the old one stopped).
+    /// Disconnecting does not make the projector forget a half-received picture: for
+    /// a moment it goes on waiting for the rest, and takes whatever is written next
+    /// as pixels (seen on hardware: a new picture sent straight after a cancelled one
+    /// started drawing where the old one stopped; sent a moment later, it was fine).
     public func disconnect() async {
         isConnected = false
     }
@@ -95,6 +101,10 @@ public actor VirtualProjector: SketcherTransport {
         guard isConnected else { throw SketcherError.notConnected }
         guard bytes.count <= behaviour.maximumWriteLength else { throw SketcherError.stalled }
         writes.append(bytes)
+        if incoming != nil, ContinuousClock.now - lastImageByteAt > behaviour.forgetsUnfinishedPictureAfter {
+            incoming = nil
+            pendingRowAck = false
+        }
         if incoming != nil {
             try receiveImageBytes(bytes)
         } else {
@@ -121,6 +131,7 @@ public actor VirtualProjector: SketcherTransport {
         switch id {
         case Command.sendImage.id:
             incoming = []
+            lastImageByteAt = .now
             incoming?.reserveCapacity(SketcherProtocol.frameByteCount)
             acknowledge("OK")
         case Command.setBrightness(0).id:
@@ -145,6 +156,7 @@ public actor VirtualProjector: SketcherTransport {
             behaviour.stallAtImageByte = nil
             throw SketcherError.stalled
         }
+        lastImageByteAt = .now
         buffer.append(contentsOf: bytes)
         if buffer.count > SketcherProtocol.frameByteCount {
             buffer.removeLast(buffer.count - SketcherProtocol.frameByteCount)

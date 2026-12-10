@@ -50,10 +50,12 @@ everything else on this page is still to do, including any run on iPhone or iPad
   themselves, and the dotted fonts came out as solid lines. Cause: the downsample that
   keeps thin lines in pictures. Text now uses a coverage downsample instead; not yet
   seen on hardware.
-- Cancelling a send and then sending again drew the new picture starting where the
-  cancelled one had stopped. The projector keeps waiting for the rest of an unfinished
-  picture, even across a disconnect. The app now finishes the old picture (in white)
-  before sending the next; not yet confirmed on hardware.
+- Cancelling a send and sending again quite quickly drew the new picture starting
+  where the cancelled one had stopped. Waiting a moment before sending again gave a
+  correct picture. So the projector waits a while for the rest of an unfinished
+  picture, even across a disconnect, then gives up. The app now holds off for 8
+  seconds (a guess; the real figure is not timed) after a send is cut short; not yet
+  confirmed on hardware.
 - Sharpness: raising the projector about 2 inches (5 cm) off the drawing surface gave
   a much clearer picture. The toy's own lens focus control did not help.
 - After the fix the Projector screen reads System Version 7.79.2 and Display Version

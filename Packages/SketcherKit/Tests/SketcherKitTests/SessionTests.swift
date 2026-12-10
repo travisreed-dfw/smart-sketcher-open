@@ -80,8 +80,8 @@ import Testing
 
         #expect(await projector.lastCompleteFrame == frame)
         #expect(await projector.connectCount == 2)
-        // The stalled picture is finished off first, then the whole frame is sent.
-        #expect(await projector.completedFrameCount == 2)
+        // The projector was left to give up on the stalled picture; one arrives whole.
+        #expect(await projector.completedFrameCount == 1)
     }
 
     @Test func aDroppedConnectionFailsTheSend() async throws {
@@ -99,7 +99,10 @@ import Testing
 
     @Test func cancellingStopsTheTransferAndDisconnects() async throws {
         let (session, projector) = try await connected()
-        let slow = TransferTiming(commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1))
+        let slow = TransferTiming(
+            commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1),
+            abandonedPictureWait: .milliseconds(150)
+        )
         let task = Task { try await session.send(.black, timing: slow) }
         try await Task.sleep(for: .milliseconds(150))
         task.cancel()
@@ -114,36 +117,55 @@ import Testing
         #expect(await projector.lastCompleteFrame == .white)
     }
 
-    @Test func aPictureSentAfterACancelStartsAtTheTop() async throws {
-        // Found on hardware: the projector keeps waiting for the rest of a cancelled
-        // picture, even across a disconnect, so the next one began where it stopped.
-        let (session, projector) = try await connected()
-        let slow = TransferTiming(commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1))
+    /// Starts a slow send of a black picture and cancels it partway.
+    private func cancelASend(on session: SketcherSession, wait: Duration) async {
+        let slow = TransferTiming(
+            commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1), abandonedPictureWait: wait
+        )
         let task = Task { try await session.send(.black, timing: slow) }
-        try await Task.sleep(for: .milliseconds(150))
+        try? await Task.sleep(for: .milliseconds(150))
         task.cancel()
         _ = try? await task.value
+    }
+
+    @Test func aPictureSentStraightAfterACancelStillStartsAtTheTop() async throws {
+        // Found on hardware: for a moment after a cancel the projector is still
+        // waiting for the rest of the old picture, even across a disconnect, and a
+        // new one sent at once began drawing where the old one stopped.
+        let (session, projector) = try await connected()
+        await cancelASend(on: session, wait: .milliseconds(150))
+        #expect(await session.unfinishedPictureClearsAt != nil)
 
         let frame = gradientFrame()
         try await session.connect()
         try await session.send(frame, timing: .immediate)
         #expect(await projector.lastCompleteFrame == frame)
-        // The cancelled picture was completed, then the new one sent whole.
-        #expect(await projector.completedFrameCount == 2)
+        #expect(await projector.completedFrameCount == 1)
+        #expect(await session.unfinishedPictureClearsAt == nil)
         #expect(await session.state == .connected)
     }
 
-    @Test func aCommandSentAfterACancelDoesNotUpsetTheNextPicture() async throws {
-        // Until the old picture is finished the projector takes commands as pixels too.
+    @Test func withoutTheWaitTheNextPictureWouldBeMisplaced() async throws {
+        // The fault itself, to show the virtual projector behaves like the real one.
+        var behaviour = VirtualProjector.Behaviour()
+        behaviour.forgetsUnfinishedPictureAfter = .seconds(60)
+        let (session, projector) = try await connected(behaviour)
+        await cancelASend(on: session, wait: .zero)
+
+        let frame = gradientFrame()
+        try await session.connect()
+        try await session.send(frame, timing: .immediate)
+        #expect(await projector.lastCompleteFrame != frame)
+    }
+
+    @Test func aCommandSentStraightAfterACancelWaitsItsTurnToo() async throws {
+        // Until the projector gives up, it would take a command as pixels.
         let (session, projector) = try await connected()
-        let slow = TransferTiming(commandSettle: .zero, rowDelay: .milliseconds(20), replyTimeout: .seconds(1))
-        let task = Task { try await session.send(.black, timing: slow) }
-        try await Task.sleep(for: .milliseconds(150))
-        task.cancel()
-        _ = try? await task.value
+        await cancelASend(on: session, wait: .milliseconds(150))
 
         try await session.connect()
         try await session.setBrightness(40)
+        #expect(await projector.brightness == 40)
         let frame = gradientFrame()
         try await session.send(frame, timing: .immediate)
         #expect(await projector.lastCompleteFrame == frame)
